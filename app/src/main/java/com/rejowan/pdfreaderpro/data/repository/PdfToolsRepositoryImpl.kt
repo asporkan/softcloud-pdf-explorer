@@ -12,6 +12,14 @@ import com.rejowan.pdfreaderpro.data.pdf.UnicodePdfFont
 import com.itextpdf.kernel.geom.PageSize
 import com.itextpdf.kernel.geom.Rectangle
 import com.itextpdf.kernel.pdf.PdfDocument
+import com.itextpdf.kernel.pdf.navigation.PdfExplicitDestination
+import com.itextpdf.kernel.pdf.PdfString
+import com.itextpdf.kernel.pdf.PdfOutline
+import com.itextpdf.kernel.pdf.PdfObject
+import com.itextpdf.kernel.pdf.PdfName
+import com.itextpdf.kernel.pdf.PdfIndirectReference
+import com.itextpdf.kernel.pdf.PdfDictionary
+import com.itextpdf.kernel.pdf.PdfArray
 import com.itextpdf.kernel.pdf.PdfPage
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfWriter
@@ -61,6 +69,8 @@ class PdfToolsRepositoryImpl(
         onProgress: (copied: Int) -> Unit = {},
         onPage: (page: PdfPage, sourcePageNumber: Int) -> Unit = { _, _ -> }
     ) {
+        // Where each source page landed (first copy wins), to rebuild bookmarks afterwards.
+        val copiedPages = HashMap<Int, PdfIndirectReference>()
         var copied = 0
         pages.chunked(COPY_BATCH_PAGES).forEach { batch ->
             val firstNewPage = dest.numberOfPages + 1
@@ -68,11 +78,104 @@ class PdfToolsRepositoryImpl(
             batch.forEachIndexed { i, sourcePageNumber ->
                 val page = dest.getPage(firstNewPage + i)
                 onPage(page, sourcePageNumber)
+                copiedPages.putIfAbsent(sourcePageNumber, page.pdfObject.indirectReference)
                 page.flush(true)
             }
             copied += batch.size
             onProgress(copied)
         }
+        // PdfMerger copies bookmarks itself. copyPagesTo's own bookmark copying cannot be used:
+        // across batches it duplicates parents and loses children, so the tree is rebuilt here.
+        if (merger == null) copyBookmarks(source, dest, copiedPages)
+    }
+
+    /**
+     * Rebuilds [source]'s bookmark tree in [dest], in the original order, for the pages that were
+     * copied ([copiedPages]: source page number → page in [dest]). A bookmark keeps its view
+     * (position/zoom) and points at its page's new place; one whose page is gone but has a
+     * surviving child points at that child's page; a branch with no surviving page is dropped.
+     *
+     * The source tree is read straight from the outline dictionaries: PdfDocument.getOutlines()
+     * would switch on iText's own bookmark copying for every later copyPagesTo from [source]
+     * (e.g. the next Split part), which then adds broken duplicates.
+     */
+    private fun copyBookmarks(
+        source: PdfDocument,
+        dest: PdfDocument,
+        copiedPages: Map<Int, PdfIndirectReference>
+    ) {
+        if (copiedPages.isEmpty()) return
+        val outlinesRoot = source.catalog.pdfObject.getAsDictionary(PdfName.Outlines) ?: return
+        val names = source.catalog.getNameTree(PdfName.Dests)
+        val visited = HashSet<PdfDictionary>()
+
+        /** Siblings starting at [first], following /Next; guards against cyclic or very deep trees. */
+        fun children(parent: PdfDictionary, depth: Int): List<PdfDictionary> {
+            if (depth > MAX_BOOKMARK_DEPTH) return emptyList()
+            val result = mutableListOf<PdfDictionary>()
+            var item = parent.getAsDictionary(PdfName.First)
+            while (item != null && visited.add(item)) {
+                result += item
+                item = item.getAsDictionary(PdfName.Next)
+            }
+            return result
+        }
+
+        /** The bookmark's destination array in [source] (explicit, named or GoTo action). */
+        fun destinationArray(item: PdfDictionary): PdfArray? {
+            var target: PdfObject? = item.get(PdfName.Dest)
+                ?: item.getAsDictionary(PdfName.A)
+                    ?.takeIf { it.getAsName(PdfName.S) == PdfName.GoTo }
+                    ?.get(PdfName.D)
+            if (target is PdfString || target is PdfName) {
+                val key = if (target is PdfName) PdfString(target.value) else target as PdfString
+                target = names.getEntry(key)
+            }
+            if (target is PdfDictionary) target = target.get(PdfName.D)
+            return target as? PdfArray
+        }
+
+        // getPageNumber scans the page list, so resolve each bookmark once.
+        val targets = HashMap<PdfDictionary, PdfIndirectReference?>()
+        fun targetPage(item: PdfDictionary): PdfIndirectReference? = targets.getOrPut(item) {
+            val pageDict = destinationArray(item)?.getAsDictionary(0)
+            pageDict?.let { copiedPages[source.getPageNumber(it)] }
+        }
+
+        // Read the whole tree first (children() marks items as visited).
+        class Node(val item: PdfDictionary, val children: List<Node>)
+        fun read(parent: PdfDictionary, depth: Int): List<Node> =
+            children(parent, depth).map { Node(it, read(it, depth + 1)) }
+
+        fun firstSurvivingPage(node: Node): PdfIndirectReference? =
+            targetPage(node.item) ?: node.children.firstNotNullOfOrNull { firstSurvivingPage(it) }
+
+        fun write(nodes: List<Node>, to: PdfOutline) {
+            for (node in nodes) {
+                val item = node.item
+                val ownPage = targetPage(item)
+                val page = ownPage ?: firstSurvivingPage(node) ?: continue
+                val outline = to.addOutline(item.getAsString(PdfName.Title)?.toUnicodeString().orEmpty())
+                val view = destinationArray(item)
+                val destination = PdfArray().apply {
+                    add(page)
+                    if (ownPage != null && view != null && view.size() > 1) {
+                        for (i in 1 until view.size()) add(view.get(i).clone())
+                    } else {
+                        add(PdfName.Fit)
+                    }
+                }
+                outline.addDestination(PdfExplicitDestination(destination))
+                item.getAsArray(PdfName.C)?.let { outline.content.put(PdfName.C, it.clone()) }
+                item.getAsNumber(PdfName.F)?.let { outline.content.put(PdfName.F, it.clone()) }
+                outline.setOpen((item.getAsNumber(PdfName.Count)?.intValue() ?: 0) > 0)
+                write(node.children, outline)
+            }
+        }
+
+        val tree = read(outlinesRoot, 0)
+        if (tree.none { firstSurvivingPage(it) != null }) return
+        write(tree, dest.getOutlines(false))
     }
 
     /**
@@ -1196,6 +1299,9 @@ class PdfToolsRepositoryImpl(
     private companion object {
         /** Pages copied before each flush; bounds heap use to a few pages regardless of file size. */
         const val COPY_BATCH_PAGES = 8
+
+        /** Deeper bookmark nesting than this is treated as corrupt and cut off. */
+        const val MAX_BOOKMARK_DEPTH = 64
 
         /** Longest side of an exported page image; 2x of A4 (1684 px) is well below it. */
         const val MAX_EXPORT_IMAGE_SIDE_PX = 4096f

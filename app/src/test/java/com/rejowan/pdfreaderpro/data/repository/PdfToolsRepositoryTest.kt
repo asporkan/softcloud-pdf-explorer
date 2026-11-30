@@ -22,6 +22,10 @@ import com.itextpdf.kernel.geom.PageSize
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfName
+import com.itextpdf.kernel.pdf.PdfArray
+import com.itextpdf.kernel.pdf.navigation.PdfStringDestination
+import com.itextpdf.kernel.pdf.PdfOutline
+import com.itextpdf.kernel.pdf.PdfDictionary
 import com.itextpdf.kernel.pdf.PdfWriter
 import com.itextpdf.kernel.pdf.canvas.parser.PdfTextExtractor
 import com.itextpdf.kernel.pdf.navigation.PdfExplicitDestination
@@ -987,6 +991,158 @@ class PdfToolsRepositoryTest {
         assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
         assertEquals(10, pageWidths(out("img.pdf")).size)
         assertEquals(10, imageXObjectCount(out("img.pdf")))
+    }
+    // endregion
+
+    // region Bookmarks in single-file tools (F4-4)
+    /** 20 pages; B1(p1)[B1.1(p3), B1.2(p9)], B2(p12)[B2.1(p17)], B3(p20). Page width = 100 + page. */
+    private fun createOutlinedPdf(name: String): String {
+        val file = File(tempFolder.root, name)
+        PdfDocument(PdfWriter(file.absolutePath)).use { pdf ->
+            val document = Document(pdf, PageSize(101f, 400f))
+            for (page in 1..20) {
+                if (page > 1) document.add(AreaBreak(PageSize((100 + page).toFloat(), 400f)))
+                document.add(Paragraph("p$page"))
+            }
+            val root = pdf.getOutlines(false)
+            fun add(parent: PdfOutline, title: String, page: Int): PdfOutline =
+                parent.addOutline(title).apply { addDestination(PdfExplicitDestination.createFit(pdf.getPage(page))) }
+            val b1 = add(root, "B1", 1)
+            add(b1, "B1.1", 3)
+            add(b1, "B1.2", 9)
+            val b2 = add(root, "B2", 12)
+            add(b2, "B2.1", 17)
+            add(root, "B3", 20)
+            document.close()
+        }
+        return file.absolutePath
+    }
+
+    /** "title->width of the target page" per bookmark, indented by depth; null target = no page. */
+    private fun outlineTree(path: String): List<String> =
+        PdfDocument(PdfReader(path)).use { pdf ->
+            val names = pdf.catalog.getNameTree(PdfName.Dests)
+            val lines = mutableListOf<String>()
+            fun walk(node: PdfOutline, depth: Int) {
+                for (child in node.allChildren) {
+                    val page = child.destination?.getDestinationPage(names) as? PdfDictionary
+                    val width = page?.let { pdf.getPage(it)?.pageSize?.width?.toInt() }
+                    lines += "  ".repeat(depth) + "${child.title}->$width"
+                    walk(child, depth + 1)
+                }
+            }
+            pdf.getOutlines(false)?.let { walk(it, 0) }
+            lines
+        }
+
+    private val fullTree = listOf(
+        "B1->101", "  B1.1->103", "  B1.2->109", "B2->112", "  B2.1->117", "B3->120"
+    )
+
+    @Test
+    fun `page-editing tools keep the whole bookmark tree`() = runTest {
+        repository = createRepository()
+        val input = createOutlinedPdf("o.pdf")
+
+        assertTrue(repository.rotatePages(input, out("rot.pdf"), 90, listOf(2)).isSuccess)
+        assertEquals(fullTree, outlineTree(out("rot.pdf")))
+
+        assertTrue(repository.compressPdf(input, out("cmp.pdf"), 0.5f).isSuccess)
+        assertEquals(fullTree, outlineTree(out("cmp.pdf")))
+
+        assertTrue(
+            repository.addTextWatermark(
+                input, out("wm.pdf"), PdfToolsRepository.TextWatermarkConfig(text = "X"), null
+            ).isSuccess
+        )
+        assertEquals(fullTree, outlineTree(out("wm.pdf")))
+
+        assertTrue(
+            repository.addPageNumbers(input, out("pn.pdf"), PdfToolsRepository.PageNumberConfig(), null).isSuccess
+        )
+        assertEquals(fullTree, outlineTree(out("pn.pdf")))
+    }
+
+    @Test
+    fun `reorder keeps bookmarks pointing at the same content`() = runTest {
+        repository = createRepository()
+        val input = createOutlinedPdf("o.pdf")
+
+        assertTrue(repository.reorderPages(input, out("re.pdf"), (1..20).reversed().toList()).isSuccess)
+
+        assertEquals(fullTree, outlineTree(out("re.pdf")))
+    }
+
+    @Test
+    fun `removed pages drop their own bookmarks`() = runTest {
+        repository = createRepository()
+        val input = createOutlinedPdf("o.pdf")
+
+        assertTrue(repository.removePages(input, out("rm.pdf"), listOf(9, 17, 20)).isSuccess)
+
+        assertEquals(listOf("B1->101", "  B1.1->103", "B2->112"), outlineTree(out("rm.pdf")))
+    }
+
+    @Test
+    fun `split parts and extracted pages keep only their bookmarks`() = runTest {
+        repository = createRepository()
+        val input = createOutlinedPdf("o.pdf")
+
+        val parts = repository.splitPdf(input, tempFolder.root.absolutePath, listOf("1-10", "11-20")).getOrThrow()
+        assertEquals(listOf("B1->101", "  B1.1->103", "  B1.2->109"), outlineTree(parts[0]))
+        assertEquals(listOf("B2->112", "  B2.1->117", "B3->120"), outlineTree(parts[1]))
+
+        assertTrue(repository.extractPages(input, out("ex.pdf"), listOf(12, 17, 20)).isSuccess)
+        assertEquals(listOf("B2->112", "  B2.1->117", "B3->120"), outlineTree(out("ex.pdf")))
+    }
+
+    @Test
+    fun `a heading whose page was removed points at its first remaining child`() = runTest {
+        repository = createRepository()
+        val input = createOutlinedPdf("o.pdf")
+
+        assertTrue(repository.removePages(input, out("rm12.pdf"), listOf(12)).isSuccess)
+
+        assertEquals(
+            listOf("B1->101", "  B1.1->103", "  B1.2->109", "B2->117", "  B2.1->117", "B3->120"),
+            outlineTree(out("rm12.pdf"))
+        )
+    }
+
+    @Test
+    fun `bookmark view and named destinations survive`() = runTest {
+        repository = createRepository()
+        val file = File(tempFolder.root, "named.pdf")
+        PdfDocument(PdfWriter(file.absolutePath)).use { pdf ->
+            val document = Document(pdf, PageSize(101f, 400f))
+            for (page in 1..12) {
+                if (page > 1) document.add(AreaBreak(PageSize((100 + page).toFloat(), 400f)))
+                document.add(Paragraph("p$page"))
+            }
+            pdf.addNamedDestination("sec10", PdfExplicitDestination.createXYZ(pdf.getPage(10), 0f, 300f, 2f).pdfObject)
+            val root = pdf.getOutlines(false)
+            root.addOutline("Named").addDestination(PdfStringDestination("sec10"))
+            root.addOutline("XYZ").addDestination(PdfExplicitDestination.createXYZ(pdf.getPage(11), 5f, 250f, 1.5f))
+            document.close()
+        }
+
+        assertTrue(repository.rotatePages(file.absolutePath, out("nv.pdf"), 180, null).isSuccess)
+
+        assertEquals(listOf("Named->110", "XYZ->111"), outlineTree(out("nv.pdf")))
+        PdfDocument(PdfReader(out("nv.pdf"))).use { pdf ->
+            val view = pdf.getOutlines(false).allChildren[1].destination.pdfObject as PdfArray
+            assertEquals(listOf("/XYZ", "5", "250", "1.5"), (1 until view.size()).map { view.get(it).toString() })
+        }
+    }
+
+    @Test
+    fun `a pdf without bookmarks gets no bookmark tree`() = runTest {
+        repository = createRepository()
+        val input = createPdf("plain.pdf", 1, pages = 10)
+
+        assertTrue(repository.rotatePages(input, out("plain_r.pdf"), 90, null).isSuccess)
+
+        PdfDocument(PdfReader(out("plain_r.pdf"))).use { pdf -> assertFalse(pdf.hasOutlines()) }
     }
     // endregion
 }

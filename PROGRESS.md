@@ -12,5 +12,4 @@
 - [ ] @android-dev · F3-3. Sonraki sürüm adayları: Checkbox satırları toggleable, PageScrubber tutamaç boyutu, lint uyarıları (PluralsCandidate, StaticFieldLeak, TrustAllX509TrustManager incelemesi), reklam/ücretli özellik planı; Play önerisi: uçtan uca (edge-to-edge) ekran için sonlandırılmış API/parametre kullanımı (0.6.1 sürüm kontrol panelinde 2 öneri)
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
-- [ ] @android-dev · F4-4. Yer imleri tek dosya araçlarında korunsun (Döndür, Sırala, Sıkıştır, Filigran, Sayfa No, Sayfa Sil/Çıkar, Böl) — şu an çıktıda yer imi yok, Birleştir koruyor (kullanıcı kararı 2026-11-30). copyPagesFlushing partileriyle yer imi ağacının tekrarlanmadığı ve silinen/başka parçaya düşen sayfaların hedeflerinin düştüğü testle doğrulanmalı
 - [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)

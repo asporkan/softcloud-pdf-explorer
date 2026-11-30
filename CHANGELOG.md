@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Rotate, Reorder, Compress, Watermark, Page numbers, Remove/Extract pages and Split dropped the PDF's bookmarks (table of contents); the bookmark tree is now kept with its pages, order, view and style, and bookmarks of removed pages are left out
+- Page numbers "Page X" and "X of Y" were stamped in English in every language; they now use the app language like the preview
+
+---
+
 ## [0.6.2] - 2026-11-30
 
 ### Added
