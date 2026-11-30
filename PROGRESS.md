@@ -13,3 +13,4 @@
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @android-dev · F4-3. Dosya işlemleri: PDF'i başka klasöre kopyala / taşı (+ gerekirse klasör oluştur) — müşteri isteği 2026-11-30. Önce tasarım: SAF/MediaStore ile Android 7–16, kaynak/hedef izinleri, Son Açılanlar/Favoriler yol güncellemesi
+- [ ] @android-dev · F4-4. Yer imleri tek dosya araçlarında korunsun (Döndür, Sırala, Sıkıştır, Filigran, Sayfa No, Sayfa Sil/Çıkar, Böl) — şu an çıktıda yer imi yok, Birleştir koruyor (kullanıcı kararı 2026-11-30). copyPagesFlushing partileriyle yer imi ağacının tekrarlanmadığı ve silinen/başka parçaya düşen sayfaların hedeflerinin düştüğü testle doğrulanmalı
