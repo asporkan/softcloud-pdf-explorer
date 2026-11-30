@@ -1,5 +1,6 @@
 package com.rejowan.pdfreaderpro.presentation.viewmodel
 
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import android.net.Uri
 import app.cash.turbine.test
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
@@ -56,7 +57,10 @@ class SearchViewModelTest {
         return SearchViewModel(
             pdfFileRepository = pdfFileRepository,
             favoriteRepository = favoriteRepository,
-            recentRepository = recentRepository
+            recentRepository = recentRepository,
+            pathReferenceUpdater = PathReferenceUpdater(
+                favoriteRepository, recentRepository, mockk(relaxed = true), mockk(relaxed = true)
+            )
         )
     }
 

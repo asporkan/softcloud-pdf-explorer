@@ -32,6 +32,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
@@ -81,6 +83,8 @@ private val AccentPurple: AccentTone @Composable get() = MaterialTheme.accents.p
 private val AccentTeal: AccentTone @Composable get() = MaterialTheme.accents.teal
 private val AccentOrange: AccentTone @Composable get() = MaterialTheme.accents.orange
 private val AccentRed: AccentTone @Composable get() = MaterialTheme.accents.red
+private val AccentIndigo: AccentTone @Composable get() = MaterialTheme.accents.indigo
+private val AccentGreen: AccentTone @Composable get() = MaterialTheme.accents.green
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,7 +97,9 @@ fun FileOptionsSheet(
     onRenameClick: () -> Unit,
     onInfoClick: () -> Unit,
     onDeleteClick: () -> Unit,
-    onRemoveFromRecentsClick: (() -> Unit)? = null
+    onRemoveFromRecentsClick: (() -> Unit)? = null,
+    onCopyClick: (() -> Unit)? = null,
+    onMoveClick: (() -> Unit)? = null
 ) {
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -108,7 +114,9 @@ fun FileOptionsSheet(
             onRenameClick = onRenameClick,
             onInfoClick = onInfoClick,
             onDeleteClick = onDeleteClick,
-            onRemoveFromRecentsClick = onRemoveFromRecentsClick
+            onRemoveFromRecentsClick = onRemoveFromRecentsClick,
+            onCopyClick = onCopyClick,
+            onMoveClick = onMoveClick
         )
     } else {
         FileOptionsBottomSheet(
@@ -120,7 +128,9 @@ fun FileOptionsSheet(
             onRenameClick = onRenameClick,
             onInfoClick = onInfoClick,
             onDeleteClick = onDeleteClick,
-            onRemoveFromRecentsClick = onRemoveFromRecentsClick
+            onRemoveFromRecentsClick = onRemoveFromRecentsClick,
+            onCopyClick = onCopyClick,
+            onMoveClick = onMoveClick
         )
     }
 }
@@ -136,7 +146,9 @@ private fun FileOptionsBottomSheet(
     onRenameClick: () -> Unit,
     onInfoClick: () -> Unit,
     onDeleteClick: () -> Unit,
-    onRemoveFromRecentsClick: (() -> Unit)?
+    onRemoveFromRecentsClick: (() -> Unit)?,
+    onCopyClick: (() -> Unit)?,
+    onMoveClick: (() -> Unit)?
 ) {
     // Open fully: half-expanded, the last action ("Delete") sat under the navigation bar.
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -159,6 +171,8 @@ private fun FileOptionsBottomSheet(
             onInfoClick = onInfoClick,
             onDeleteClick = onDeleteClick,
             onRemoveFromRecentsClick = onRemoveFromRecentsClick,
+            onCopyClick = onCopyClick,
+            onMoveClick = onMoveClick,
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp)
@@ -176,7 +190,9 @@ private fun FileOptionsSideSheet(
     onRenameClick: () -> Unit,
     onInfoClick: () -> Unit,
     onDeleteClick: () -> Unit,
-    onRemoveFromRecentsClick: (() -> Unit)?
+    onRemoveFromRecentsClick: (() -> Unit)?,
+    onCopyClick: (() -> Unit)?,
+    onMoveClick: (() -> Unit)?
 ) {
     var isVisible by remember { mutableStateOf(false) }
 
@@ -235,6 +251,8 @@ private fun FileOptionsSideSheet(
                     onInfoClick = onInfoClick,
                     onDeleteClick = onDeleteClick,
                     onRemoveFromRecentsClick = onRemoveFromRecentsClick,
+                    onCopyClick = onCopyClick,
+                    onMoveClick = onMoveClick,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(
@@ -259,6 +277,8 @@ private fun FileOptionsContent(
     onInfoClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onRemoveFromRecentsClick: (() -> Unit)?,
+    onCopyClick: (() -> Unit)?,
+    onMoveClick: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -333,6 +353,36 @@ private fun FileOptionsContent(
                 onDismiss()
             }
         )
+
+        if (onCopyClick != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            FileActionCard(
+                icon = Icons.Outlined.ContentCopy,
+                label = stringResource(R.string.file_copy_action),
+                description = stringResource(R.string.file_copy_desc),
+                accentColor = AccentIndigo,
+                animationDelay = 160,
+                onClick = {
+                    onCopyClick()
+                    onDismiss()
+                }
+            )
+        }
+
+        if (onMoveClick != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            FileActionCard(
+                icon = Icons.AutoMirrored.Outlined.DriveFileMove,
+                label = stringResource(R.string.file_move_action),
+                description = stringResource(R.string.file_move_desc),
+                accentColor = AccentGreen,
+                animationDelay = 170,
+                onClick = {
+                    onMoveClick()
+                    onDismiss()
+                }
+            )
+        }
 
         Spacer(modifier = Modifier.height(4.dp))
 

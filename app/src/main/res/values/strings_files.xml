@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copy / move PDFs to another folder (F4-3) -->
+    <string name="file_copy_action">Copy</string>
+    <string name="file_copy_desc">Copy to another folder</string>
+    <string name="file_move_action">Move</string>
+    <string name="file_move_desc">Move to another folder</string>
+
+    <string name="transfer_copy_title">Copy to</string>
+    <string name="transfer_move_title">Move to</string>
+    <plurals name="transfer_file_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="transfer_copy_here">Copy here</string>
+    <string name="transfer_move_here">Move here</string>
+    <string name="transfer_already_here">The files are already in this folder</string>
+    <string name="transfer_not_writable">Can\'t save to this folder</string>
+    <string name="transfer_folder_up">Parent folder</string>
+    <string name="transfer_choose_storage">Choose storage</string>
+    <string name="transfer_internal_storage">Internal storage</string>
+    <string name="transfer_external_storage">SD card / USB</string>
+    <string name="transfer_no_folders">No folders here</string>
+
+    <string name="transfer_new_folder">New folder</string>
+    <string name="transfer_folder_name">Folder name</string>
+    <string name="transfer_create">Create</string>
+    <string name="transfer_folder_name_empty">Enter a name</string>
+    <string name="transfer_folder_name_invalid">The name can\'t contain / \\ : * ? \" &lt; &gt; |</string>
+    <string name="transfer_folder_name_exists">A folder with this name already exists</string>
+    <string name="transfer_folder_create_failed">Couldn\'t create the folder</string>
+
+    <string name="transfer_conflict_title">File already exists</string>
+    <string name="transfer_conflict_message">\"%1$s\" already exists in this folder.</string>
+    <string name="transfer_keep_both">Keep both</string>
+    <string name="transfer_replace">Replace</string>
+    <string name="transfer_skip">Skip</string>
+    <plurals name="transfer_apply_to_all">
+        <item quantity="one">Do the same for the other %d file</item>
+        <item quantity="other">Do the same for the other %d files</item>
+    </plurals>
+
+    <string name="transfer_copying">Copying… %1$d/%2$d</string>
+    <string name="transfer_moving">Moving… %1$d/%2$d</string>
+    <plurals name="transfer_copied">
+        <item quantity="one">%d file copied</item>
+        <item quantity="other">%d files copied</item>
+    </plurals>
+    <plurals name="transfer_moved">
+        <item quantity="one">%d file moved</item>
+        <item quantity="other">%d files moved</item>
+    </plurals>
+    <plurals name="transfer_skipped">
+        <item quantity="one">%d skipped</item>
+        <item quantity="other">%d skipped</item>
+    </plurals>
+    <plurals name="transfer_failed">
+        <item quantity="one">%d file failed</item>
+        <item quantity="other">%d files failed</item>
+    </plurals>
+</resources>

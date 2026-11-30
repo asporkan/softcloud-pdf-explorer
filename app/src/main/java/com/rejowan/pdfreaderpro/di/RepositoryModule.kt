@@ -1,6 +1,7 @@
 package com.rejowan.pdfreaderpro.di
 
 import com.rejowan.pdfreaderpro.data.repository.FavoriteRepositoryImpl
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import com.rejowan.pdfreaderpro.data.repository.PdfFileRepositoryImpl
 import com.rejowan.pdfreaderpro.data.repository.PdfToolsRepositoryImpl
 import com.rejowan.pdfreaderpro.data.repository.PreferencesRepositoryImpl
@@ -26,4 +27,5 @@ val repositoryModule = module {
     }
     single<PreferencesRepository> { PreferencesRepositoryImpl(get()) }
     single<PdfToolsRepository> { PdfToolsRepositoryImpl(androidContext()) }
+    single { PathReferenceUpdater(get(), get(), get(), get()) }
 }

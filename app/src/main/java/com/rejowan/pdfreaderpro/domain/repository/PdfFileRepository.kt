@@ -2,6 +2,8 @@ package com.rejowan.pdfreaderpro.domain.repository
 
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.model.PdfFolder
+import com.rejowan.pdfreaderpro.util.ConflictResolution
+import com.rejowan.pdfreaderpro.util.TransferMode
 import kotlinx.coroutines.flow.Flow
 
 interface PdfFileRepository {
@@ -22,5 +24,16 @@ interface PdfFileRepository {
 
     /** Batch variant of [deletePdf]: one result per path (same order), a single list refresh at the end. */
     suspend fun deletePdfs(paths: List<String>): List<Result<Unit>>
+
+    /**
+     * Copies or moves the PDF at [path] into [destDir]. Returns the new path, or null when the
+     * name was taken and [conflict] is [ConflictResolution.SKIP]. Call [refreshPdfs] after a batch.
+     */
+    suspend fun transferPdf(
+        path: String,
+        destDir: String,
+        mode: TransferMode,
+        conflict: ConflictResolution
+    ): Result<String?>
     suspend fun refreshPdfs()
 }

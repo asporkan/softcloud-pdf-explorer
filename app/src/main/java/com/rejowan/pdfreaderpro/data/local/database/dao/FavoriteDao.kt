@@ -38,8 +38,9 @@ interface FavoriteDao {
     @Query("SELECT COUNT(*) FROM favorites")
     suspend fun getCount(): Int
 
-    @Query("UPDATE favorites SET path = :newPath, name = :newName WHERE path = :oldPath")
-    suspend fun updatePath(oldPath: String, newPath: String, newName: String)
+    /** Rename or move: [newParentFolder] is the new file's parent directory path. */
+    @Query("UPDATE favorites SET path = :newPath, name = :newName, parentFolder = :newParentFolder WHERE path = :oldPath")
+    suspend fun updatePath(oldPath: String, newPath: String, newName: String, newParentFolder: String)
 
     @Query("SELECT * FROM favorites")
     suspend fun getAllFavoritesSync(): List<FavoriteEntity>

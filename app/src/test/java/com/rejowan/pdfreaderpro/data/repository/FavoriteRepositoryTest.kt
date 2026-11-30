@@ -320,4 +320,11 @@ class FavoriteRepositoryTest {
         coVerify(exactly = 0) { favoriteDao.deleteByPath(any()) }
     }
     // endregion
+
+    @Test
+    fun `updatePath also moves the favorite to its new folder`() = runTest {
+        repository.updatePath("/storage/A/x.pdf", "/storage/B/y.pdf", "y.pdf")
+
+        coVerify { favoriteDao.updatePath("/storage/A/x.pdf", "/storage/B/y.pdf", "y.pdf", "/storage/B") }
+    }
 }

@@ -1,5 +1,6 @@
 package com.rejowan.pdfreaderpro.presentation.viewmodel
 
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import android.net.Uri
 import app.cash.turbine.test
 import com.rejowan.pdfreaderpro.domain.model.AppPreferences
@@ -71,7 +72,10 @@ class HomeViewModelTest {
             pdfFileRepository = pdfFileRepository,
             recentRepository = recentRepository,
             favoriteRepository = favoriteRepository,
-            preferencesRepository = preferencesRepository
+            preferencesRepository = preferencesRepository,
+            pathReferenceUpdater = PathReferenceUpdater(
+                favoriteRepository, recentRepository, mockk(relaxed = true), mockk(relaxed = true)
+            )
         )
     }
 

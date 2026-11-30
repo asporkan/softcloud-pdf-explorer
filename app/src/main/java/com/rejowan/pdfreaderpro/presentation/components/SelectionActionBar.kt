@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CallMerge
+import androidx.compose.material.icons.automirrored.filled.DriveFileMove
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.SelectAll
@@ -49,6 +51,8 @@ private val SelectionBlue: AccentTone @Composable get() = MaterialTheme.accents.
 private val AccentRed: AccentTone @Composable get() = MaterialTheme.accents.red
 private val AccentPurple: AccentTone @Composable get() = MaterialTheme.accents.purple
 private val AccentTeal: AccentTone @Composable get() = MaterialTheme.accents.teal
+private val AccentIndigo: AccentTone @Composable get() = MaterialTheme.accents.indigo
+private val AccentGreen: AccentTone @Composable get() = MaterialTheme.accents.green
 
 @Composable
 fun SelectionActionBar(
@@ -59,7 +63,9 @@ fun SelectionActionBar(
     onMerge: () -> Unit,
     onShare: () -> Unit,
     onDelete: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCopy: (() -> Unit)? = null,
+    onMove: (() -> Unit)? = null
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -179,6 +185,28 @@ fun SelectionActionBar(
                     modifier = Modifier.weight(1f)
                 )
 
+                if (onCopy != null) {
+                    ActionButton(
+                        icon = Icons.Default.ContentCopy,
+                        label = stringResource(R.string.file_copy_action),
+                        tone = AccentIndigo,
+                        enabled = selectedCount > 0,
+                        onClick = onCopy,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                if (onMove != null) {
+                    ActionButton(
+                        icon = Icons.AutoMirrored.Filled.DriveFileMove,
+                        label = stringResource(R.string.file_move_action),
+                        tone = AccentGreen,
+                        enabled = selectedCount > 0,
+                        onClick = onMove,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
                 // Delete button
                 ActionButton(
                     icon = Icons.Default.Delete,
@@ -250,7 +278,9 @@ fun AnimatedSelectionActionBar(
     onMerge: () -> Unit,
     onShare: () -> Unit,
     onDelete: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCopy: (() -> Unit)? = null,
+    onMove: (() -> Unit)? = null
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -265,7 +295,9 @@ fun AnimatedSelectionActionBar(
             onSelectAll = onSelectAll,
             onMerge = onMerge,
             onShare = onShare,
-            onDelete = onDelete
+            onDelete = onDelete,
+            onCopy = onCopy,
+            onMove = onMove
         )
     }
 }

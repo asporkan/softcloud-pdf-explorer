@@ -91,6 +91,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.presentation.components.showDeleteResult
+import com.rejowan.pdfreaderpro.presentation.components.filetransfer.FileTransferHost
+import com.rejowan.pdfreaderpro.util.TransferMode
 import com.rejowan.pdfreaderpro.presentation.components.EmptySearchState
 import com.rejowan.pdfreaderpro.presentation.components.FileOptionsSheet
 import com.rejowan.pdfreaderpro.presentation.components.LoadingState
@@ -256,9 +258,13 @@ fun SearchScreen(
             onDeleteClick = {
                 fileForDialog = file
                 showDeleteDialog = true
-            }
+            },
+            onCopyClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.COPY) },
+            onMoveClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.MOVE) }
         )
     }
+
+    FileTransferHost(viewModel.fileTransfer)
 
     // Rename Sheet
     if (showRenameDialog) {

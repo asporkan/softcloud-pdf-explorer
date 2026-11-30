@@ -39,6 +39,10 @@ interface BookmarkDao {
     @Query("DELETE FROM bookmarks WHERE pdfPath = :pdfPath")
     suspend fun deleteAllForPdf(pdfPath: String)
 
+    /** Keeps bookmarks with their PDF after a rename or move. */
+    @Query("UPDATE bookmarks SET pdfPath = :newPath WHERE pdfPath = :oldPath")
+    suspend fun updatePath(oldPath: String, newPath: String)
+
     @Query("DELETE FROM bookmarks")
     suspend fun clearAll()
 }

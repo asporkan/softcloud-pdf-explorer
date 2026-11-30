@@ -2,6 +2,7 @@ package com.rejowan.pdfreaderpro.presentation.screens.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import com.rejowan.pdfreaderpro.domain.model.FolderSortOption
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.model.PdfFolder
@@ -12,7 +13,7 @@ import com.rejowan.pdfreaderpro.domain.repository.FavoriteRepository
 import com.rejowan.pdfreaderpro.domain.repository.PdfFileRepository
 import com.rejowan.pdfreaderpro.domain.repository.PreferencesRepository
 import com.rejowan.pdfreaderpro.domain.repository.RecentRepository
-import java.io.File
+import com.rejowan.pdfreaderpro.presentation.components.filetransfer.FileTransferController
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -28,8 +29,17 @@ class HomeViewModel(
     private val pdfFileRepository: PdfFileRepository,
     private val recentRepository: RecentRepository,
     private val favoriteRepository: FavoriteRepository,
-    private val preferencesRepository: PreferencesRepository
+    private val preferencesRepository: PreferencesRepository,
+    private val pathReferenceUpdater: PathReferenceUpdater
 ) : ViewModel() {
+
+    /** Copy/move flow for the file menu and the selection bar. */
+    val fileTransfer = FileTransferController(
+        scope = viewModelScope,
+        pdfFileRepository = pdfFileRepository,
+        pathReferenceUpdater = pathReferenceUpdater,
+        onFinished = ::exitSelectionMode
+    )
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
@@ -273,18 +283,15 @@ class HomeViewModel(
     }
 
     /**
-     * Renames a file and updates the path in favorites and recent databases.
+     * Renames a file and moves its recents/favorites/bookmarks/annotations to the new path.
      * Returns true if successful, false otherwise.
      */
     fun renameFile(oldPath: String, newName: String, onComplete: (Boolean) -> Unit) {
         viewModelScope.launch {
             val newPath = pdfFileRepository.renamePdf(oldPath, newName).getOrNull()
             if (newPath != null) {
-                val newFileName = File(newPath).name
-                // Update path in favorites if present
-                favoriteRepository.updatePath(oldPath, newPath, newFileName)
-                // Update path in recent if present
-                recentRepository.updatePath(oldPath, newPath, newFileName)
+                // Recents, favorites, bookmarks and annotations all follow the file.
+                pathReferenceUpdater.onMoved(oldPath, newPath)
                 onComplete(true)
             } else {
                 onComplete(false)

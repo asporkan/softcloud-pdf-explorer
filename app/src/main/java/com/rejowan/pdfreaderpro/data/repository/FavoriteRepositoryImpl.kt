@@ -64,7 +64,8 @@ class FavoriteRepositoryImpl(
     }
 
     override suspend fun updatePath(oldPath: String, newPath: String, newName: String) {
-        favoriteDao.updatePath(oldPath, newPath, newName)
+        // parentFolder must follow too, or a moved favorite keeps showing its old folder.
+        favoriteDao.updatePath(oldPath, newPath, newName, File(newPath).parent.orEmpty())
     }
 
     override suspend fun cleanupMissingFiles() {

@@ -2,11 +2,12 @@ package com.rejowan.pdfreaderpro.presentation.screens.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.repository.FavoriteRepository
 import com.rejowan.pdfreaderpro.domain.repository.PdfFileRepository
 import com.rejowan.pdfreaderpro.domain.repository.RecentRepository
-import java.io.File
+import com.rejowan.pdfreaderpro.presentation.components.filetransfer.FileTransferController
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,8 +26,16 @@ import kotlinx.coroutines.launch
 class SearchViewModel(
     private val pdfFileRepository: PdfFileRepository,
     private val favoriteRepository: FavoriteRepository,
-    private val recentRepository: RecentRepository
+    private val recentRepository: RecentRepository,
+    private val pathReferenceUpdater: PathReferenceUpdater
 ) : ViewModel() {
+
+    /** Copy/move flow for the file menu. */
+    val fileTransfer = FileTransferController(
+        scope = viewModelScope,
+        pdfFileRepository = pdfFileRepository,
+        pathReferenceUpdater = pathReferenceUpdater
+    )
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
@@ -71,18 +80,15 @@ class SearchViewModel(
     }
 
     /**
-     * Renames a file and updates the path in favorites and recent databases.
+     * Renames a file and moves its recents/favorites/bookmarks/annotations to the new path.
      */
     fun renameFile(oldPath: String, newName: String, onComplete: (Boolean) -> Unit) {
         viewModelScope.launch {
             // The repository refreshes the shared list, so the search results update on their own.
             val newPath = pdfFileRepository.renamePdf(oldPath, newName).getOrNull()
             if (newPath != null) {
-                val newFileName = File(newPath).name
-                // Update path in favorites if present
-                favoriteRepository.updatePath(oldPath, newPath, newFileName)
-                // Update path in recent if present
-                recentRepository.updatePath(oldPath, newPath, newFileName)
+                // Recents, favorites, bookmarks and annotations all follow the file.
+                pathReferenceUpdater.onMoved(oldPath, newPath)
                 onComplete(true)
             } else {
                 onComplete(false)

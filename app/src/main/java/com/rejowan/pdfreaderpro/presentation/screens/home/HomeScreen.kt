@@ -79,6 +79,8 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.model.PdfFolder
 import com.rejowan.pdfreaderpro.presentation.components.showBatchDeleteResult
+import com.rejowan.pdfreaderpro.presentation.components.filetransfer.FileTransferHost
+import com.rejowan.pdfreaderpro.util.TransferMode
 import com.rejowan.pdfreaderpro.presentation.components.showDeleteResult
 import com.rejowan.pdfreaderpro.presentation.components.AnimatedBottomNav
 import com.rejowan.pdfreaderpro.presentation.components.AnimatedSelectionActionBar
@@ -554,6 +556,8 @@ fun HomeScreen(
                 onDelete = {
                     showBatchDeleteConfirm = true
                 },
+                onCopy = { viewModel.fileTransfer.start(selectedPaths.toList(), TransferMode.COPY) },
+                onMove = { viewModel.fileTransfer.start(selectedPaths.toList(), TransferMode.MOVE) },
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         } else {
@@ -616,9 +620,13 @@ fun HomeScreen(
             },
             onRemoveFromRecentsClick = if (selectedFileFromRecent) {
                 { viewModel.removeFromRecent(file.path) }
-            } else null
+            } else null,
+            onCopyClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.COPY) },
+            onMoveClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.MOVE) }
         )
     }
+
+    FileTransferHost(viewModel.fileTransfer)
 
     // Folder Options Sheet
     selectedFolder?.let { folder ->

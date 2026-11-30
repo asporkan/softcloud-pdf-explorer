@@ -36,6 +36,10 @@ interface AnnotationDao {
     @Query("DELETE FROM annotations WHERE pdfPath = :pdfPath")
     suspend fun deleteAllForPdf(pdfPath: String)
 
+    /** Keeps annotations with their PDF after a rename or move. */
+    @Query("UPDATE annotations SET pdfPath = :newPath WHERE pdfPath = :oldPath")
+    suspend fun updatePath(oldPath: String, newPath: String)
+
     @Query("DELETE FROM annotations WHERE pdfPath = :pdfPath AND pageNumber = :pageNumber")
     suspend fun deleteAllForPage(pdfPath: String, pageNumber: Int)
 

@@ -1,5 +1,6 @@
 package com.rejowan.pdfreaderpro.presentation.viewmodel
 
+import com.rejowan.pdfreaderpro.data.repository.PathReferenceUpdater
 import android.net.Uri
 import app.cash.turbine.test
 import com.rejowan.pdfreaderpro.domain.model.AppPreferences
@@ -97,7 +98,10 @@ class FolderDetailViewModelTest {
             pdfFileRepository = pdfFileRepository,
             favoriteRepository = favoriteRepository,
             preferencesRepository = preferencesRepository,
-            recentRepository = recentRepository
+            recentRepository = recentRepository,
+            pathReferenceUpdater = PathReferenceUpdater(
+                favoriteRepository, recentRepository, mockk(relaxed = true), mockk(relaxed = true)
+            )
         )
     }
 

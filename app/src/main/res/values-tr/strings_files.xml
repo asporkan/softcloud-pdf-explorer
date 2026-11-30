@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PDF'i başka klasöre kopyala / taşı (F4-3) -->
+    <string name="file_copy_action">Kopyala</string>
+    <string name="file_copy_desc">Başka bir klasöre kopyalayın</string>
+    <string name="file_move_action">Taşı</string>
+    <string name="file_move_desc">Başka bir klasöre taşıyın</string>
+
+    <string name="transfer_copy_title">Şuraya kopyala</string>
+    <string name="transfer_move_title">Şuraya taşı</string>
+    <plurals name="transfer_file_count">
+        <item quantity="one">%d dosya</item>
+        <item quantity="other">%d dosya</item>
+    </plurals>
+    <string name="transfer_copy_here">Buraya kopyala</string>
+    <string name="transfer_move_here">Buraya taşı</string>
+    <string name="transfer_already_here">Dosyalar zaten bu klasörde</string>
+    <string name="transfer_not_writable">Bu klasöre kaydedilemiyor</string>
+    <string name="transfer_folder_up">Üst klasör</string>
+    <string name="transfer_choose_storage">Depolama seçin</string>
+    <string name="transfer_internal_storage">Dahili depolama</string>
+    <string name="transfer_external_storage">SD kart / USB</string>
+    <string name="transfer_no_folders">Burada klasör yok</string>
+
+    <string name="transfer_new_folder">Yeni klasör</string>
+    <string name="transfer_folder_name">Klasör adı</string>
+    <string name="transfer_create">Oluştur</string>
+    <string name="transfer_folder_name_empty">Bir ad girin</string>
+    <string name="transfer_folder_name_invalid">Ad şu karakterleri içeremez: / \\ : * ? \" &lt; &gt; |</string>
+    <string name="transfer_folder_name_exists">Bu adda bir klasör zaten var</string>
+    <string name="transfer_folder_create_failed">Klasör oluşturulamadı</string>
+
+    <string name="transfer_conflict_title">Dosya zaten var</string>
+    <string name="transfer_conflict_message">\"%1$s\" bu klasörde zaten var.</string>
+    <string name="transfer_keep_both">İkisini de tut</string>
+    <string name="transfer_replace">Değiştir</string>
+    <string name="transfer_skip">Atla</string>
+    <plurals name="transfer_apply_to_all">
+        <item quantity="one">Kalan %d dosyaya da uygula</item>
+        <item quantity="other">Kalan %d dosyaya da uygula</item>
+    </plurals>
+
+    <string name="transfer_copying">Kopyalanıyor… %1$d/%2$d</string>
+    <string name="transfer_moving">Taşınıyor… %1$d/%2$d</string>
+    <plurals name="transfer_copied">
+        <item quantity="one">%d dosya kopyalandı</item>
+        <item quantity="other">%d dosya kopyalandı</item>
+    </plurals>
+    <plurals name="transfer_moved">
+        <item quantity="one">%d dosya taşındı</item>
+        <item quantity="other">%d dosya taşındı</item>
+    </plurals>
+    <plurals name="transfer_skipped">
+        <item quantity="one">%d atlandı</item>
+        <item quantity="other">%d atlandı</item>
+    </plurals>
+    <plurals name="transfer_failed">
+        <item quantity="one">%d dosya işlenemedi</item>
+        <item quantity="other">%d dosya işlenemedi</item>
+    </plurals>
+</resources>

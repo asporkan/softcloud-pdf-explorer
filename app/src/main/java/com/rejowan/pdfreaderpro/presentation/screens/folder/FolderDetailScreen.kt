@@ -82,6 +82,8 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.model.ViewMode
 import com.rejowan.pdfreaderpro.presentation.components.showBatchDeleteResult
+import com.rejowan.pdfreaderpro.presentation.components.filetransfer.FileTransferHost
+import com.rejowan.pdfreaderpro.util.TransferMode
 import com.rejowan.pdfreaderpro.presentation.components.showDeleteResult
 import com.rejowan.pdfreaderpro.presentation.components.AnimatedSelectionActionBar
 import com.rejowan.pdfreaderpro.presentation.components.EmptyState
@@ -354,6 +356,8 @@ fun FolderDetailScreen(
             onDelete = {
                 showBatchDeleteConfirm = true
             },
+            onCopy = { viewModel.fileTransfer.start(selectedPaths.toList(), TransferMode.COPY) },
+            onMove = { viewModel.fileTransfer.start(selectedPaths.toList(), TransferMode.MOVE) },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
     }
@@ -388,9 +392,13 @@ fun FolderDetailScreen(
             onDeleteClick = {
                 fileForDialog = file
                 showDeleteDialog = true
-            }
+            },
+            onCopyClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.COPY) },
+            onMoveClick = { viewModel.fileTransfer.start(listOf(file.path), TransferMode.MOVE) }
         )
     }
+
+    FileTransferHost(viewModel.fileTransfer)
 
     // Rename Sheet
     if (showRenameDialog) {

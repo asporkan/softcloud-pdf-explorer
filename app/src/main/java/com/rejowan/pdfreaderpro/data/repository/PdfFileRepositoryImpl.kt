@@ -15,7 +15,10 @@ import android.provider.MediaStore
 import com.rejowan.pdfreaderpro.domain.model.PdfFile
 import com.rejowan.pdfreaderpro.domain.model.PdfFolder
 import com.rejowan.pdfreaderpro.domain.repository.PdfFileRepository
+import com.rejowan.pdfreaderpro.util.ConflictResolution
 import com.rejowan.pdfreaderpro.util.FileOperations
+import com.rejowan.pdfreaderpro.util.FileTransfer
+import com.rejowan.pdfreaderpro.util.TransferMode
 import com.rejowan.pdfreaderpro.util.PdfThumbnailManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -131,6 +134,34 @@ class PdfFileRepositoryImpl(
             removeFromList(paths.filterIndexed { i, _ -> results[i].isSuccess }.toSet())
             refreshPdfs()
             results
+        }
+    }
+
+    override suspend fun transferPdf(
+        path: String,
+        destDir: String,
+        mode: TransferMode,
+        conflict: ConflictResolution
+    ): Result<String?> = withContext(Dispatchers.IO) {
+        try {
+            val result = FileTransfer.transfer(File(path), File(destDir), mode, conflict)
+                ?: return@withContext Result.success(null)
+            val newPath = result.absolutePath
+            if (newPath != path) {
+                when {
+                    mode == TransferMode.COPY -> scanPaths(arrayOf(newPath))
+                    // From Android 11 the FUSE layer updates MediaStore on rename/delete itself.
+                    Build.VERSION.SDK_INT < Build.VERSION_CODES.R -> scanPaths(arrayOf(path, newPath))
+                    else -> {
+                        deleteMediaStoreRows(path)
+                        scanPaths(arrayOf(newPath))
+                    }
+                }
+            }
+            Result.success(newPath)
+        } catch (e: Exception) {
+            Timber.e(e, "Error transferring PDF (%s)", mode)
+            Result.failure(e)
         }
     }
 
