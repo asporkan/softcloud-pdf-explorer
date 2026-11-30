@@ -32,6 +32,7 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
 - 2026-11-26: Koyu temada koyu zemin üstündeki yazı/simge açık renk olur; renkler `presentation/theme/` token'larından gelir, bileşende sabit `Color(0xFF…)` kullanılmaz.
 - 2026-11-30: Büyük işlemde öngörülebilir bellek sınırı (ör. birleştirmede `OutOfMemoryError`) çökme yerine yerelleştirilmiş "Yetersiz bellek" mesajı olarak gösterilir; "çökmeler yutulmaz" kuralının tek istisnasıdır.
 - 2026-11-30: PDF kopyala/taşı (F4-3): hedef uygulamanın kendi klasör gezgininden seçilir (Yeni klasör dahil); işlem tek dosya menüsünde ve çoklu seçim çubuğunda; hedefte aynı ad varsa sorulur (İkisini de tut → "ad (1).pdf" / Değiştir / Atla, çoklu işlemde tümüne uygula). Taşıma ve yeniden adlandırma Son Açılanlar, Favoriler, yer imleri ve notların yolunu birlikte günceller.
+- 2026-12-01: Sürüm adı sürüm kodundan türetilir: `kod/100 . (kod/10)%10 . kod%10` (9 → 0.0.9, 10 → 0.1.0, 100 → 1.0.0); `build.gradle.kts` adı koddan hesaplar, elle yazılmaz. İlk uygulama sonraki yayında (code 9 = 0.0.9); incelemedeki 8 (0.6.2) değişmez.
 
 ## Yerel araçlar
 - **Windows:** Android SDK `C:\Users\DEV-PC\AppData\Local\Android\Sdk` (Gradle); adb `C:/Android/Sdk/platform-tools/adb.exe`.

@@ -1,5 +1,6 @@
 package com.rejowan.pdfreaderpro.presentation.screens.reader.components
 
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
@@ -113,11 +115,17 @@ fun PasswordDialog(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = rememberPassword,
+                            role = Role.Checkbox,
+                            onValueChange = { rememberPassword = it }
+                        )
                 ) {
                     Checkbox(
                         checked = rememberPassword,
-                        onCheckedChange = { rememberPassword = it }
+                        onCheckedChange = null
                     )
                     Text(
                         text = stringResource(R.string.remember_password),

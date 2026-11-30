@@ -13,3 +13,4 @@
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)
+- [ ] @devops · F4-6. Sonraki yayında sürüm adını koddan hesapla (`build.gradle.kts`: versionName = kod/100.(kod/10)%10.kod%10); code 9 → 0.0.9, CHANGELOG başlığı ve Play sürüm adı "9 (0.0.9)" (karar 2026-12-01)

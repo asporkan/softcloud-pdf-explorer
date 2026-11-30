@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.rejowan.pdfreaderpro.presentation.screens.tools.watermark
 
 import android.content.Intent
@@ -11,6 +13,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,6 +21,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,6 +85,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -559,13 +565,13 @@ private fun WatermarkContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onOverwriteChange(!state.overwriteOriginal) }
+                    .toggleable(value = state.overwriteOriginal, role = Role.Checkbox, onValueChange = onOverwriteChange)
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(
                     checked = state.overwriteOriginal,
-                    onCheckedChange = onOverwriteChange,
+                    onCheckedChange = null,
                     colors = CheckboxDefaults.colors(checkedColor = AccentCyan.color)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -1322,10 +1328,10 @@ private fun PositionSelector(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // First row: corners and center
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(0.dp)
+        // All positions; chips wrap onto a second line when they don't fit
+        FlowRow(
+            // 8dp gap between chips (0dp made their borders touch); wraps instead of hiding chips off-screen.
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             WatermarkPosition.entries.forEach { position ->
                 FilterChip(
@@ -1534,9 +1540,9 @@ private fun PageSelector(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(0.dp)
+        FlowRow(
+            // 8dp gap between chips (0dp made their borders touch); wraps instead of hiding chips off-screen.
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FilterChip(
                 selected = selectedSelection == PageSelection.ALL,
