@@ -46,33 +46,15 @@ class PdfToolsRepositoryImpl(
         inputPaths: List<String>,
         outputPath: String,
         onProgress: (Float) -> Unit
-    ): Result<Unit> = withContext(Dispatchers.IO) {
-        try {
-            require(inputPaths.size >= 2) { "At least 2 PDFs required for merging" }
-
-            // Estimate required space (sum of input files + 10% overhead)
-            val estimatedSize = inputPaths.sumOf { File(it).length() } * 11 / 10
-            if (!ErrorUtils.hasEnoughStorage(estimatedSize)) {
-                return@withContext Result.failure(IOException("Storage is full. Free up space and try again."))
-            }
-
-            val pdfDoc = PdfDocument(PdfWriter(outputPath))
-            val merger = PdfMerger(pdfDoc)
-            val totalFiles = inputPaths.size
-
-            inputPaths.forEachIndexed { index, path ->
-                val sourceDoc = PdfDocument(PdfReader(path))
-                merger.merge(sourceDoc, 1, sourceDoc.numberOfPages)
-                sourceDoc.close()
-                onProgress((index + 1).toFloat() / totalFiles)
-            }
-
-            pdfDoc.close()
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to merge PDFs")
-            Result.failure(e)
+    ): Result<Unit> {
+        if (inputPaths.size < 2) {
+            return Result.failure(IllegalArgumentException("At least 2 PDFs required for merging"))
         }
+        return mergePdfsWithSelection(
+            selections = inputPaths.map { PdfToolsRepository.PdfPageSelection(path = it) },
+            outputPath = outputPath,
+            onProgress = onProgress
+        )
     }
 
     override suspend fun mergePdfsWithSelection(
@@ -80,6 +62,7 @@ class PdfToolsRepositoryImpl(
         outputPath: String,
         onProgress: (Float) -> Unit
     ): Result<Unit> = withContext(Dispatchers.IO) {
+        var pdfDoc: PdfDocument? = null
         try {
             require(selections.isNotEmpty()) { "At least 1 PDF required for merging" }
 
@@ -89,37 +72,48 @@ class PdfToolsRepositoryImpl(
                 return@withContext Result.failure(IOException("Storage is full. Free up space and try again."))
             }
 
-            val pdfDoc = PdfDocument(PdfWriter(outputPath))
-            val merger = PdfMerger(pdfDoc)
+            val outputDoc = PdfDocument(PdfWriter(outputPath))
+            pdfDoc = outputDoc
+            val merger = PdfMerger(outputDoc)
             val totalSelections = selections.size
 
             selections.forEachIndexed { index, selection ->
                 val sourceDoc = PdfDocument(PdfReader(selection.path))
-                val totalPages = sourceDoc.numberOfPages
-
-                if (selection.pages == null) {
-                    // All pages
-                    merger.merge(sourceDoc, 1, totalPages)
-                } else {
-                    // Selected pages only
-                    val validPages = selection.pages.filter { it in 1..totalPages }
-                    if (validPages.isNotEmpty()) {
-                        // PdfMerger.merge() requires a contiguous range, so we need to copy pages individually
-                        validPages.forEach { pageNum ->
-                            sourceDoc.copyPagesTo(pageNum, pageNum, pdfDoc)
-                        }
+                try {
+                    val totalPages = sourceDoc.numberOfPages
+                    val pages = selection.pages?.filter { it in 1..totalPages }
+                        ?: (1..totalPages).toList()
+                    val firstNewPage = outputDoc.numberOfPages + 1
+                    if (pages.isNotEmpty()) {
+                        merger.merge(sourceDoc, pages)
                     }
+                    // Write this source's pages (content + resources such as images) to disk now.
+                    // Without this iText keeps every copied object in memory until close, so heap
+                    // grows with the total input size (~500 scanned pages crashed with
+                    // OutOfMemoryError on a 512 MB heap). PdfPage.flush also flushes page tags
+                    // safely; flushCopiedObjects() breaks merging of tagged PDFs.
+                    for (pageNum in firstNewPage..outputDoc.numberOfPages) {
+                        outputDoc.getPage(pageNum).flush(true)
+                    }
+                } finally {
+                    sourceDoc.close()
                 }
-
-                sourceDoc.close()
                 onProgress((index + 1).toFloat() / totalSelections)
             }
 
-            pdfDoc.close()
+            pdfDoc = null
+            outputDoc.close()
             Result.success(Unit)
         } catch (e: Exception) {
             Timber.e(e, "Failed to merge PDFs with selection")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            // Large merge is a foreseeable limit, not a bug: report it as a tool error instead of
+            // killing the app (the caller shows the localized "not enough memory" message).
+            Timber.e(e, "Out of memory while merging PDFs")
+            Result.failure(e)
+        } finally {
+            pdfDoc?.let { doc -> runCatching { doc.close() } }
         }
     }
 

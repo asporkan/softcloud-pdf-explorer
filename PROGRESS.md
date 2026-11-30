@@ -10,3 +10,7 @@
 - [ ] @ana-denetleyici · F3-1. Play incelemesi sonucu takip (Yayın özeti; red/uyarı gelirse çözüm)
 - [ ] @ana-denetleyici · F3-2. Yayından 2–3 gün sonra Android vitals (çökme/ANR artık raporlanıyor) ve lansman öncesi rapor (erişilebilirlik) kontrolü
 - [ ] @android-dev · F3-3. Sonraki sürüm adayları: Checkbox satırları toggleable, PageScrubber tutamaç boyutu, lint uyarıları (PluralsCandidate, StaticFieldLeak, TrustAllX509TrustManager incelemesi), reklam/ücretli özellik planı
+
+## Faz 4 — Sonraki sürüm (0.6.2)
+- [ ] @android-dev · F4-2. Diğer iText araçlarında (Böl, Sıkıştır, Döndür, Filigran, Sayfa No, Kilit) büyük dosyada bellek taraması; aynı kalıp varsa aynı düzeltme
+- [ ] @android-dev · F4-3. Dosya işlemleri: PDF'i başka klasöre kopyala / taşı (+ gerekirse klasör oluştur) — müşteri isteği 2026-11-30. Önce tasarım: SAF/MediaStore ile Android 7–16, kaynak/hedef izinleri, Son Açılanlar/Favoriler yol güncellemesi

@@ -10,8 +10,11 @@ import androidx.lifecycle.viewModelScope
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.ToolOutputWriter
+import com.rejowan.pdfreaderpro.util.AppError
+import com.rejowan.pdfreaderpro.util.ErrorUtils
 import com.rejowan.pdfreaderpro.util.SafOutputHelper
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -96,6 +99,10 @@ class MergeViewModel(
     private val _state = MutableStateFlow(MergeState())
     val state: StateFlow<MergeState> = _state.asStateFlow()
 
+    // Copies left in merge_temp by a previous session that ended before cleanup (e.g. the app was
+    // killed mid-merge) would otherwise stay in the cache. Files are added only after this finishes.
+    private val staleTempCleanup: Job = viewModelScope.launch(Dispatchers.IO) { cleanupTempFiles() }
+
     init {
         generateDefaultFileName()
     }
@@ -108,6 +115,7 @@ class MergeViewModel(
 
     fun addFiles(uris: List<Uri>) {
         viewModelScope.launch {
+            staleTempCleanup.join()
             _state.update { it.copy(isLoading = true, error = null) }
 
             val skippedPasswordProtected = mutableListOf<String>()
@@ -181,6 +189,7 @@ class MergeViewModel(
 
     fun addFilesFromPaths(paths: List<String>) {
         viewModelScope.launch {
+            staleTempCleanup.join()
             _state.update { it.copy(isLoading = true, error = null) }
 
             val skippedPasswordProtected = mutableListOf<String>()
@@ -361,7 +370,7 @@ class MergeViewModel(
                     _state.update {
                         it.copy(
                             isProcessing = false,
-                            error = error.message ?: context.getString(R.string.tool_error_merge_failed)
+                            error = mergeErrorMessage(error)
                         )
                     }
                 }
@@ -416,6 +425,15 @@ class MergeViewModel(
                 )
             )
         }
+    }
+
+    /** Localized message; iText's raw (English, technical) text is never shown to the user. */
+    private fun mergeErrorMessage(error: Throwable): String {
+        val appError = ErrorUtils.classifyError(error)
+        if (appError is AppError.Unknown) return context.getString(R.string.tool_error_merge_failed)
+        val hint = ErrorUtils.getRecoveryHint(context, appError)
+        val message = context.getString(appError.messageResId)
+        return if (hint != null) "$message. $hint" else message
     }
 
     private fun skippedPasswordError(

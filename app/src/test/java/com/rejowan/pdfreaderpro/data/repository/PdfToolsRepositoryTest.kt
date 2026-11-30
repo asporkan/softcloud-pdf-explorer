@@ -13,7 +13,18 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import com.itextpdf.kernel.geom.PageSize
+import com.itextpdf.kernel.pdf.PdfDocument
+import com.itextpdf.kernel.pdf.PdfReader
+import com.itextpdf.kernel.pdf.PdfWriter
+import com.itextpdf.kernel.pdf.navigation.PdfExplicitDestination
+import com.itextpdf.layout.Document
+import com.itextpdf.layout.element.AreaBreak
+import com.itextpdf.layout.element.Paragraph
+import java.io.File
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PdfToolsRepositoryTest {
@@ -22,6 +33,9 @@ class PdfToolsRepositoryTest {
 
     private lateinit var context: Context
     private lateinit var repository: PdfToolsRepositoryImpl
+
+    @get:Rule
+    val tempFolder = TemporaryFolder()
 
     @Before
     fun setup() {
@@ -664,6 +678,124 @@ class PdfToolsRepositoryTest {
             allowAnnotations = false
         )
         assertEquals(permissions1, permissions2)
+    }
+    // endregion
+
+    // region Merge Output Tests (real files)
+    /** Page width encodes (file, page) so output order can be checked: 100 * file + page. */
+    private fun createPdf(
+        name: String,
+        fileNo: Int,
+        pages: Int,
+        tagged: Boolean = false,
+        bookmarks: Boolean = false
+    ): String {
+        val file = File(tempFolder.root, name)
+        PdfDocument(PdfWriter(file.absolutePath)).use { pdf ->
+            if (tagged) pdf.setTagged()
+            val document = Document(pdf, PageSize((100 * fileNo + 1).toFloat(), 400f))
+            for (page in 1..pages) {
+                val size = PageSize((100 * fileNo + page).toFloat(), 400f)
+                if (page > 1) document.add(AreaBreak(size))
+                document.add(Paragraph("file $fileNo page $page"))
+            }
+            if (bookmarks) {
+                val root = pdf.getOutlines(false)
+                for (page in 1..pages) {
+                    root.addOutline("f$fileNo p$page")
+                        .addDestination(PdfExplicitDestination.createFit(pdf.getPage(page)))
+                }
+            }
+            document.close()
+        }
+        return file.absolutePath
+    }
+
+    private fun pageWidths(path: String): List<Int> =
+        PdfDocument(PdfReader(path)).use { pdf ->
+            (1..pdf.numberOfPages).map { pdf.getPage(it).pageSize.width.toInt() }
+        }
+
+    @Test
+    fun `mergePdfs keeps every page of every file in order`() = runTest {
+        repository = createRepository()
+        val inputs = (1..5).map { createPdf("in_$it.pdf", it, pages = 4) }
+        val output = File(tempFolder.root, "out.pdf").absolutePath
+
+        val result = repository.mergePdfs(inputs, output)
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        val expected = (1..5).flatMap { f -> (1..4).map { p -> 100 * f + p } }
+        assertEquals(expected, pageWidths(output))
+    }
+
+    @Test
+    fun `mergePdfsWithSelection copies only selected pages in given order`() = runTest {
+        repository = createRepository()
+        val a = createPdf("a.pdf", 1, pages = 5)
+        val b = createPdf("b.pdf", 2, pages = 3)
+        val output = File(tempFolder.root, "out.pdf").absolutePath
+
+        val result = repository.mergePdfsWithSelection(
+            selections = listOf(
+                PdfToolsRepository.PdfPageSelection(a, listOf(4, 2, 99)),
+                PdfToolsRepository.PdfPageSelection(b)
+            ),
+            outputPath = output
+        )
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(listOf(104, 102, 201, 202, 203), pageWidths(output))
+    }
+
+    @Test
+    fun `mergePdfs handles tagged and untagged sources together`() = runTest {
+        repository = createRepository()
+        val inputs = listOf(
+            createPdf("tagged1.pdf", 1, pages = 3, tagged = true),
+            createPdf("plain.pdf", 2, pages = 2),
+            createPdf("tagged2.pdf", 3, pages = 2, tagged = true)
+        )
+        val output = File(tempFolder.root, "out.pdf").absolutePath
+
+        val result = repository.mergePdfs(inputs, output)
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(listOf(101, 102, 103, 201, 202, 301, 302), pageWidths(output))
+    }
+
+    @Test
+    fun `mergePdfs keeps bookmarks of tagged and bookmarked sources`() = runTest {
+        repository = createRepository()
+        val inputs = listOf(
+            createPdf("b1.pdf", 1, pages = 3, tagged = true, bookmarks = true),
+            createPdf("b2.pdf", 2, pages = 2),
+            createPdf("b3.pdf", 3, pages = 2, bookmarks = true)
+        )
+        val output = File(tempFolder.root, "out.pdf").absolutePath
+
+        val result = repository.mergePdfs(inputs, output)
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(listOf(101, 102, 103, 201, 202, 301, 302), pageWidths(output))
+        val titles = PdfDocument(PdfReader(output)).use { pdf ->
+            pdf.getOutlines(false).allChildren.map { it.title }
+        }
+        assertEquals(listOf("f1 p1", "f1 p2", "f1 p3", "f3 p1", "f3 p2"), titles)
+    }
+
+    @Test
+    fun `mergePdfs with unreadable source fails and leaves no open handle`() = runTest {
+        repository = createRepository()
+        val good = createPdf("good.pdf", 1, pages = 2)
+        val bad = File(tempFolder.root, "bad.pdf").apply { writeText("not a pdf") }.absolutePath
+        val output = File(tempFolder.root, "out.pdf")
+
+        val result = repository.mergePdfs(listOf(good, bad), output.absolutePath)
+
+        assertTrue(result.isFailure)
+        // Output stream was closed, so the partial file can be deleted by the caller.
+        assertTrue(output.delete() || !output.exists())
     }
     // endregion
 }
