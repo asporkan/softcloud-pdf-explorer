@@ -13,3 +13,4 @@
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @android-dev · F4-4. Yer imleri tek dosya araçlarında korunsun (Döndür, Sırala, Sıkıştır, Filigran, Sayfa No, Sayfa Sil/Çıkar, Böl) — şu an çıktıda yer imi yok, Birleştir koruyor (kullanıcı kararı 2026-11-30). copyPagesFlushing partileriyle yer imi ağacının tekrarlanmadığı ve silinen/başka parçaya düşen sayfaların hedeflerinin düştüğü testle doğrulanmalı
+- [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)

@@ -3,6 +3,8 @@ package com.rejowan.pdfreaderpro.data.repository
 import android.content.Context
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import io.mockk.mockk
+import com.rejowan.pdfreaderpro.R
+import io.mockk.every
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -897,6 +899,36 @@ class PdfToolsRepositoryTest {
         assertEquals(2, count(12))
         assertEquals(2, count(5))
         assertEquals(1, count(6))
+    }
+
+    @Test
+    fun `addPageNumbers stamps the localized page and x-of-y formats`() = runTest {
+        // Turkish resources, as the device would return them.
+        every { context.getString(R.string.page_number_title, *anyVararg()) } answers {
+            "Sayfa %d".format(*(args[1] as Array<*>))
+        }
+        every { context.getString(R.string.format_x_of_y_preview, *anyVararg()) } answers {
+            "%1\$d / %2\$d".format(*(args[1] as Array<*>))
+        }
+        repository = createRepository()
+        val input = createPdf("loc.pdf", 1, pages = 3)
+
+        assertTrue(
+            repository.addPageNumbers(
+                input, out("px.pdf"),
+                PdfToolsRepository.PageNumberConfig(format = PdfToolsRepository.PageNumberFormat.PAGE_X), null
+            ).isSuccess
+        )
+        assertTrue(pageText(out("px.pdf"), 2).contains("Sayfa 2"))
+        assertFalse(pageText(out("px.pdf"), 2).contains("Page"))
+
+        assertTrue(
+            repository.addPageNumbers(
+                input, out("xy.pdf"),
+                PdfToolsRepository.PageNumberConfig(format = PdfToolsRepository.PageNumberFormat.X_OF_Y), null
+            ).isSuccess
+        )
+        assertTrue(pageText(out("xy.pdf"), 3).contains("3 / 3"))
     }
 
     @Test

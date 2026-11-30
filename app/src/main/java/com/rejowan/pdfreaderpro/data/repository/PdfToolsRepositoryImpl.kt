@@ -1111,11 +1111,16 @@ class PdfToolsRepositoryImpl(
         prefix: String,
         suffix: String
     ): String {
+        // Same localized strings as the screen's preview, so "Sayfa 1" / "1 / 10" is what gets
+        // stamped in Turkish (it used to be English "Page 1" / "1 of 10" regardless of language).
         return when (format) {
             PdfToolsRepository.PageNumberFormat.NUMBER_ONLY -> "$currentPage"
-            PdfToolsRepository.PageNumberFormat.PAGE_X -> "Page $currentPage"
-            PdfToolsRepository.PageNumberFormat.X_OF_Y -> "$currentPage of $totalPages"
-            PdfToolsRepository.PageNumberFormat.DASH_X_DASH -> "- $currentPage -"
+            PdfToolsRepository.PageNumberFormat.PAGE_X ->
+                context.getString(R.string.page_number_title, currentPage)
+            PdfToolsRepository.PageNumberFormat.X_OF_Y ->
+                context.getString(R.string.format_x_of_y_preview, currentPage, totalPages)
+            PdfToolsRepository.PageNumberFormat.DASH_X_DASH ->
+                context.getString(R.string.format_dash_preview, currentPage)
             PdfToolsRepository.PageNumberFormat.CUSTOM -> "$prefix$currentPage$suffix"
         }
     }
