@@ -1072,8 +1072,8 @@
         <item quantity="other">Split every %d pages</item>
     </plurals>
     <plurals name="will_create_files_max">
-        <item quantity="one">Will create %1$d file (max: %2$d pages)</item>
-        <item quantity="other">Will create %1$d files (max: %2$d pages)</item>
+        <item quantity="one">Will create %1$d file (max pages: %2$d)</item>
+        <item quantity="other">Will create %1$d files (max pages: %2$d)</item>
     </plurals>
     <string name="split_into_individual_pages">Split into individual pages</string>
     <plurals name="will_create_separate_pdfs">
