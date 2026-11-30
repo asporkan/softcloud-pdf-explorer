@@ -30,11 +30,17 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
 - 2026-11-26: R8 daraltması bir şeyi bozarsa geniş kurala dönülmez; eksik sınıf için dar keep kuralı eklenir.
 - 2026-11-26: Ana ekranda liste/ızgara için tek görünüm düğmesi. Ayarlar'da kayıt klasörü "Sıfırla" her şeyi varsayılana alır.
 - 2026-11-26: Koyu temada koyu zemin üstündeki yazı/simge açık renk olur; renkler `presentation/theme/` token'larından gelir, bileşende sabit `Color(0xFF…)` kullanılmaz.
+- 2026-11-30: Büyük işlemde öngörülebilir bellek sınırı (ör. birleştirmede `OutOfMemoryError`) çökme yerine yerelleştirilmiş "Yetersiz bellek" mesajı olarak gösterilir; "çökmeler yutulmaz" kuralının tek istisnasıdır.
 
 ## Yerel araçlar
-- Android SDK: `C:\Users\DEV-PC\AppData\Local\Android\Sdk` (Gradle); adb: `C:/Android/Sdk/platform-tools/adb.exe`.
-- Build: `./gradlew :app:assembleDebug` · Test: `./gradlew :app:testDebugUnitTest` · Yayın: `./gradlew :app:bundleRelease`.
-- Çeviri doğrulama: `python tools/_validate_tr_strings.py`.
+- **Windows:** Android SDK `C:\Users\DEV-PC\AppData\Local\Android\Sdk` (Gradle); adb `C:/Android/Sdk/platform-tools/adb.exe`.
+- **Linux:** Android SDK `~/Android/Sdk` (cmdline-tools/latest, platform-36, build-tools 36.0.0); Gradle komutlarından önce `export ANDROID_HOME=~/Android/Sdk` (`local.properties` Windows yolunu gösterir, değiştirilmez); adb `/usr/bin/adb`; Python `python3`.
+  - `gradlew` CRLF olduğu için Linux'ta çalışmaz; yerine `java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain <görev>`.
+  - İmzalı release: `keystore.properties` içindeki `storeFile` Windows yoludur; Linux'ta anahtar deposu `/home/faruk/Masaüstü/Projeler/Android/pdf/keystore/pdf_explorer.jks`. Yol `-Pandroid.injected.signing.store.file=…`, şifre/alias `-Pandroid.injected.signing.{store.password,key.alias,key.password}` ile verilir; değerler `keystore.properties`'ten okunur, ekrana/dosyaya yazılmaz.
+  - Çalışma dizinindeki satır sonu (CRLF/LF) farkları içerik değişikliği değildir; commit'e yalnızca o işin dosyaları girer, düzenlenen dosya HEAD'deki satır sonuna uydurulur.
+  - `post-commit` hook'u ve `usb` remote'u Windows'a özgüdür; Linux'ta otomatik push olmaz.
+- Build: `./gradlew :app:assembleDebug` · Test: `./gradlew :app:testDebugUnitTest` · Yayın: `./gradlew :app:bundleRelease` (Linux'ta yukarıdaki wrapper komutuyla).
+- Çeviri doğrulama: `python tools/_validate_tr_strings.py` (Linux'ta `python3`).
 - Test cihazı: Redmi K20 Pro, Android 16 (USB, `ac7dc2c9`).
 - Skill'ler: `android-permissions-security`, `play-policy-insights`, `r8-analyzer` (android/skills, `skills-lock.json`).
 
