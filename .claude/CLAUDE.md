@@ -20,7 +20,7 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
 ## Kararlar (brief'i geçersiz kılar)
 - 2026-11-26: Arayüz TR+EN; tek kaynak AGENTS.md; ekip android-dev/qa-tester/devops/content, Dengeli profil, her faz sonunda durulur.
 - 2026-11-26: `.claude/` repoya dahil (yalnızca `settings.local.json` hariç).
-- 2026-11-26: Git: `origin` = GitHub (yalnızca kullanıcı isteyince push; 2026-11-26'da v0.6.1 gönderildi), `usb` = `D:\Git\pdf-explorer.git` (post-commit otomatik push).
+- 2026-11-26: Git: `origin` = GitHub (yalnızca kullanıcı isteyince push; 2026-11-26'da v0.6.1 gönderildi), `usb` = USB bare depo (Windows `D:\Git\pdf-explorer.git`, Linux `/run/media/faruk/GIT/pdf-explorer.git`; post-commit otomatik push).
 - 2026-11-26: Sıradaki sürüm 0.6.1 (versionCode 7); B1–B27 bulgularının tüm paketleri (P1–P4) bu sürüme dahil.
 - 2026-11-26: Son Açılanlar kalıcıdır (yeniden başlatmada korunur). Araç çıktıları: ilk kayıtta klasör sorulur, sonra sormadan oraya kaydedilir; araç ekranında "Kayıt yeri · Değiştir" her zaman görünür, Ayarlar'da değiştirme ve "her seferinde sor" seçeneği vardır; geçersiz klasörde yeniden sorulur.
 - 2026-11-26: INTERNET izni şimdilik kaldırılır (uygulama tamamen çevrimdışı). İleride reklam ve ücretli özellik gelecek; o zaman yeniden eklenir, gizlilik metni ve Play veri güvenliği formu güncellenir.
@@ -38,7 +38,7 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
   - `gradlew` CRLF olduğu için Linux'ta çalışmaz; yerine `java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain <görev>`.
   - İmzalı release: `keystore.properties` içindeki `storeFile` Windows yoludur; Linux'ta anahtar deposu `/home/faruk/Masaüstü/Projeler/Android/pdf/keystore/pdf_explorer.jks`. Yol `-Pandroid.injected.signing.store.file=…`, şifre/alias `-Pandroid.injected.signing.{store.password,key.alias,key.password}` ile verilir; değerler `keystore.properties`'ten okunur, ekrana/dosyaya yazılmaz.
   - Çalışma dizinindeki satır sonu (CRLF/LF) farkları içerik değişikliği değildir; commit'e yalnızca o işin dosyaları girer, düzenlenen dosya HEAD'deki satır sonuna uydurulur.
-  - `post-commit` hook'u ve `usb` remote'u Windows'a özgüdür; Linux'ta otomatik push olmaz.
+  - `usb` remote'u Linux'ta `/run/media/faruk/GIT/pdf-explorer.git` (USB takılı olmalı); `post-commit` hook'u çalıştırılabilir, her commit'te oraya push eder. GitHub için `gh` (`~/.local/bin/gh`, `asporkan`) git kimliği olarak ayarlı (`gh auth setup-git`).
 - Build: `./gradlew :app:assembleDebug` · Test: `./gradlew :app:testDebugUnitTest` · Yayın: `./gradlew :app:bundleRelease` (Linux'ta yukarıdaki wrapper komutuyla).
 - Çeviri doğrulama: `python tools/_validate_tr_strings.py` (Linux'ta `python3`).
 - Test cihazı: Redmi K20 Pro, Android 16 (USB, `ac7dc2c9`).
