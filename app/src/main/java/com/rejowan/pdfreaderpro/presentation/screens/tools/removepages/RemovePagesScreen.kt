@@ -94,6 +94,7 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -160,7 +161,7 @@ fun RemovePagesScreen(
                                 )
                             } else {
                                 Text(
-                                    stringResource(R.string.pages_count, file.pageCount),
+                                    pluralStringResource(R.plurals.pages_count, file.pageCount, file.pageCount),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1028,7 +1029,7 @@ private fun RemoveBottomSection(
                 if (isProcessing) {
                     stringResource(R.string.removing_pages)
                 } else {
-                    stringResource(R.string.remove_n_pages_btn, selectedCount)
+                    pluralStringResource(R.plurals.remove_n_pages_btn, selectedCount, selectedCount)
                 }
             )
         }
@@ -1079,7 +1080,7 @@ private fun SuccessState(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            stringResource(R.string.pages_removed_simple, result.removedPages),
+            pluralStringResource(R.plurals.pages_removed_simple, result.removedPages, result.removedPages),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1117,11 +1118,7 @@ private fun SuccessState(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(
-                            R.string.pages_size_format,
-                            result.newPageCount,
-                            formatFileSize(result.fileSize)
-                        ),
+                        pluralStringResource(R.plurals.pages_size_format, result.newPageCount, result.newPageCount, formatFileSize(result.fileSize)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1148,7 +1145,7 @@ private fun SuccessState(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    stringResource(R.string.pages_count, result.originalPageCount),
+                    pluralStringResource(R.plurals.pages_count, result.originalPageCount, result.originalPageCount),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1160,7 +1157,7 @@ private fun SuccessState(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    stringResource(R.string.pages_count, result.newPageCount),
+                    pluralStringResource(R.plurals.pages_count, result.newPageCount, result.newPageCount),
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold
                     ),

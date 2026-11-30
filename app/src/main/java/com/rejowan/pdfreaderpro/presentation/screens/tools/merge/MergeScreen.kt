@@ -112,6 +112,7 @@ import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.ResultLocationText
@@ -188,7 +189,7 @@ fun MergeScreen(
                         Text(stringResource(R.string.tool_merge_pdfs))
                         if (state.selectedFiles.isNotEmpty() && state.result == null) {
                             Text(
-                                stringResource(R.string.files_selected, state.selectedFiles.size),
+                                pluralStringResource(R.plurals.files_selected, state.selectedFiles.size, state.selectedFiles.size),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -569,11 +570,7 @@ private fun MergeFileItem(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(
-                            R.string.size_and_pages_format,
-                            formatFileSize(file.size),
-                            file.pageCount
-                        ),
+                        pluralStringResource(R.plurals.size_and_pages_format, file.pageCount, formatFileSize(file.size), file.pageCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -618,13 +615,9 @@ private fun MergeFileItem(
                 ActionChip(
                     icon = Icons.Default.Pages,
                     label = if (isPartialSelection) {
-                        stringResource(
-                            R.string.pages_partial_count,
-                            selectedPageCount,
-                            file.pageCount
-                        )
+                        pluralStringResource(R.plurals.pages_partial_count, file.pageCount, selectedPageCount, file.pageCount)
                     } else {
-                        stringResource(R.string.all_pages_count, file.pageCount)
+                        pluralStringResource(R.plurals.all_pages_count, file.pageCount, file.pageCount)
                     },
                     tone = AccentAmber,
                     isHighlighted = isPartialSelection,
@@ -972,11 +965,7 @@ private fun SuccessState(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    stringResource(
-                        R.string.pages_size_format,
-                        result.pageCount,
-                        formatFileSize(result.fileSize)
-                    ),
+                    pluralStringResource(R.plurals.pages_size_format, result.pageCount, result.pageCount, formatFileSize(result.fileSize)),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1302,7 +1291,7 @@ private fun PageSelectionContent(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    stringResource(R.string.total_pages_count, file.pageCount),
+                    pluralStringResource(R.plurals.total_pages_count, file.pageCount, file.pageCount),
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontWeight = FontWeight.Medium
                     ),
@@ -1385,7 +1374,7 @@ private fun PageSelectionContent(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            stringResource(R.string.all_pages_will_be_included, file.pageCount),
+                            pluralStringResource(R.plurals.all_pages_will_be_included, file.pageCount, file.pageCount),
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.Medium
                             ),

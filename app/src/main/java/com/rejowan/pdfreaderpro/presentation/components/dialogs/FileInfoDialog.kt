@@ -3,6 +3,7 @@ package com.rejowan.pdfreaderpro.presentation.components.dialogs
 import android.content.res.Configuration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import androidx.compose.animation.AnimatedVisibility
@@ -236,7 +237,7 @@ private fun FileInfoContent(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             StatChip(
-                label = stringResource(R.string.pages_count, pdfFile.pageCount),
+                label = pluralStringResource(R.plurals.pages_count, pdfFile.pageCount, pdfFile.pageCount),
                 tone = AccentBlue,
                 modifier = Modifier.weight(1f)
             )

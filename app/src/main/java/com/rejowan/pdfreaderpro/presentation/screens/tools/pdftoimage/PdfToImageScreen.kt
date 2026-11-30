@@ -84,6 +84,7 @@ import androidx.core.content.FileProvider
 import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -553,11 +554,7 @@ private fun SourceFileCard(sourceFile: SourceFile) {
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    stringResource(
-                        R.string.pages_size_format,
-                        sourceFile.pageCount,
-                        formatFileSize(sourceFile.size)
-                    ),
+                    pluralStringResource(R.plurals.pages_size_format, sourceFile.pageCount, sourceFile.pageCount, formatFileSize(sourceFile.size)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

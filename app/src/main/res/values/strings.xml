@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">PDF Explorer</string>
 
 
@@ -64,7 +64,10 @@
     <string name="all_files">All Files</string>
     <string name="favorites">Favorites</string>
     <string name="recent">Recent</string>
-    <string name="delete_count_files">Delete %d files?</string>
+    <plurals name="delete_count_files">
+        <item quantity="one">Delete %d file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
     <string name="delete_warning">This action cannot be undone. The files will be permanently deleted from your device.</string>
 
     <!-- Folders Screen -->
@@ -85,8 +88,8 @@
     <string name="results_for">Results for \"%s\"</string>
     <string name="clear">Clear</string>
     <string name="show_all_count">Show All (%d)</string>
-    <string name="file_found">%d file found</string>
-    <string name="files_found">%d files found</string>
+    <string name="file_found" tools:ignore="PluralsCandidate">%d file found</string>
+    <string name="files_found" tools:ignore="PluralsCandidate">%d files found</string>
     <string name="options">Options</string>
     <string name="tip_search_filename_title">Search by filename</string>
     <string name="tip_search_filename_desc">Type part of the PDF name to find it quickly</string>
@@ -378,13 +381,16 @@
     <string name="file_info_desc">View file details and properties</string>
     <string name="delete_action">Delete</string>
     <string name="delete_desc">Permanently remove this file</string>
-    <string name="pages_count">%d pages</string>
+    <plurals name="pages_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
 
     <!-- Folder Options -->
     <string name="folder_options">Folder Options</string>
     <string name="pdf_files">PDF Files</string>
-    <string name="file_singular">%d file</string>
-    <string name="files_plural">%d files</string>
+    <string name="file_singular" tools:ignore="PluralsCandidate">%d file</string>
+    <string name="files_plural" tools:ignore="PluralsCandidate">%d files</string>
     <string name="location">Location</string>
     <string name="actions">Actions</string>
     <string name="open_folder">Open Folder</string>
@@ -485,8 +491,8 @@
     <string name="current_zoom_label">Current Zoom</string>
 
     <!-- Bookmarks Sheet -->
-    <string name="bookmark_count">%d bookmark</string>
-    <string name="bookmarks_count">%d bookmarks</string>
+    <string name="bookmark_count" tools:ignore="PluralsCandidate">%d bookmark</string>
+    <string name="bookmarks_count" tools:ignore="PluralsCandidate">%d bookmarks</string>
     <string name="delete_bookmark">Delete bookmark</string>
     <string name="bookmark_hint">Tap the bookmark icon to save pages</string>
     <string name="page_number_title">Page %d</string>
@@ -577,7 +583,10 @@
     <!-- Settings Panel (Reader) -->
 
     <!-- Folder Detail Screen -->
-    <string name="delete_files_count">Delete %d files?</string>
+    <plurals name="delete_files_count">
+        <item quantity="one">Delete %d file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
     <string name="delete_files_warning">This action cannot be undone. The files will be permanently deleted from your device.</string>
 
     <!-- Settings Screen -->
@@ -759,12 +768,18 @@
     <string name="page_numbers_added">Page Numbers Added!</string>
 
     <!-- Success Descriptions -->
-    <string name="pages_rotated_count">%d page(s) rotated</string>
+    <plurals name="pages_rotated_count">
+        <item quantity="one">%d page rotated</item>
+        <item quantity="other">%d pages rotated</item>
+    </plurals>
     <string name="pdf_saved_new_order">Your PDF has been saved with the new page order</string>
     <string name="pdf_password_protected">Your PDF is now password protected</string>
     <string name="password_protection_removed">Password protection has been removed</string>
     <string name="images_created_count">%1$d %2$s image(s) created</string>
-    <string name="images_converted_count">%d image(s) converted</string>
+    <plurals name="images_converted_count">
+        <item quantity="one">%d image converted</item>
+        <item quantity="other">%d images converted</item>
+    </plurals>
 
     <!-- Section Labels -->
     <string name="section_rotation">ROTATION</string>
@@ -792,9 +807,15 @@
     <string name="no_password_protection">No Password Protection</string>
 
     <!-- Page Selection -->
-    <string name="all_pages_count">All %d pages</string>
-    <string name="selected_of_count">%1$d of %2$d selected</string>
-    <string name="pages_modified">%d pages • Modified</string>
+    <plurals name="all_pages_count">
+        <item quantity="one">All %d page</item>
+        <item quantity="other">All %d pages</item>
+    </plurals>
+    <string name="selected_of_count" tools:ignore="PluralsCandidate">%1$d of %2$d selected</string>
+    <plurals name="pages_modified">
+        <item quantity="one">%d page • Modified</item>
+        <item quantity="other">%d pages • Modified</item>
+    </plurals>
     <string name="page_numbers_label">Page numbers</string>
     <string name="page_numbers_hint">e.g., 1-5, 8, 10-12</string>
     <string name="all_pages_label">All Pages (%d)</string>
@@ -825,11 +846,20 @@
     <string name="split_single_pages">Single Pages</string>
 
     <!-- Merge -->
-    <string name="files_selected">%d files selected</string>
+    <plurals name="files_selected">
+        <item quantity="one">%d file selected</item>
+        <item quantity="other">%d files selected</item>
+    </plurals>
 
     <!-- Image to PDF -->
-    <string name="images_selected">%d image(s) selected</string>
-    <string name="create_pdf_pages">Create PDF (%d pages)</string>
+    <plurals name="images_selected">
+        <item quantity="one">%d image selected</item>
+        <item quantity="other">%d images selected</item>
+    </plurals>
+    <plurals name="create_pdf_pages">
+        <item quantity="one">Create PDF (%d page)</item>
+        <item quantity="other">Create PDF (%d pages)</item>
+    </plurals>
 
     <!-- Page Numbers -->
     <string name="position_bottom_left">Bottom Left</string>
@@ -848,7 +878,10 @@
     <!-- Remove Pages -->
 
     <!-- File Info in Results -->
-    <string name="pages_size_format">%1$d pages • %2$s</string>
+    <plurals name="pages_size_format">
+        <item quantity="one">%1$d page • %2$s</item>
+        <item quantity="other">%1$d pages • %2$s</item>
+    </plurals>
 
     <!-- Merge Screen -->
     <string name="pdf_extension">.pdf</string>
@@ -889,10 +922,10 @@
 
     <!-- Input Validation Messages -->
     <string name="validation_password_required">Password is required</string>
-    <string name="validation_password_too_short">Password must be at least %1$d characters</string>
-    <string name="validation_password_too_long">Password cannot exceed %1$d characters</string>
+    <string name="validation_password_too_short" tools:ignore="PluralsCandidate">Password must be at least %1$d characters</string>
+    <string name="validation_password_too_long" tools:ignore="PluralsCandidate">Password cannot exceed %1$d characters</string>
     <string name="validation_filename_required">File name is required</string>
-    <string name="validation_filename_too_long">File name cannot exceed %1$d characters</string>
+    <string name="validation_filename_too_long" tools:ignore="PluralsCandidate">File name cannot exceed %1$d characters</string>
     <string name="validation_filename_invalid_chars">File name contains invalid characters</string>
     <string name="validation_filename_starts_with_dot">File name cannot start with a dot</string>
     <string name="validation_filename_ends_with_dot">File name cannot end with a dot</string>
@@ -930,8 +963,11 @@
     <string name="sort_least">Least</string>
     <string name="folder_label">Folder</string>
     <string name="grant_access">Grant Access</string>
-    <string name="selected_count_format">%d selected</string>
-    <string name="of_files_count">of %d files</string>
+    <string name="selected_count_format" tools:ignore="PluralsCandidate">%d selected</string>
+    <plurals name="of_files_count">
+        <item quantity="one">of %d file</item>
+        <item quantity="other">of %d files</item>
+    </plurals>
     <string name="cd_close_selection">Close selection</string>
 
     <!-- Sprint 3A — Tools hub categories & short card descriptions -->
@@ -978,12 +1014,12 @@
     <string name="tool_error_no_pages_selected_for">No pages selected for: %s</string>
     <string name="tool_error_invalid_format">Invalid format: %s</string>
     <string name="tool_error_page_at_least_one">Page must be at least 1</string>
-    <string name="tool_error_page_exceeds_max">Page %1$d exceeds max (%2$d)</string>
+    <string name="tool_error_page_exceeds_max" tools:ignore="PluralsCandidate">Page %1$d exceeds max (%2$d)</string>
     <string name="tool_error_invalid_range">Invalid range: %s</string>
     <string name="tool_error_start_page_at_least_one">Start page must be at least 1</string>
     <string name="tool_error_end_page_at_least_one">End page must be at least 1</string>
-    <string name="tool_error_start_page_exceeds_max">Start page %1$d exceeds max (%2$d)</string>
-    <string name="tool_error_end_page_exceeds_max">End page %1$d exceeds max (%2$d)</string>
+    <string name="tool_error_start_page_exceeds_max" tools:ignore="PluralsCandidate">Start page %1$d exceeds max (%2$d)</string>
+    <string name="tool_error_end_page_exceeds_max" tools:ignore="PluralsCandidate">End page %1$d exceeds max (%2$d)</string>
     <string name="tool_error_invalid_range_start_end">Invalid range: start &gt; end in %s</string>
     <string name="tool_error_invalid_page">Invalid page: %s</string>
     <string name="tool_error_invalid_page_ranges">Invalid page ranges</string>
@@ -997,16 +1033,28 @@
     <string name="merge_complete">Merge Complete!</string>
     <string name="merge_more_files">Merge More Files</string>
     <string name="select_pages">Select Pages</string>
-    <string name="total_pages_count">Total: %d pages</string>
+    <plurals name="total_pages_count">
+        <item quantity="one">Total: %d page</item>
+        <item quantity="other">Total: %d pages</item>
+    </plurals>
     <string name="selection_mode">Selection Mode</string>
-    <string name="all_pages_will_be_included">All %d pages will be included</string>
+    <plurals name="all_pages_will_be_included">
+        <item quantity="one">All %d page will be included</item>
+        <item quantity="other">All %d pages will be included</item>
+    </plurals>
     <string name="pages_range_will_be_included">Pages %1$s to %2$s will be included</string>
-    <string name="pages_partial_count">%1$d/%2$d pages</string>
-    <string name="size_and_pages_format">%1$s • %2$d pages</string>
+    <plurals name="pages_partial_count">
+        <item quantity="one">%1$d/%2$d page</item>
+        <item quantity="other">%1$d/%2$d pages</item>
+    </plurals>
+    <plurals name="size_and_pages_format">
+        <item quantity="one">%1$s • %2$d page</item>
+        <item quantity="other">%1$s • %2$d pages</item>
+    </plurals>
     <string name="page_selection_all">All pages (1-%d)</string>
     <string name="page_selection_range">Pages %1$d-%2$d</string>
     <string name="page_selection_custom">Pages %s</string>
-    <string name="page_selection_custom_more">Pages %1$s… (%2$d pages)</string>
+    <string name="page_selection_custom_more" tools:ignore="PluralsCandidate">Pages %1$s… (%2$d pages)</string>
 
     <!-- Sprint 3B-1 — Split -->
     <string name="split_pdf_file_title">Split PDF File</string>
@@ -1019,15 +1067,33 @@
     <string name="split_single_pdf">Single PDF</string>
     <string name="split_extract_short">Extract</string>
     <string name="will_create_pdf_files">Will create %d PDF file(s)</string>
-    <string name="split_every_n_pages_label">Split every %d page(s)</string>
-    <string name="will_create_files_max">Will create %1$d file(s) (max: %2$d pages)</string>
+    <plurals name="split_every_n_pages_label">
+        <item quantity="one">Split every %d page</item>
+        <item quantity="other">Split every %d pages</item>
+    </plurals>
+    <plurals name="will_create_files_max">
+        <item quantity="one">Will create %1$d file (max: %2$d pages)</item>
+        <item quantity="other">Will create %1$d files (max: %2$d pages)</item>
+    </plurals>
     <string name="split_into_individual_pages">Split into individual pages</string>
-    <string name="will_create_separate_pdfs">Will create %d separate PDF files</string>
-    <string name="will_create_one_pdf_with_pages">Will create 1 PDF with %d page(s)</string>
+    <plurals name="will_create_separate_pdfs">
+        <item quantity="one">Will create %d separate PDF file</item>
+        <item quantity="other">Will create %d separate PDF files</item>
+    </plurals>
+    <plurals name="will_create_one_pdf_with_pages">
+        <item quantity="one">Will create 1 PDF with %d page</item>
+        <item quantity="other">Will create 1 PDF with %d pages</item>
+    </plurals>
     <string name="splitting_pdf">Splitting PDF…</string>
     <string name="split_complete">Split Complete!</string>
-    <string name="files_created_count">%d files created</string>
-    <string name="pages_and_mode_format">%1$d pages • %2$s</string>
+    <plurals name="files_created_count">
+        <item quantity="one">%d file created</item>
+        <item quantity="other">%d files created</item>
+    </plurals>
+    <plurals name="pages_and_mode_format">
+        <item quantity="one">%1$d page • %2$s</item>
+        <item quantity="other">%1$d pages • %2$s</item>
+    </plurals>
 
     <!-- Sprint 3B-1 — Compress -->
     <string name="compress_pdf_file_title">Compress PDF File</string>
@@ -1071,9 +1137,15 @@
     <string name="validation_value_range">Value must be 1-%d</string>
     <string name="cannot_remove_all_pages">Cannot remove all pages</string>
     <string name="pages_removed_title">Pages Removed!</string>
-    <string name="remove_n_pages_btn">Remove %d Page(s)</string>
-    <string name="pages_removed_simple">%d page(s) removed</string>
-    <string name="selected_for_removal">%1$d of %2$d selected for removal</string>
+    <plurals name="remove_n_pages_btn">
+        <item quantity="one">Remove %d Page</item>
+        <item quantity="other">Remove %d Pages</item>
+    </plurals>
+    <plurals name="pages_removed_simple">
+        <item quantity="one">%d page removed</item>
+        <item quantity="other">%d pages removed</item>
+    </plurals>
+    <string name="selected_for_removal" tools:ignore="PluralsCandidate">%1$d of %2$d selected for removal</string>
 
     <!-- Sprint 3B-2 — Lock/Unlock/Watermark/PageNumbers/ImageToPdf/PdfToImage -->
     <string name="tool_error_lock_failed">Failed to lock PDF</string>
@@ -1114,8 +1186,14 @@
     <string name="watermark_sample">Sample</string>
     <string name="watermark_default_text">CONFIDENTIAL</string>
     <string name="watermark_complete">Watermark Added!</string>
-    <string name="applied_to_pages">Applied to %d pages</string>
-    <string name="numbered_pages_of">Numbered %1$d of %2$d pages</string>
+    <plurals name="applied_to_pages">
+        <item quantity="one">Applied to %d page</item>
+        <item quantity="other">Applied to %d pages</item>
+    </plurals>
+    <plurals name="numbered_pages_of">
+        <item quantity="one">Numbered %1$d of %2$d page</item>
+        <item quantity="other">Numbered %1$d of %2$d pages</item>
+    </plurals>
     <string name="adding_numbers">Adding Numbers…</string>
     <string name="pick_color">Pick Color</string>
     <string name="custom_watermark_color">Custom watermark color</string>
@@ -1129,8 +1207,11 @@
     <!-- Delete result -->
     <string name="file_deleted">File deleted</string>
     <string name="delete_failed">Couldn\'t delete the file. Check the storage permission in Settings.</string>
-    <string name="files_deleted_count">%d files deleted</string>
-    <string name="files_delete_partial">%1$d deleted, %2$d couldn\'t be deleted</string>
+    <plurals name="files_deleted_count">
+        <item quantity="one">%d file deleted</item>
+        <item quantity="other">%d files deleted</item>
+    </plurals>
+    <string name="files_delete_partial" tools:ignore="PluralsCandidate">%1$d deleted, %2$d couldn\'t be deleted</string>
     <plurals name="folder_pdf_count">
         <item quantity="one">%d PDF</item>
         <item quantity="other">%d PDFs</item>

@@ -65,7 +65,10 @@
     <string name="all_files">Tüm Dosyalar</string>
     <string name="favorites">Favoriler</string>
     <string name="recent">Son Açılanlar</string>
-    <string name="delete_count_files">%d dosya silinsin mi?</string>
+    <plurals name="delete_count_files">
+        <item quantity="one">%d dosya silinsin mi?</item>
+        <item quantity="other">%d dosya silinsin mi?</item>
+    </plurals>
     <string name="delete_warning">Bu işlem geri alınamaz. Dosyalar cihazınızdan kalıcı olarak silinecek.</string>
 
     <!-- Folders Screen -->
@@ -379,7 +382,10 @@
     <string name="file_info_desc">Dosya ayrıntılarını ve özelliklerini görüntüle</string>
     <string name="delete_action">Sil</string>
     <string name="delete_desc">Bu dosyayı kalıcı olarak kaldır</string>
-    <string name="pages_count">%d sayfa</string>
+    <plurals name="pages_count">
+        <item quantity="one">%d sayfa</item>
+        <item quantity="other">%d sayfa</item>
+    </plurals>
 
     <!-- Folder Options -->
     <string name="folder_options">Klasör Seçenekleri</string>
@@ -578,7 +584,10 @@
     <!-- Settings Panel (Reader) -->
 
     <!-- Folder Detail Screen -->
-    <string name="delete_files_count">%d dosya silinsin mi?</string>
+    <plurals name="delete_files_count">
+        <item quantity="one">%d dosya silinsin mi?</item>
+        <item quantity="other">%d dosya silinsin mi?</item>
+    </plurals>
     <string name="delete_files_warning">Bu işlem geri alınamaz. Dosyalar cihazınızdan kalıcı olarak silinecek.</string>
 
     <!-- Settings Screen -->
@@ -760,12 +769,18 @@
     <string name="page_numbers_added">Sayfa Numaraları Eklendi!</string>
 
     <!-- Success Descriptions -->
-    <string name="pages_rotated_count">%d sayfa döndürüldü</string>
+    <plurals name="pages_rotated_count">
+        <item quantity="one">%d sayfa döndürüldü</item>
+        <item quantity="other">%d sayfa döndürüldü</item>
+    </plurals>
     <string name="pdf_saved_new_order">PDF\'niz yeni sayfa sırasıyla kaydedildi</string>
     <string name="pdf_password_protected">PDF\'niz artık şifre korumalı</string>
     <string name="password_protection_removed">Şifre koruması kaldırıldı</string>
     <string name="images_created_count">%1$d %2$s görsel oluşturuldu</string>
-    <string name="images_converted_count">%d görsel dönüştürüldü</string>
+    <plurals name="images_converted_count">
+        <item quantity="one">%d görsel dönüştürüldü</item>
+        <item quantity="other">%d görsel dönüştürüldü</item>
+    </plurals>
 
     <!-- Section Labels -->
     <string name="section_rotation">DÖNDÜRME</string>
@@ -793,9 +808,15 @@
     <string name="no_password_protection">Şifre Koruması Yok</string>
 
     <!-- Page Selection -->
-    <string name="all_pages_count">Tüm %d sayfa</string>
+    <plurals name="all_pages_count">
+        <item quantity="one">Tüm %d sayfa</item>
+        <item quantity="other">Tüm %d sayfa</item>
+    </plurals>
     <string name="selected_of_count">%1$d / %2$d seçildi</string>
-    <string name="pages_modified">%d sayfa • Değiştirildi</string>
+    <plurals name="pages_modified">
+        <item quantity="one">%d sayfa • Değiştirildi</item>
+        <item quantity="other">%d sayfa • Değiştirildi</item>
+    </plurals>
     <string name="page_numbers_label">Sayfa numaraları</string>
     <string name="page_numbers_hint">örn. 1-5, 8, 10-12</string>
     <string name="all_pages_label">Tüm Sayfalar (%d)</string>
@@ -826,11 +847,20 @@
     <string name="split_single_pages">Tek Sayfalar</string>
 
     <!-- Merge -->
-    <string name="files_selected">%d dosya seçildi</string>
+    <plurals name="files_selected">
+        <item quantity="one">%d dosya seçildi</item>
+        <item quantity="other">%d dosya seçildi</item>
+    </plurals>
 
     <!-- Image to PDF -->
-    <string name="images_selected">%d görsel seçildi</string>
-    <string name="create_pdf_pages">PDF Oluştur (%d sayfa)</string>
+    <plurals name="images_selected">
+        <item quantity="one">%d görsel seçildi</item>
+        <item quantity="other">%d görsel seçildi</item>
+    </plurals>
+    <plurals name="create_pdf_pages">
+        <item quantity="one">PDF Oluştur (%d sayfa)</item>
+        <item quantity="other">PDF Oluştur (%d sayfa)</item>
+    </plurals>
 
     <!-- Page Numbers -->
     <string name="position_bottom_left">Sol Alt</string>
@@ -849,7 +879,10 @@
     <!-- Remove Pages -->
 
     <!-- File Info in Results -->
-    <string name="pages_size_format">%1$d sayfa • %2$s</string>
+    <plurals name="pages_size_format">
+        <item quantity="one">%1$d sayfa • %2$s</item>
+        <item quantity="other">%1$d sayfa • %2$s</item>
+    </plurals>
 
     <!-- Merge Screen -->
     <string name="pdf_extension">.pdf</string>
@@ -932,7 +965,10 @@
     <string name="folder_label">Klasör</string>
     <string name="grant_access">Erişim Ver</string>
     <string name="selected_count_format">%d seçildi</string>
-    <string name="of_files_count">%d dosyadan</string>
+    <plurals name="of_files_count">
+        <item quantity="one">%d dosyadan</item>
+        <item quantity="other">%d dosyadan</item>
+    </plurals>
     <string name="cd_close_selection">Seçimi kapat</string>
 
     <!-- Sprint 3A — Tools hub categories & short card descriptions -->
@@ -998,12 +1034,24 @@
     <string name="merge_complete">Birleştirme Tamamlandı!</string>
     <string name="merge_more_files">Daha Fazla Birleştir</string>
     <string name="select_pages">Sayfa Seç</string>
-    <string name="total_pages_count">Toplam: %d sayfa</string>
+    <plurals name="total_pages_count">
+        <item quantity="one">Toplam: %d sayfa</item>
+        <item quantity="other">Toplam: %d sayfa</item>
+    </plurals>
     <string name="selection_mode">Seçim Modu</string>
-    <string name="all_pages_will_be_included">Tüm %d sayfa dahil edilecek</string>
+    <plurals name="all_pages_will_be_included">
+        <item quantity="one">Tüm %d sayfa dahil edilecek</item>
+        <item quantity="other">Tüm %d sayfa dahil edilecek</item>
+    </plurals>
     <string name="pages_range_will_be_included">%1$s ile %2$s arası sayfalar dahil edilecek</string>
-    <string name="pages_partial_count">%1$d/%2$d sayfa</string>
-    <string name="size_and_pages_format">%1$s • %2$d sayfa</string>
+    <plurals name="pages_partial_count">
+        <item quantity="one">%1$d/%2$d sayfa</item>
+        <item quantity="other">%1$d/%2$d sayfa</item>
+    </plurals>
+    <plurals name="size_and_pages_format">
+        <item quantity="one">%1$s • %2$d sayfa</item>
+        <item quantity="other">%1$s • %2$d sayfa</item>
+    </plurals>
     <string name="page_selection_all">Tüm sayfalar (1-%d)</string>
     <string name="page_selection_range">Sayfalar %1$d-%2$d</string>
     <string name="page_selection_custom">Sayfalar %s</string>
@@ -1020,15 +1068,33 @@
     <string name="split_single_pdf">Tek PDF</string>
     <string name="split_extract_short">Ayıkla</string>
     <string name="will_create_pdf_files">%d PDF dosyası oluşturulacak</string>
-    <string name="split_every_n_pages_label">Her %d sayfada böl</string>
-    <string name="will_create_files_max">%1$d dosya oluşturulacak (en fazla: %2$d sayfa)</string>
+    <plurals name="split_every_n_pages_label">
+        <item quantity="one">Her %d sayfada böl</item>
+        <item quantity="other">Her %d sayfada böl</item>
+    </plurals>
+    <plurals name="will_create_files_max">
+        <item quantity="one">%1$d dosya oluşturulacak (en fazla: %2$d sayfa)</item>
+        <item quantity="other">%1$d dosya oluşturulacak (en fazla: %2$d sayfa)</item>
+    </plurals>
     <string name="split_into_individual_pages">Tek tek sayfalara böl</string>
-    <string name="will_create_separate_pdfs">%d ayrı PDF dosyası oluşturulacak</string>
-    <string name="will_create_one_pdf_with_pages">%d sayfalı 1 PDF oluşturulacak</string>
+    <plurals name="will_create_separate_pdfs">
+        <item quantity="one">%d ayrı PDF dosyası oluşturulacak</item>
+        <item quantity="other">%d ayrı PDF dosyası oluşturulacak</item>
+    </plurals>
+    <plurals name="will_create_one_pdf_with_pages">
+        <item quantity="one">%d sayfalı 1 PDF oluşturulacak</item>
+        <item quantity="other">%d sayfalı 1 PDF oluşturulacak</item>
+    </plurals>
     <string name="splitting_pdf">PDF bölünüyor…</string>
     <string name="split_complete">Bölme Tamamlandı!</string>
-    <string name="files_created_count">%d dosya oluşturuldu</string>
-    <string name="pages_and_mode_format">%1$d sayfa • %2$s</string>
+    <plurals name="files_created_count">
+        <item quantity="one">%d dosya oluşturuldu</item>
+        <item quantity="other">%d dosya oluşturuldu</item>
+    </plurals>
+    <plurals name="pages_and_mode_format">
+        <item quantity="one">%1$d sayfa • %2$s</item>
+        <item quantity="other">%1$d sayfa • %2$s</item>
+    </plurals>
 
     <!-- Sprint 3B-1 — Compress -->
     <string name="compress_pdf_file_title">PDF Dosyasını Sıkıştır</string>
@@ -1072,8 +1138,14 @@
     <string name="validation_value_range">Değer 1-%d olmalıdır</string>
     <string name="cannot_remove_all_pages">Tüm sayfalar silinemez</string>
     <string name="pages_removed_title">Sayfalar Silindi!</string>
-    <string name="remove_n_pages_btn">%d Sayfa Sil</string>
-    <string name="pages_removed_simple">%d sayfa silindi</string>
+    <plurals name="remove_n_pages_btn">
+        <item quantity="one">%d Sayfa Sil</item>
+        <item quantity="other">%d Sayfa Sil</item>
+    </plurals>
+    <plurals name="pages_removed_simple">
+        <item quantity="one">%d sayfa silindi</item>
+        <item quantity="other">%d sayfa silindi</item>
+    </plurals>
     <string name="selected_for_removal">Silinmek üzere %1$d / %2$d seçildi</string>
 
     <!-- Sprint 3B-2 — Lock/Unlock/Watermark/PageNumbers/ImageToPdf/PdfToImage -->
@@ -1115,8 +1187,14 @@
     <string name="watermark_sample">Örnek</string>
     <string name="watermark_default_text">GİZLİ</string>
     <string name="watermark_complete">Filigran Eklendi!</string>
-    <string name="applied_to_pages">%d sayfaya uygulandı</string>
-    <string name="numbered_pages_of">%2$d sayfanın %1$d tanesi numaralandırıldı</string>
+    <plurals name="applied_to_pages">
+        <item quantity="one">%d sayfaya uygulandı</item>
+        <item quantity="other">%d sayfaya uygulandı</item>
+    </plurals>
+    <plurals name="numbered_pages_of">
+        <item quantity="one">%2$d sayfanın %1$d tanesi numaralandırıldı</item>
+        <item quantity="other">%2$d sayfanın %1$d tanesi numaralandırıldı</item>
+    </plurals>
     <string name="adding_numbers">Numaralar Ekleniyor…</string>
     <string name="pick_color">Renk Seç</string>
     <string name="custom_watermark_color">Özel filigran rengi</string>
@@ -1130,7 +1208,10 @@
     <!-- Delete result -->
     <string name="file_deleted">Dosya silindi</string>
     <string name="delete_failed">Dosya silinemedi. Ayarlar\'dan depolama iznini kontrol edin.</string>
-    <string name="files_deleted_count">%d dosya silindi</string>
+    <plurals name="files_deleted_count">
+        <item quantity="one">%d dosya silindi</item>
+        <item quantity="other">%d dosya silindi</item>
+    </plurals>
     <string name="files_delete_partial">%1$d silindi, %2$d silinemedi</string>
     <plurals name="folder_pdf_count">
         <item quantity="one">%d PDF</item>

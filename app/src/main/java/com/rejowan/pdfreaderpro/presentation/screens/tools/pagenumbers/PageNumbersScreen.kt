@@ -104,6 +104,7 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -1402,7 +1403,7 @@ private fun SuccessState(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            stringResource(R.string.numbered_pages_of, result.numberedPages, result.pageCount),
+            pluralStringResource(R.plurals.numbered_pages_of, result.pageCount, result.numberedPages, result.pageCount),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1440,11 +1441,7 @@ private fun SuccessState(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(
-                            R.string.pages_size_format,
-                            result.pageCount,
-                            formatFileSize(result.fileSize)
-                        ),
+                        pluralStringResource(R.plurals.pages_size_format, result.pageCount, result.pageCount, formatFileSize(result.fileSize)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

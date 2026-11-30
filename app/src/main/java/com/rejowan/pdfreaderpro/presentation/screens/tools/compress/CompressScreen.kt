@@ -97,6 +97,7 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -151,11 +152,7 @@ fun CompressScreen(
                         Text(stringResource(R.string.tool_compress_pdf))
                         state.sourceFile?.let { file ->
                             Text(
-                                stringResource(
-                                    R.string.pages_size_format,
-                                    file.pageCount,
-                                    formatFileSize(file.size)
-                                ),
+                                pluralStringResource(R.plurals.pages_size_format, file.pageCount, file.pageCount, formatFileSize(file.size)),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -507,11 +504,7 @@ private fun SourceFileCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        stringResource(
-                            R.string.pages_size_format,
-                            sourceFile.pageCount,
-                            formatFileSize(sourceFile.size)
-                        ),
+                        pluralStringResource(R.plurals.pages_size_format, sourceFile.pageCount, sourceFile.pageCount, formatFileSize(sourceFile.size)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -969,7 +962,7 @@ private fun SuccessState(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(R.string.pages_count, result.pageCount),
+                        pluralStringResource(R.plurals.pages_count, result.pageCount, result.pageCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

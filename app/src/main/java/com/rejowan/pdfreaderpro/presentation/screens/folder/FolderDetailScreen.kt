@@ -488,7 +488,7 @@ private fun BatchDeleteConfirmSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = stringResource(R.string.delete_files_count, count),
+                text = pluralStringResource(R.plurals.delete_files_count, count, count),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold
             )

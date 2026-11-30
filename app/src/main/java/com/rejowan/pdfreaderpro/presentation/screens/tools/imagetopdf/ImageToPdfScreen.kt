@@ -83,6 +83,7 @@ import androidx.core.content.FileProvider
 import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -135,7 +136,7 @@ fun ImageToPdfScreen(
                         Text(stringResource(R.string.tool_image_to_pdf))
                         if (state.images.isNotEmpty()) {
                             Text(
-                                stringResource(R.string.images_selected, state.images.size),
+                                pluralStringResource(R.plurals.images_selected, state.images.size, state.images.size),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = AccentTeal.color
                             )
@@ -552,7 +553,7 @@ private fun ConvertBottomSection(
         ) {
             Icon(Icons.Default.PictureAsPdf, contentDescription = stringResource(R.string.cd_decorative))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(R.string.create_pdf_pages, imageCount))
+            Text(pluralStringResource(R.plurals.create_pdf_pages, imageCount, imageCount))
         }
     }
 }
@@ -599,7 +600,7 @@ private fun SuccessState(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            stringResource(R.string.images_converted_count, result.pageCount),
+            pluralStringResource(R.plurals.images_converted_count, result.pageCount, result.pageCount),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -636,7 +637,7 @@ private fun SuccessState(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(R.string.pages_size_format, result.pageCount, formatFileSize(result.fileSize)),
+                        pluralStringResource(R.plurals.pages_size_format, result.pageCount, result.pageCount, formatFileSize(result.fileSize)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

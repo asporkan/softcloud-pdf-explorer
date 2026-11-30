@@ -57,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -261,7 +262,7 @@ private fun PdfInfoContent(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             StatChip(
-                label = stringResource(R.string.pages_count, info.pageCount),
+                label = pluralStringResource(R.plurals.pages_count, info.pageCount, info.pageCount),
                 tone = AccentBlue,
                 modifier = Modifier.weight(1f)
             )

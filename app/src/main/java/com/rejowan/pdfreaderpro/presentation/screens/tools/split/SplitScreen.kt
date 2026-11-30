@@ -99,6 +99,7 @@ import com.rejowan.pdfreaderpro.util.FileOperations
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import org.koin.androidx.compose.koinViewModel
@@ -146,11 +147,7 @@ fun SplitScreen(
                         Text(stringResource(R.string.tool_split_pdf))
                         state.sourceFile?.let { file ->
                             Text(
-                                stringResource(
-                                    R.string.pages_and_mode_format,
-                                    file.pageCount,
-                                    stringResource(state.splitMode.displayNameRes())
-                                ),
+                                pluralStringResource(R.plurals.pages_and_mode_format, file.pageCount, file.pageCount, stringResource(state.splitMode.displayNameRes())),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -492,11 +489,7 @@ private fun SourceFileCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    stringResource(
-                        R.string.pages_size_format,
-                        sourceFile.pageCount,
-                        formatFileSize(sourceFile.size)
-                    ),
+                    pluralStringResource(R.plurals.pages_size_format, sourceFile.pageCount, sourceFile.pageCount, formatFileSize(sourceFile.size)),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -714,7 +707,7 @@ private fun SplitOptionsSection(
                 val sliderMax = maxPages.coerceAtLeast(1).toFloat()
                 Column {
                     Text(
-                        stringResource(R.string.split_every_n_pages_label, state.everyNPages),
+                        pluralStringResource(R.plurals.split_every_n_pages_label, state.everyNPages, state.everyNPages),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
@@ -726,11 +719,7 @@ private fun SplitOptionsSection(
                         modifier = Modifier.fillMaxWidth()
                     )
                     Text(
-                        stringResource(
-                            R.string.will_create_files_max,
-                            calculateParts(maxPages, state.everyNPages),
-                            maxPages
-                        ),
+                        pluralStringResource(R.plurals.will_create_files_max, calculateParts(maxPages, state.everyNPages), calculateParts(maxPages, state.everyNPages), maxPages),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -765,10 +754,7 @@ private fun SplitOptionsSection(
                                 fontWeight = FontWeight.Medium
                             )
                             Text(
-                                stringResource(
-                                    R.string.will_create_separate_pdfs,
-                                    state.sourceFile?.pageCount ?: 0
-                                ),
+                                pluralStringResource(R.plurals.will_create_separate_pdfs, state.sourceFile?.pageCount ?: 0, state.sourceFile?.pageCount ?: 0),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -821,7 +807,7 @@ private fun SplitOptionsSection(
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Text(
-                                    stringResource(R.string.will_create_one_pdf_with_pages, pageCount),
+                                    pluralStringResource(R.plurals.will_create_one_pdf_with_pages, pageCount, pageCount),
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -1028,7 +1014,7 @@ private fun SuccessState(
             )
 
             Text(
-                stringResource(R.string.files_created_count, result.createdFiles.size),
+                pluralStringResource(R.plurals.files_created_count, result.createdFiles.size, result.createdFiles.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

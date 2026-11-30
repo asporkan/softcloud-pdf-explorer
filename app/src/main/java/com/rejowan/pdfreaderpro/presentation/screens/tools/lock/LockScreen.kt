@@ -89,6 +89,7 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -141,7 +142,7 @@ fun LockScreen(
                         Text(stringResource(R.string.tool_lock_pdf))
                         state.sourceFile?.let { file ->
                             Text(
-                                stringResource(R.string.pages_count, file.pageCount),
+                                pluralStringResource(R.plurals.pages_count, file.pageCount, file.pageCount),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -617,7 +618,7 @@ private fun SourceFileCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(R.string.pages_size_format, sourceFile.pageCount, formatFileSize(sourceFile.size)),
+                        pluralStringResource(R.plurals.pages_size_format, sourceFile.pageCount, sourceFile.pageCount, formatFileSize(sourceFile.size)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -826,7 +827,7 @@ private fun SuccessState(
                     Text(
                         // An encrypted PDF may not expose its page count; show "Encrypted" instead of "0 pages".
                         if (result.pageCount > 0) {
-                            stringResource(R.string.pages_size_format, result.pageCount, formatFileSize(result.fileSize))
+                            pluralStringResource(R.plurals.pages_size_format, result.pageCount, result.pageCount, formatFileSize(result.fileSize))
                         } else {
                             stringResource(R.string.tools_result_encrypted_size, formatFileSize(result.fileSize))
                         },

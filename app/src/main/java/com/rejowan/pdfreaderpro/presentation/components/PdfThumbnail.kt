@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -206,7 +207,7 @@ fun PdfThumbnailGrid(
                                 color = PdfRed.container
                             ) {
                                 Text(
-                                    text = stringResource(R.string.pages_count, pageCount),
+                                    text = pluralStringResource(R.plurals.pages_count, pageCount, pageCount),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = PdfRed.color,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)

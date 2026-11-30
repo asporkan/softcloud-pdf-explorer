@@ -13,7 +13,7 @@ fun Context.showDeleteResult(success: Boolean) {
 /** Result message for batch deletes. */
 fun Context.showBatchDeleteResult(successCount: Int, failCount: Int) {
     val message = if (failCount == 0) {
-        getString(R.string.files_deleted_count, successCount)
+        resources.getQuantityString(R.plurals.files_deleted_count, successCount, successCount)
     } else if (successCount == 0) {
         getString(R.string.delete_failed)
     } else {

@@ -93,6 +93,7 @@ import androidx.navigation.NavController
 import com.rejowan.pdfreaderpro.presentation.components.ToolLoadErrorDialog
 import com.rejowan.pdfreaderpro.presentation.navigation.navigateToReader
 import com.rejowan.pdfreaderpro.presentation.navigation.rememberToolExitHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.OutputLocationRow
@@ -148,7 +149,7 @@ fun ReorderScreen(
                         Text(stringResource(R.string.tool_reorder_pages))
                         state.sourceFile?.let { file ->
                             Text(
-                                if (state.hasChanges) stringResource(R.string.pages_modified, file.pageCount) else stringResource(R.string.pages_count, file.pageCount),
+                                if (state.hasChanges) pluralStringResource(R.plurals.pages_modified, file.pageCount, file.pageCount) else pluralStringResource(R.plurals.pages_count, file.pageCount, file.pageCount),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (state.hasChanges) AccentIndigo.color else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -761,7 +762,7 @@ private fun SuccessState(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        stringResource(R.string.pages_size_format, result.pageCount, formatFileSize(result.fileSize)),
+                        pluralStringResource(R.plurals.pages_size_format, result.pageCount, result.pageCount, formatFileSize(result.fileSize)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
