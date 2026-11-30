@@ -15,3 +15,10 @@
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)
 - [ ] @devops · F4-6. Sonraki yayında sürüm adını koddan hesapla (`build.gradle.kts`: versionName = kod/100.(kod/10)%10.kod%10); code 9 → 0.0.9, CHANGELOG başlığı ve Play sürüm adı "9 (0.0.9)" (karar 2026-12-01)
+
+## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
+- [ ] @ana-denetleyici · F5-1. Mağaza sayfası yenileme: TR/EN başlık, kısa ve tam açıklama (taslak hazır, onay bekliyor), TR/EN 8'er ekran görüntüsü + öne çıkan görsel (1024×500), tanıtım videosu (ffmpeg kurulumu kullanıcıda, YouTube yüklemesi kullanıcıda)
+- [ ] @android-dev · F5-2. Sıkıştır'da Düşük/Orta/Yüksek seviye hiçbir şeyi değiştirmiyor: compressPdf `quality`'yi yok sayıyor, yalnızca kayıpsız akış sıkıştırması yapıyor (PdfToolsRepositoryImpl.compressPdf). Ya görüntü küçültme/yeniden sıkıştırma ile seviyeleri gerçek yap ya da seçimi arayüzden kaldır
+- [ ] @content · F5-3. Lisans uyumu: Açık Kaynak Lisansları listesinde iText 9.6.0 (AGPL), Coil ve Reorderable yok; listeye ekle ve AGPL/GPLv3 uyumunu AGENTS.md "License & Compliance"e göre kontrol et
+- [ ] @content · F5-4. Uygulama içi metin düzeltmeleri: arama ipucu "klasör adıyla ara" yanlış (arama yalnızca dosya adında); onboarding'deki "reklamsız" ifadesi ileride reklam planıyla çelişir
+- [ ] @android-dev · F5-5. Ulaşılamayan kod: tam ekran (ToggleFullScreen), okuyucu ayar paneli (ShowSettingsPanel), "Son açılanları temizle", görsel sıralama (ImageToPdf moveImage), açıklama/vurgulama (AnnotationDao) — ya arayüze bağla ya da kaldır
