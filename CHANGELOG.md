@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.6.2] - 2026-11-30
+
+### Added
+- Copy and Move PDFs to another folder from the file menu or the multi-select bar (customer request): in-app folder browser with internal storage, SD card/USB and "New folder"; name conflicts ask Keep both / Replace / Skip, with "apply to the rest"
+
+### Fixed
+- Merging many large PDFs (e.g. 20 files / 500 scanned pages) crashed with out-of-memory (customer report); merge now writes pages to disk as it goes
+- Same out-of-memory crash on large files in Rotate, Reorder, Compress, Extract/Remove pages, Watermark, Page numbers, Split and Images → PDF; a file too large for memory now shows "Not enough memory" instead of closing the app
+- A failed merge left an empty output file and hundreds of MB of temporary copies in the cache
+- Renaming a PDF lost its bookmarks and notes
+- Tool errors showed raw English library messages; they are now localized
+
+### Changed
+- Image watermark embeds the image once instead of on every page/tile (smaller output)
+- PDF → Images caps very large pages (posters) at 4096 px
+
+---
+
 ## [0.6.1] - 2026-11-26
 
 ### Fixed
