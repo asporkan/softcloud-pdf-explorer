@@ -2,6 +2,17 @@
 
 This document lists known issues and limitations in PDF Reader Pro, along with workarounds where available.
 
+## Build / Google Play
+
+### Play Console: "deprecated APIs for edge-to-edge" recommendation
+**Issue:** Play Console recommends removing `Window.setStatusBarColor`, `Window.setNavigationBarColor` and `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES`. The calls are inside Google libraries, not app code: `androidx.activity` `EdgeToEdgeApi23–35` (used by `enableEdgeToEdge()`, still present in 1.14.0-alpha03), Material Components `BottomSheetDialog` (Material comes with the app theme and the Licensy license screen) and an `androidx.core` helper.
+
+**Impact:** None for users. The calls run only on older Android versions; Android 15+ ignores them. It is a recommendation, not a policy issue, and does not block releases.
+
+**Status:** Accepted (2026-12-01). Re-check when stable `androidx.activity` / Material releases drop these calls.
+
+---
+
 ## PDF Rendering
 
 ### Large PDFs may cause slowdowns

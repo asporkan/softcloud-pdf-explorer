@@ -11,7 +11,7 @@
 - [ ] @ana-denetleyici · F3-2. 0.6.2 yayından 2–3 gün sonra Android vitals (S24 Ultra/Android 17 yorumundaki "ekran düşüyor" şikâyetinin raporda görünüp görünmediği dahil), (çökme/ANR artık raporlanıyor) ve lansman öncesi rapor (erişilebilirlik) kontrolü
 - [ ] @content · F3-3a. PluralsCandidate: EN strings.xml'de 44 "%d + çoğul kelime" metni ("1 pages") → <plurals> + pluralStringResource (TR çoğulsuz kalır); lint 2026-12-01
 - [ ] @ana-denetleyici · F3-3b. Reklam/ücretli özellik planı — kullanıcı kararı bekliyor (INTERNET izni, gizlilik metni, veri güvenliği formu etkilenir)
-- [ ] @android-dev · F3-3c. Edge-to-edge Play önerisi: çağrılar kütüphanelerde (activity EdgeToEdgeApi23–35, Material BottomSheetDialog ← licensy-compose, core AccessibilityNodeInfoCompat, Compose Api28Impl); activity 1.14 kararlı çıkınca yükselt ve yeniden kontrol et
+- [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)
