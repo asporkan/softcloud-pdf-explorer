@@ -52,6 +52,14 @@ class ErrorUtilsTest {
     }
 
     @Test
+    fun `classifyError returns OutOfMemory for ToolOutOfMemoryException with localized message`() {
+        val error = ErrorUtils.classifyError(
+            ToolOutOfMemoryException("Yetersiz bellek", OutOfMemoryError("Java heap space"))
+        )
+        assertEquals(AppError.OutOfMemory, error)
+    }
+
+    @Test
     fun `classifyError returns OutOfMemory for out of memory message`() {
         val error = ErrorUtils.classifyError(Exception("Out of memory while processing"))
         assertEquals(AppError.OutOfMemory, error)

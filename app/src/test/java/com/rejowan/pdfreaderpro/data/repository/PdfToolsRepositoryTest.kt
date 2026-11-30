@@ -19,12 +19,16 @@ import org.junit.rules.TemporaryFolder
 import com.itextpdf.kernel.geom.PageSize
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
+import com.itextpdf.kernel.pdf.PdfName
 import com.itextpdf.kernel.pdf.PdfWriter
+import com.itextpdf.kernel.pdf.canvas.parser.PdfTextExtractor
 import com.itextpdf.kernel.pdf.navigation.PdfExplicitDestination
 import com.itextpdf.layout.Document
 import com.itextpdf.layout.element.AreaBreak
 import com.itextpdf.layout.element.Paragraph
 import java.io.File
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PdfToolsRepositoryTest {
@@ -796,6 +800,161 @@ class PdfToolsRepositoryTest {
         assertTrue(result.isFailure)
         // Output stream was closed, so the partial file can be deleted by the caller.
         assertTrue(output.delete() || !output.exists())
+    }
+    // endregion
+
+    // region Large-file tools: batched copy keeps content, order and bookmarks (F4-2)
+    // COPY_BATCH_PAGES is 8; 20-page files make every tool cross batch boundaries.
+
+    private fun rotations(path: String): List<Int> =
+        PdfDocument(PdfReader(path)).use { pdf -> (1..pdf.numberOfPages).map { pdf.getPage(it).rotation } }
+
+    private fun outlineTitles(path: String): List<String> =
+        PdfDocument(PdfReader(path)).use { pdf -> pdf.getOutlines(false).allChildren.map { it.title } }
+
+    private fun pageText(path: String, page: Int): String =
+        PdfDocument(PdfReader(path)).use { pdf -> PdfTextExtractor.getTextFromPage(pdf.getPage(page)) }
+
+    /** Distinct image XObjects reachable from all pages' resources. */
+    private fun imageXObjectCount(path: String): Int =
+        PdfDocument(PdfReader(path)).use { pdf ->
+            (1..pdf.numberOfPages).flatMap { n ->
+                val xobjects = pdf.getPage(n).resources.getResource(PdfName.XObject) ?: return@flatMap emptyList()
+                xobjects.keySet().mapNotNull { key ->
+                    val stream = xobjects.getAsStream(key)
+                    if (stream?.getAsName(PdfName.Subtype) == PdfName.Image) stream.indirectReference.objNumber else null
+                }
+            }.toSet().size
+        }
+
+    private fun out(name: String) = File(tempFolder.root, name).absolutePath
+
+    @Test
+    fun `rotatePages rotates only selected pages across batches`() = runTest {
+        repository = createRepository()
+        val input = createPdf("r.pdf", 1, pages = 20)
+
+        val result = repository.rotatePages(input, out("r_out.pdf"), 90, listOf(1, 9, 20))
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals((1..20).map { 100 + it }, pageWidths(out("r_out.pdf")))
+        assertEquals((1..20).map { if (it in setOf(1, 9, 20)) 90 else 0 }, rotations(out("r_out.pdf")))
+    }
+
+    @Test
+    fun `reorderPages applies the new order across batches`() = runTest {
+        repository = createRepository()
+        val input = createPdf("o.pdf", 1, pages = 20)
+        val order = (1..20).reversed().toList()
+
+        val result = repository.reorderPages(input, out("o_out.pdf"), order)
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(order.map { 100 + it }, pageWidths(out("o_out.pdf")))
+    }
+
+    @Test
+    fun `removePages and extractPages keep the right pages across batches`() = runTest {
+        repository = createRepository()
+        val input = createPdf("x.pdf", 1, pages = 20)
+
+        assertTrue(repository.removePages(input, out("x_rm.pdf"), listOf(2, 8, 9, 17)).isSuccess)
+        assertEquals((1..20).filter { it !in setOf(2, 8, 9, 17) }.map { 100 + it }, pageWidths(out("x_rm.pdf")))
+
+        assertTrue(repository.extractPages(input, out("x_ex.pdf"), listOf(3, 10, 11, 19)).isSuccess)
+        assertEquals(listOf(103, 110, 111, 119), pageWidths(out("x_ex.pdf")))
+    }
+
+    @Test
+    fun `compressPdf and splitPdf keep every page across batches`() = runTest {
+        repository = createRepository()
+        val input = createPdf("c.pdf", 1, pages = 20)
+
+        assertTrue(repository.compressPdf(input, out("c_out.pdf"), 0.5f).isSuccess)
+        assertEquals((1..20).map { 100 + it }, pageWidths(out("c_out.pdf")))
+
+        val parts = repository.splitPdf(input, tempFolder.root.absolutePath, listOf("1-13", "14-20")).getOrThrow()
+        assertEquals((1..13).map { 100 + it }, pageWidths(parts[0]))
+        assertEquals((14..20).map { 100 + it }, pageWidths(parts[1]))
+    }
+
+    @Test
+    fun `addPageNumbers numbers selected pages across batches`() = runTest {
+        repository = createRepository()
+        val input = createPdf("n.pdf", 1, pages = 20)
+
+        val result = repository.addPageNumbers(
+            input, out("n_out.pdf"),
+            PdfToolsRepository.PageNumberConfig(startNumber = 1), listOf(5, 12)
+        )
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(20, pageWidths(out("n_out.pdf")).size)
+        // Page body already shows "N" once ("file 1 page N"); a stamped number adds a second one.
+        val count = { page: Int ->
+            Regex("\\b$page\\b").findAll(pageText(out("n_out.pdf"), page)).count()
+        }
+        assertEquals(2, count(12))
+        assertEquals(2, count(5))
+        assertEquals(1, count(6))
+    }
+
+    @Test
+    fun `text and image watermarks stamp every page and share one image`() = runTest {
+        repository = createRepository()
+        val input = createPdf("w.pdf", 1, pages = 20)
+        val png = File(tempFolder.root, "wm.png").also { file ->
+            ImageIO.write(BufferedImage(40, 20, BufferedImage.TYPE_INT_RGB), "png", file)
+        }
+
+        val text = repository.addTextWatermark(
+            input, out("tw.pdf"), PdfToolsRepository.TextWatermarkConfig(text = "GIZLI"), null
+        )
+        assertTrue(text.exceptionOrNull()?.toString(), text.isSuccess)
+        assertTrue((1..20).all { pageText(out("tw.pdf"), it).contains("GIZLI") })
+
+        val tiled = repository.addImageWatermark(
+            input, out("iw.pdf"),
+            PdfToolsRepository.ImageWatermarkConfig(
+                imagePath = png.absolutePath,
+                position = PdfToolsRepository.WatermarkPosition.TILED
+            ),
+            null
+        )
+        assertTrue(tiled.exceptionOrNull()?.toString(), tiled.isSuccess)
+        assertEquals((1..20).map { 100 + it }, pageWidths(out("iw.pdf")))
+        assertEquals(1, imageXObjectCount(out("iw.pdf")))
+    }
+
+    @Test
+    fun `mergePdfs splits a long source into batches without duplicating bookmarks`() = runTest {
+        repository = createRepository()
+        val inputs = listOf(
+            createPdf("m1.pdf", 1, pages = 20, bookmarks = true),
+            createPdf("m2.pdf", 2, pages = 3, tagged = true, bookmarks = true)
+        )
+
+        val result = repository.mergePdfs(inputs, out("m_out.pdf"))
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals((1..20).map { 100 + it } + listOf(201, 202, 203), pageWidths(out("m_out.pdf")))
+        assertEquals((1..20).map { "f1 p$it" } + (1..3).map { "f2 p$it" }, outlineTitles(out("m_out.pdf")))
+    }
+
+    @Test
+    fun `imagesToPdf writes one page per image`() = runTest {
+        repository = createRepository()
+        val images = (1..10).map { i ->
+            File(tempFolder.root, "img$i.png").also { file ->
+                ImageIO.write(BufferedImage(60 + i, 80, BufferedImage.TYPE_INT_RGB), "png", file)
+            }.absolutePath
+        }
+
+        val result = repository.imagesToPdf(images, out("img.pdf"))
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        assertEquals(10, pageWidths(out("img.pdf")).size)
+        assertEquals(10, imageXObjectCount(out("img.pdf")))
     }
     // endregion
 }

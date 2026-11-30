@@ -93,6 +93,12 @@ sealed class AppError(
 }
 
 /**
+ * A PDF tool ran out of memory on a file too large for the heap. Carries a localized,
+ * user-facing message; [cause] is the original [OutOfMemoryError].
+ */
+class ToolOutOfMemoryException(message: String, cause: OutOfMemoryError) : Exception(message, cause)
+
+/**
  * Utility object for error handling and classification.
  */
 object ErrorUtils {
@@ -115,6 +121,7 @@ object ErrorUtils {
 
             // Out of memory
             exception is OutOfMemoryError -> AppError.OutOfMemory
+            exception is ToolOutOfMemoryException -> AppError.OutOfMemory
             message.contains("out of memory") -> AppError.OutOfMemory
 
             // Permission denied

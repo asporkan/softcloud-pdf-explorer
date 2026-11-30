@@ -10,7 +10,9 @@ import android.os.ParcelFileDescriptor
 import com.itextpdf.io.image.ImageDataFactory
 import com.rejowan.pdfreaderpro.data.pdf.UnicodePdfFont
 import com.itextpdf.kernel.geom.PageSize
+import com.itextpdf.kernel.geom.Rectangle
 import com.itextpdf.kernel.pdf.PdfDocument
+import com.itextpdf.kernel.pdf.PdfPage
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfWriter
 import com.itextpdf.kernel.pdf.ReaderProperties
@@ -20,9 +22,8 @@ import com.itextpdf.kernel.colors.ColorConstants
 import com.itextpdf.kernel.colors.DeviceRgb
 import com.itextpdf.kernel.pdf.canvas.PdfCanvas
 import com.itextpdf.kernel.pdf.extgstate.PdfExtGState
+import com.itextpdf.kernel.pdf.xobject.PdfImageXObject
 import com.itextpdf.kernel.utils.PdfMerger
-import com.itextpdf.layout.Document
-import com.itextpdf.layout.element.Image
 import com.itextpdf.layout.element.Paragraph
 import com.itextpdf.layout.properties.TextAlignment
 import com.itextpdf.layout.properties.VerticalAlignment
@@ -31,6 +32,7 @@ import kotlin.math.sin
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import com.rejowan.pdfreaderpro.util.ErrorUtils
+import com.rejowan.pdfreaderpro.util.ToolOutOfMemoryException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -41,6 +43,48 @@ import java.io.IOException
 class PdfToolsRepositoryImpl(
     private val context: Context
 ) : PdfToolsRepository {
+
+    /**
+     * Copies [pages] (1-based, in the given order) of [source] to the end of [dest] a few pages at a
+     * time and writes each copied page to disk before the next batch. Without this iText keeps every
+     * copied page (and its images) in memory until [dest] is closed, so heap use grows with the file
+     * size: a 500-page / 600 MB scan ran out of memory on a 512 MB heap in every copying tool.
+     *
+     * [onPage] may modify a copied page (rotate, stamp text/images) before it is flushed.
+     * PdfPage.flush(true) is used instead of flushCopiedObjects(), which breaks tagged PDFs.
+     */
+    private fun copyPagesFlushing(
+        source: PdfDocument,
+        dest: PdfDocument,
+        pages: List<Int>,
+        merger: PdfMerger? = null,
+        onProgress: (copied: Int) -> Unit = {},
+        onPage: (page: PdfPage, sourcePageNumber: Int) -> Unit = { _, _ -> }
+    ) {
+        var copied = 0
+        pages.chunked(COPY_BATCH_PAGES).forEach { batch ->
+            val firstNewPage = dest.numberOfPages + 1
+            if (merger != null) merger.merge(source, batch) else source.copyPagesTo(batch, dest)
+            batch.forEachIndexed { i, sourcePageNumber ->
+                val page = dest.getPage(firstNewPage + i)
+                onPage(page, sourcePageNumber)
+                page.flush(true)
+            }
+            copied += batch.size
+            onProgress(copied)
+        }
+    }
+
+    /**
+     * A file too large for the heap is a foreseeable limit, not a bug: report it as a tool error
+     * with a localized message (screens show error.message) instead of killing the app.
+     */
+    private fun outOfMemoryFailure(e: OutOfMemoryError, operation: String): Result<Nothing> {
+        Timber.e(e, "Out of memory: %s", operation)
+        val message = context.getString(R.string.error_out_of_memory) + ". " +
+            context.getString(R.string.error_hint_out_of_memory)
+        return Result.failure(ToolOutOfMemoryException(message, e))
+    }
 
     override suspend fun mergePdfs(
         inputPaths: List<String>,
@@ -83,18 +127,7 @@ class PdfToolsRepositoryImpl(
                     val totalPages = sourceDoc.numberOfPages
                     val pages = selection.pages?.filter { it in 1..totalPages }
                         ?: (1..totalPages).toList()
-                    val firstNewPage = outputDoc.numberOfPages + 1
-                    if (pages.isNotEmpty()) {
-                        merger.merge(sourceDoc, pages)
-                    }
-                    // Write this source's pages (content + resources such as images) to disk now.
-                    // Without this iText keeps every copied object in memory until close, so heap
-                    // grows with the total input size (~500 scanned pages crashed with
-                    // OutOfMemoryError on a 512 MB heap). PdfPage.flush also flushes page tags
-                    // safely; flushCopiedObjects() breaks merging of tagged PDFs.
-                    for (pageNum in firstNewPage..outputDoc.numberOfPages) {
-                        outputDoc.getPage(pageNum).flush(true)
-                    }
+                    copyPagesFlushing(sourceDoc, outputDoc, pages, merger = merger)
                 } finally {
                     sourceDoc.close()
                 }
@@ -108,10 +141,7 @@ class PdfToolsRepositoryImpl(
             Timber.e(e, "Failed to merge PDFs with selection")
             Result.failure(e)
         } catch (e: OutOfMemoryError) {
-            // Large merge is a foreseeable limit, not a bug: report it as a tool error instead of
-            // killing the app (the caller shows the localized "not enough memory" message).
-            Timber.e(e, "Out of memory while merging PDFs")
-            Result.failure(e)
+            outOfMemoryFailure(e, "merge")
         } finally {
             pdfDoc?.let { doc -> runCatching { doc.close() } }
         }
@@ -134,7 +164,7 @@ class PdfToolsRepositoryImpl(
                 val outputPath = "$outputDir/${baseName}_part${index + 1}.pdf"
 
                 val destDoc = PdfDocument(PdfWriter(outputPath))
-                sourceDoc.copyPagesTo(start, end, destDoc)
+                copyPagesFlushing(sourceDoc, destDoc, (start..end).toList())
                 destDoc.close()
 
                 createdFiles.add(outputPath)
@@ -146,6 +176,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to split PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "split")
         }
     }
 
@@ -174,6 +206,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to split PDF into pages")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "splitPages")
         }
     }
 
@@ -189,10 +223,9 @@ class PdfToolsRepositoryImpl(
             val sourceDoc = PdfDocument(PdfReader(inputPath))
             val destDoc = PdfDocument(PdfWriter(outputPath))
 
-            pages.forEachIndexed { index, pageNum ->
-                sourceDoc.copyPagesTo(pageNum, pageNum, destDoc)
-                onProgress((index + 1).toFloat() / pages.size)
-            }
+            copyPagesFlushing(sourceDoc, destDoc, pages, onProgress = { done ->
+                onProgress(done.toFloat() / pages.size)
+            })
 
             sourceDoc.close()
             destDoc.close()
@@ -200,6 +233,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to extract pages")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "extract")
         }
     }
 
@@ -217,16 +252,14 @@ class PdfToolsRepositoryImpl(
             val destDoc = PdfDocument(PdfWriter(outputPath))
             val totalPages = sourceDoc.numberOfPages
 
-            sourceDoc.copyPagesTo(1, totalPages, destDoc)
-
-            val pagesToRotate = pages ?: (1..totalPages).toList()
-            pagesToRotate.forEachIndexed { index, pageNum ->
-                if (pageNum in 1..totalPages) {
-                    val page = destDoc.getPage(pageNum)
-                    val currentRotation = page.rotation
-                    page.setRotation((currentRotation + rotation) % 360)
+            val pagesToRotate = pages?.toSet()
+            copyPagesFlushing(
+                sourceDoc, destDoc, (1..totalPages).toList(),
+                onProgress = { done -> onProgress(done.toFloat() / totalPages) }
+            ) { page, pageNum ->
+                if (pagesToRotate == null || pageNum in pagesToRotate) {
+                    page.setRotation((page.rotation + rotation) % 360)
                 }
-                onProgress((index + 1).toFloat() / pagesToRotate.size)
             }
 
             sourceDoc.close()
@@ -235,6 +268,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to rotate pages")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "rotate")
         }
     }
 
@@ -248,10 +283,9 @@ class PdfToolsRepositoryImpl(
             val sourceDoc = PdfDocument(PdfReader(inputPath))
             val destDoc = PdfDocument(PdfWriter(outputPath))
 
-            newOrder.forEachIndexed { index, pageNum ->
-                sourceDoc.copyPagesTo(pageNum, pageNum, destDoc)
-                onProgress((index + 1).toFloat() / newOrder.size)
-            }
+            copyPagesFlushing(sourceDoc, destDoc, newOrder, onProgress = { done ->
+                onProgress(done.toFloat() / newOrder.size)
+            })
 
             sourceDoc.close()
             destDoc.close()
@@ -259,6 +293,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to reorder pages")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "reorder")
         }
     }
 
@@ -277,11 +313,9 @@ class PdfToolsRepositoryImpl(
             val destDoc = PdfDocument(PdfWriter(outputPath, writerProperties))
             val totalPages = sourceDoc.numberOfPages
 
-            sourceDoc.copyPagesTo(1, totalPages, destDoc)
-
-            for (pageNum in 1..totalPages) {
-                onProgress(pageNum.toFloat() / totalPages)
-            }
+            copyPagesFlushing(sourceDoc, destDoc, (1..totalPages).toList(), onProgress = { done ->
+                onProgress(done.toFloat() / totalPages)
+            })
 
             sourceDoc.close()
             destDoc.close()
@@ -291,6 +325,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to compress PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "compress")
         }
     }
 
@@ -303,38 +339,42 @@ class PdfToolsRepositoryImpl(
             require(imagePaths.isNotEmpty()) { "At least one image required" }
 
             val pdfDoc = PdfDocument(PdfWriter(outputPath))
-            val document = Document(pdfDoc)
+
+            // Drawn directly instead of through layout's Document: Document keeps every added
+            // element (and its image) referenced until close, so large photo sets ran out of
+            // memory. Placement matches the previous layout: A4, 36 pt margins, scaled to fit
+            // (keeping aspect ratio), top-left aligned.
+            val pageSize = PageSize.A4
+            val margin = 36f
+            val availableWidth = pageSize.width - 2 * margin
+            val availableHeight = pageSize.height - 2 * margin
 
             imagePaths.forEachIndexed { index, imagePath ->
-                val imageData = ImageDataFactory.create(imagePath)
-                val image = Image(imageData)
+                val imageXObject = PdfImageXObject(ImageDataFactory.create(imagePath))
+                val imageWidth = imageXObject.width
+                val imageHeight = imageXObject.height
+                val scaleFactor = minOf(availableWidth / imageWidth, availableHeight / imageHeight)
+                val width = imageWidth * scaleFactor
+                val height = imageHeight * scaleFactor
 
-                // Scale image to fit page while maintaining aspect ratio
-                val pageSize = PageSize.A4
-                val availableWidth = pageSize.width - 72 // 36pt margins on each side
-                val availableHeight = pageSize.height - 72
-
-                val imageWidth = image.imageWidth
-                val imageHeight = image.imageHeight
-                val widthRatio = availableWidth / imageWidth
-                val heightRatio = availableHeight / imageHeight
-                val scaleFactor = minOf(widthRatio, heightRatio)
-
-                image.scaleToFit(imageWidth * scaleFactor, imageHeight * scaleFactor)
-
-                if (index > 0) {
-                    document.add(com.itextpdf.layout.element.AreaBreak())
-                }
-                document.add(image)
+                val page = pdfDoc.addNewPage(pageSize)
+                PdfCanvas(page).addXObjectFittedIntoRectangle(
+                    imageXObject,
+                    Rectangle(margin, pageSize.height - margin - height, width, height)
+                )
+                // Write the page and its image now; nothing of this image stays in memory.
+                page.flush(true)
 
                 onProgress((index + 1).toFloat() / imagePaths.size)
             }
 
-            document.close()
+            pdfDoc.close()
             Result.success(Unit)
         } catch (e: Exception) {
             Timber.e(e, "Failed to convert images to PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "imagesToPdf")
         }
     }
 
@@ -359,11 +399,12 @@ class PdfToolsRepositoryImpl(
                 if (pageIndex in 0 until totalPages) {
                     val page = renderer.openPage(pageIndex)
 
-                    // Create bitmap at 2x scale for better quality
-                    val scale = 2
+                    // Create bitmap at 2x scale for better quality, capped so a poster-size page
+                    // cannot need a bitmap larger than the heap.
+                    val scale = minOf(2f, MAX_EXPORT_IMAGE_SIDE_PX / maxOf(page.width, page.height).toFloat())
                     val bitmap = Bitmap.createBitmap(
-                        page.width * scale,
-                        page.height * scale,
+                        (page.width * scale).toInt().coerceAtLeast(1),
+                        (page.height * scale).toInt().coerceAtLeast(1),
                         Bitmap.Config.ARGB_8888
                     )
 
@@ -412,6 +453,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to export PDF to images")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "pdfToImages")
         }
     }
 
@@ -595,6 +638,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to lock PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "lock")
         }
     }
 
@@ -642,6 +687,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to unlock PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "unlock")
         }
     }
 
@@ -690,10 +737,9 @@ class PdfToolsRepositoryImpl(
             // Create new PDF with only the pages to keep
             val destDoc = PdfDocument(PdfWriter(outputPath))
 
-            pagesToKeep.forEachIndexed { index, pageNum ->
-                sourceDoc.copyPagesTo(pageNum, pageNum, destDoc)
-                onProgress(0.3f + (0.6f * (index + 1) / pagesToKeep.size))
-            }
+            copyPagesFlushing(sourceDoc, destDoc, pagesToKeep, onProgress = { done ->
+                onProgress(0.3f + (0.6f * done / pagesToKeep.size))
+            })
 
             sourceDoc.close()
             destDoc.close()
@@ -705,6 +751,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to remove pages from PDF")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "removePages")
         }
     }
 
@@ -722,14 +770,10 @@ class PdfToolsRepositoryImpl(
             val destDoc = PdfDocument(PdfWriter(outputPath))
             val totalPages = sourceDoc.numberOfPages
 
-            // Copy all pages first
-            sourceDoc.copyPagesTo(1, totalPages, destDoc)
-            sourceDoc.close()
-
             onProgress(0.3f)
 
             // Determine which pages to watermark
-            val pagesToWatermark = pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()
+            val pagesToWatermark = (pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()).toSet()
 
             // Extract color components from the Int color
             val alpha = ((config.color shr 24) and 0xFF) / 255f
@@ -743,8 +787,11 @@ class PdfToolsRepositoryImpl(
             // Calculate effective opacity (config opacity * color alpha)
             val effectiveOpacity = (config.opacity / 100f) * alpha
 
-            pagesToWatermark.forEachIndexed { index, pageNum ->
-                val page = destDoc.getPage(pageNum)
+            copyPagesFlushing(
+                sourceDoc, destDoc, (1..totalPages).toList(),
+                onProgress = { done -> onProgress(0.3f + (0.6f * done / totalPages)) }
+            ) { page, pageNum ->
+                if (pageNum !in pagesToWatermark) return@copyPagesFlushing
                 val pageSize = page.pageSize
                 val canvas = PdfCanvas(page)
 
@@ -818,9 +865,9 @@ class PdfToolsRepositoryImpl(
                 }
 
                 canvas.restoreState()
-                onProgress(0.3f + (0.6f * (index + 1) / pagesToWatermark.size))
             }
 
+            sourceDoc.close()
             destDoc.close()
             onProgress(1f)
 
@@ -829,6 +876,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to add text watermark")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "textWatermark")
         }
     }
 
@@ -846,20 +895,21 @@ class PdfToolsRepositoryImpl(
             val destDoc = PdfDocument(PdfWriter(outputPath))
             val totalPages = sourceDoc.numberOfPages
 
-            // Copy all pages first
-            sourceDoc.copyPagesTo(1, totalPages, destDoc)
-            sourceDoc.close()
-
             onProgress(0.3f)
 
-            // Load the watermark image
+            // Load the watermark image once; every page (and tile) references the same XObject
+            // instead of embedding its own copy of the image.
             val imageData = ImageDataFactory.create(config.imagePath)
+            val imageXObject = PdfImageXObject(imageData)
 
             // Determine which pages to watermark
-            val pagesToWatermark = pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()
+            val pagesToWatermark = (pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()).toSet()
 
-            pagesToWatermark.forEachIndexed { index, pageNum ->
-                val page = destDoc.getPage(pageNum)
+            copyPagesFlushing(
+                sourceDoc, destDoc, (1..totalPages).toList(),
+                onProgress = { done -> onProgress(0.3f + (0.6f * done / totalPages)) }
+            ) { page, pageNum ->
+                if (pageNum !in pagesToWatermark) return@copyPagesFlushing
                 val pageSize = page.pageSize
                 val canvas = PdfCanvas(page)
 
@@ -891,8 +941,8 @@ class PdfToolsRepositoryImpl(
                         while (y < pageSize.height) {
                             var x = 0f
                             while (x < pageSize.width) {
-                                canvas.addImageWithTransformationMatrix(
-                                    imageData,
+                                canvas.addXObjectWithTransformationMatrix(
+                                    imageXObject,
                                     imageWidth,
                                     0f,
                                     0f,
@@ -915,8 +965,8 @@ class PdfToolsRepositoryImpl(
                             imageHeight
                         )
 
-                        canvas.addImageWithTransformationMatrix(
-                            imageData,
+                        canvas.addXObjectWithTransformationMatrix(
+                            imageXObject,
                             imageWidth,
                             0f,
                             0f,
@@ -927,9 +977,9 @@ class PdfToolsRepositoryImpl(
                     }
                 }
 
-                onProgress(0.3f + (0.6f * (index + 1) / pagesToWatermark.size))
             }
 
+            sourceDoc.close()
             destDoc.close()
             onProgress(1f)
 
@@ -938,6 +988,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to add image watermark")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "imageWatermark")
         }
     }
 
@@ -983,14 +1035,10 @@ class PdfToolsRepositoryImpl(
             val destDoc = PdfDocument(PdfWriter(outputPath))
             val totalPages = sourceDoc.numberOfPages
 
-            // Copy all pages first
-            sourceDoc.copyPagesTo(1, totalPages, destDoc)
-            sourceDoc.close()
-
             onProgress(0.3f)
 
             // Determine which pages to number
-            val pagesToNumber = pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()
+            val pagesToNumber = (pages?.filter { it in 1..totalPages } ?: (1..totalPages).toList()).toSet()
 
             // Extract color components
             val red = ((config.color shr 16) and 0xFF) / 255f
@@ -1000,8 +1048,11 @@ class PdfToolsRepositoryImpl(
             val color = DeviceRgb(red, green, blue)
             val font = UnicodePdfFont.create()
 
-            pagesToNumber.forEachIndexed { index, pageNum ->
-                val page = destDoc.getPage(pageNum)
+            copyPagesFlushing(
+                sourceDoc, destDoc, (1..totalPages).toList(),
+                onProgress = { done -> onProgress(0.3f + (0.6f * done / totalPages)) }
+            ) { page, pageNum ->
+                if (pageNum !in pagesToNumber) return@copyPagesFlushing
                 val pageSize = page.pageSize
                 val canvas = PdfCanvas(page)
 
@@ -1037,9 +1088,9 @@ class PdfToolsRepositoryImpl(
                     .showText(numberText)
                     .endText()
 
-                onProgress(0.3f + (0.6f * (index + 1) / pagesToNumber.size))
             }
 
+            sourceDoc.close()
             destDoc.close()
             onProgress(1f)
 
@@ -1048,6 +1099,8 @@ class PdfToolsRepositoryImpl(
         } catch (e: Exception) {
             Timber.e(e, "Failed to add page numbers")
             Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            outOfMemoryFailure(e, "pageNumbers")
         }
     }
 
@@ -1133,5 +1186,13 @@ class PdfToolsRepositoryImpl(
             }
             else -> throw IllegalArgumentException("Invalid range format: $range")
         }
+    }
+
+    private companion object {
+        /** Pages copied before each flush; bounds heap use to a few pages regardless of file size. */
+        const val COPY_BATCH_PAGES = 8
+
+        /** Longest side of an exported page image; 2x of A4 (1684 px) is well below it. */
+        const val MAX_EXPORT_IMAGE_SIDE_PX = 4096f
     }
 }
