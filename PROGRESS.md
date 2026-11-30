@@ -10,7 +10,7 @@
 - [ ] @ana-denetleyici · F3-1. Play incelemesi sonucu takip: 0.6.2 (code 8) 2026-11-30'da %100 incelemeye gönderildi (Yayın özeti; red/uyarı gelirse çözüm)
 - [ ] @ana-denetleyici · F3-2. 0.6.2 yayından 2–3 gün sonra Android vitals (S24 Ultra/Android 17 yorumundaki "ekran düşüyor" şikâyetinin raporda görünüp görünmediği dahil), (çökme/ANR artık raporlanıyor) ve lansman öncesi rapor (erişilebilirlik) kontrolü
 - [ ] @content · F3-3a. PluralsCandidate: EN strings.xml'de 44 "%d + çoğul kelime" metni ("1 pages") → <plurals> + pluralStringResource (TR çoğulsuz kalır); lint 2026-12-01
-- [ ] @ana-denetleyici · F3-3b. Reklam/ücretli özellik planı — kullanıcı kararı bekliyor (INTERNET izni, gizlilik metni, veri güvenliği formu etkilenir)
+- [ ] @ana-denetleyici · F3-3b. Reklam/ücretli özellik planı — kullanıcı kararıyla sonraya bırakıldı (2026-12-01); başlarken INTERNET izni, gizlilik metni ve Play veri güvenliği formu birlikte güncellenecek
 - [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
