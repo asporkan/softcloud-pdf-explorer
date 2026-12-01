@@ -1,6 +1,39 @@
 // #region open url and extract print images
+
+// Local documents are read piece by piece (see RangeResponse.kt): the app answers "?size" with
+// the document size and "?range=first-last" with those bytes. PDF.js then reads the
+// cross-reference table and the pages on screen instead of the whole file, so a PDF of several
+// hundred MB opens in seconds and stays out of memory. When the size is unknown (a stream from
+// another app) the document is opened as before.
+async function rangedSource(args) {
+    try {
+        const separator = args.url.includes("?") ? "&" : "?";
+        const response = await fetch(`${args.url}${separator}size=1`, { cache: "no-store" });
+        const size = Number(response.headers.get("X-Document-Size"));
+        if (!response.ok || !Number.isSafeInteger(size) || size <= 0) return args;
+
+        const transport = new pdfjsLib.PDFDataRangeTransport(size, null);
+        const fetchRange = (begin, end, retries) =>
+            fetch(`${args.url}${separator}range=${begin}-${end - 1}`, { cache: "no-store" })
+                .then((r) => {
+                    if (!r.ok) throw new Error(`Range ${begin}-${end - 1}: HTTP ${r.status}`);
+                    return r.arrayBuffer();
+                })
+                .then((buffer) => transport.onDataRange(begin, new Uint8Array(buffer)))
+                .catch((e) => {
+                    if (retries > 0) return fetchRange(begin, end, retries - 1);
+                    JWI.onLoadFailed(e.message, e.name);
+                });
+        transport.requestDataRange = (begin, end) => fetchRange(begin, end, 1);
+        return { ...args, range: transport, disableAutoFetch: true, disableStream: true };
+    } catch (e) {
+        return args;
+    }
+}
+
 function openUrl(args) {
-    PDFViewerApplication.open(args)
+    rangedSource(args)
+        .then((source) => PDFViewerApplication.open(source))
         .then(() => sendDocumentProperties())
         .catch((e) => {
             if (e.message !== 'Failed to fetch') // Covered by native resource loaders

@@ -8,9 +8,10 @@ import android.webkit.WebResourceResponse
 import androidx.core.content.FileProvider
 import androidx.webkit.WebViewAssetLoader
 import java.io.File
+import java.io.FileInputStream
 
 internal class FileResourceLoader(
-    onError: (Exception) -> Unit,
+    private val onError: (Exception) -> Unit,
 ) : ResourceLoader {
 
     companion object {
@@ -29,7 +30,18 @@ internal class FileResourceLoader(
         uri.host == ResourceLoader.RESOURCE_DOMAIN && uri.path?.startsWith(PATH) == true
 
     override fun shouldInterceptRequest(uri: Uri): WebResourceResponse? {
+        if (uri.query != null) rangeResponse(uri)?.let { return it }
         return assetLoader.shouldInterceptRequest(uri)
+    }
+
+    /** Size and byte-range requests of PDF.js; see [RangeResponse]. */
+    @SuppressLint("UseKtx")
+    private fun rangeResponse(uri: Uri): WebResourceResponse? = try {
+        val file = File(Uri.decode(uri.path?.substringAfter(PATH) ?: return null))
+        RangeResponse.handle(uri, file.mimeType ?: "application/pdf", file.length()) { FileInputStream(file) }
+    } catch (e: Exception) {
+        onError(e)
+        null
     }
 
     override fun createSharableUri(context: Context, authority: String, source: String): Uri? {

@@ -7,11 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
----
-
-## [Unreleased]
-
 ### Fixed
+- Large PDFs (hundreds of pages, several hundred MB) opened slowly because the reader loaded the whole file first; it now reads only the parts it shows, so they open in seconds and use far less memory (also past 2 GB)
+- A PDF opened from another app ("Open with", Share) was first copied whole into the app cache and read two more times; with all-files access it is now opened in place, otherwise copied once
 - Rotate, Reorder, Compress, Watermark, Page numbers, Remove/Extract pages and Split dropped the PDF's bookmarks (table of contents); the bookmark tree is now kept with its pages, order, view and style, and bookmarks of removed pages are left out
 - Page numbers "Page X" and "X of Y" were stamped in English in every language; they now use the app language like the preview
 

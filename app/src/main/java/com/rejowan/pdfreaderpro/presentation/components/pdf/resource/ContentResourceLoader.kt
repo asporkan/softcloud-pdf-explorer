@@ -3,12 +3,14 @@ package com.rejowan.pdfreaderpro.presentation.components.pdf.resource
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.webkit.WebResourceResponse
 import androidx.webkit.WebViewAssetLoader
+import java.io.FileNotFoundException
 
 internal class ContentResourceLoader(
-    context: Context,
-    onError: (Exception) -> Unit,
+    private val context: Context,
+    private val onError: (Exception) -> Unit,
 ) : ResourceLoader {
 
     companion object {
@@ -27,7 +29,32 @@ internal class ContentResourceLoader(
         uri.host == ResourceLoader.RESOURCE_DOMAIN && uri.path?.startsWith(PATH) == true
 
     override fun shouldInterceptRequest(uri: Uri): WebResourceResponse? {
+        if (uri.query != null) rangeResponse(uri)?.let { return it }
         return assetLoader.shouldInterceptRequest(uri)
+    }
+
+    /**
+     * Size and byte-range requests of PDF.js; see [RangeResponse]. A provider that cannot tell
+     * the size (a pipe from another app) gets null here, and PDF.js then reads the whole stream.
+     */
+    @SuppressLint("UseKtx")
+    private fun rangeResponse(uri: Uri): WebResourceResponse? = try {
+        val contentUri = Uri.parse(uri.path?.substringAfter(PATH) ?: return null)
+        val resolver = context.contentResolver
+        val size = resolver.openFileDescriptor(contentUri, "r")?.use { it.statSize } ?: -1L
+        if (size <= 0) {
+            null
+        } else {
+            RangeResponse.handle(uri, resolver.getType(contentUri) ?: "application/pdf", size) {
+                // A file descriptor stream skips with a seek.
+                ParcelFileDescriptor.AutoCloseInputStream(
+                    resolver.openFileDescriptor(contentUri, "r") ?: throw FileNotFoundException(contentUri.toString())
+                )
+            }
+        }
+    } catch (e: Exception) {
+        onError(e)
+        null
     }
 
     override fun createSharableUri(context: Context, authority: String, source: String): Uri? {

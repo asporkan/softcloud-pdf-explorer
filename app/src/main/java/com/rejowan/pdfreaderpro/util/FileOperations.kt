@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -16,9 +17,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.rejowan.pdfreaderpro.R
 import timber.log.Timber
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.security.MessageDigest
 
 object FileOperations {
 
@@ -26,60 +25,81 @@ object FileOperations {
     private const val MAX_CACHE_AGE_MS = 14 * 24 * 60 * 60 * 1000L // 14 days
 
     /**
-     * Copies a content URI to the app's cache directory.
-     * Uses MD5 verification to avoid duplicating identical files.
+     * Copies a content URI to the app's cache directory (same name, replacing an older copy).
      * Returns the local file path, or null if copy failed.
      */
     fun copyContentUriToCache(context: Context, uri: Uri): String? {
+        var tempFile: File? = null
         return try {
             val fileName = getFileNameFromUri(context, uri) ?: "shared_${System.currentTimeMillis()}.pdf"
             val cacheDir = File(context.cacheDir, SHARED_PDF_CACHE_DIR).apply { mkdirs() }
             val destFile = File(cacheDir, fileName)
-            val tempFile = File(cacheDir, "temp_${System.currentTimeMillis()}.pdf")
+            tempFile = File(cacheDir, "temp_${System.currentTimeMillis()}.pdf")
 
-            // Copy to temp file first
+            // Copy to a temp file first so a failed copy never leaves a half document.
             context.contentResolver.openInputStream(uri)?.use { input ->
                 FileOutputStream(tempFile).use { output ->
                     input.copyTo(output)
                 }
             } ?: return null
 
-            val newFileMd5 = calculateMd5(tempFile)
-
-            // Check if existing file with same name has same MD5
-            if (destFile.exists()) {
-                val existingMd5 = calculateMd5(destFile)
-                if (existingMd5 == newFileMd5) {
-                    // Same file, reuse existing
-                    tempFile.delete()
-                    Timber.d("Reusing existing cached file (MD5 match): ${destFile.absolutePath}")
-                    return destFile.absolutePath
-                }
+            // Read once only: the old MD5 comparison read a multi-GB document two more times.
+            if (!tempFile.renameTo(destFile)) {
+                tempFile.copyTo(destFile, overwrite = true)
+                tempFile.delete()
             }
-
-            // Different file or doesn't exist - overwrite
-            tempFile.renameTo(destFile)
-            Timber.d("Cached new file: ${destFile.absolutePath}")
+            Timber.d("Cached shared file: ${destFile.absolutePath}")
             destFile.absolutePath
         } catch (e: Exception) {
             Timber.e(e, "Error copying content URI to cache")
+            tempFile?.delete()
             null
         }
     }
 
     /**
-     * Calculates MD5 hash of a file.
+     * The real file behind a content URI, when the app may read it directly (all-files access):
+     * MediaStore rows carry the path in `_data`, and the system Files app uses "primary:<path>"
+     * document ids. Opening that file skips copying a document of several GB into the cache.
      */
-    private fun calculateMd5(file: File): String {
-        val md = MessageDigest.getInstance("MD5")
-        FileInputStream(file).use { fis ->
-            val buffer = ByteArray(8192)
-            var bytesRead: Int
-            while (fis.read(buffer).also { bytesRead = it } != -1) {
-                md.update(buffer, 0, bytesRead)
-            }
+    fun directFilePath(context: Context, uri: Uri): String? {
+        if (uri.scheme != "content") return null
+        val canReadFiles = try {
+            hasStorageAccess(context)
+        } catch (_: Exception) {
+            false
         }
-        return md.digest().joinToString("") { "%02x".format(it) }
+        if (!canReadFiles) return null
+        return listOfNotNull(dataColumnPath(context, uri), externalStorageDocumentPath(uri))
+            .firstOrNull { File(it).let { file -> file.isFile && file.canRead() } }
+    }
+
+    private fun dataColumnPath(context: Context, uri: Uri): String? = try {
+        @Suppress("DEPRECATION")
+        val column = MediaStore.MediaColumns.DATA
+        context.contentResolver.query(uri, arrayOf(column), null, null, null)?.use { cursor ->
+            val index = cursor.getColumnIndex(column)
+            if (index >= 0 && cursor.moveToFirst()) cursor.getString(index) else null
+        }
+    } catch (_: Exception) {
+        null // Most providers do not know this column.
+    }
+
+    private fun externalStorageDocumentPath(uri: Uri): String? {
+        if (uri.authority != "com.android.externalstorage.documents") return null
+        val id = try {
+            DocumentsContract.getDocumentId(uri)
+        } catch (_: Exception) {
+            return null
+        }
+        val parts = id.split(":", limit = 2)
+        if (parts.size != 2 || parts[1].isEmpty()) return null
+        val root = if (parts[0].equals("primary", ignoreCase = true)) {
+            Environment.getExternalStorageDirectory()
+        } else {
+            File("/storage", parts[0])
+        }
+        return File(root, parts[1]).path
     }
 
     /**
@@ -254,13 +274,14 @@ object FileOperations {
     }
 
     /**
-     * Resolves a URI to a file path. For content URIs, copies to cache first.
+     * Resolves a URI to a file path. A content URI is opened in place when the real file can be
+     * read ([directFilePath]); otherwise it is copied to the cache first.
      * Returns the file path or null if resolution failed.
      */
     fun resolveUriToPath(context: Context, uri: Uri): String? {
         return when (uri.scheme) {
             "file" -> uri.path
-            "content" -> copyContentUriToCache(context, uri)
+            "content" -> directFilePath(context, uri) ?: copyContentUriToCache(context, uri)
             else -> null
         }
     }
