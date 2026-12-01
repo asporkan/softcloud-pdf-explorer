@@ -18,5 +18,4 @@
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
 - [ ] @ana-denetleyici · F5-3b. Lisans metinleri: uygulama lisans adı + bağlantı gösteriyor, metin göstermiyor; BSD/MIT/EDL/Liberation koşulları ikili dağıtımda bildirim + metin istiyor, `packaging` META-INF/LICENSE.md'yi atıyor, PDF.js lisans dosyaları assets'te yok. Gömülü üçüncü taraf bildirim metni eklensin mi + Foxit font lisansı ve GPL/AGPL birleşimi insan incelemesi (AGENTS.md "verification required") — kullanıcı kararı
 - [ ] @android-dev · F5-7. Not/vurgulama özelliği (karar 2026-12-01: annotations tablosu kalır, şimdilik özellik yok); ileride PDF.js'in vurgulama/çizim düzenleyicisi temel alınarak tasarlanacak
-- [ ] @android-dev · F5-9. Alt gezinme (QA B1): DE "Werkzeuge" ve PT "Ferramentas" seçili sekmede FAB altında kısmen kesiliyor, "Einstellungen"/"Configurações" kenara çok yakın; tek satır/ellipsis veya kısa etiket
 - [ ] @content · F5-10. Yeni 4 dilin (uygulama + mağaza) ana dili konuşan biri tarafından gözden geçirilmesi (özellikle DE başlık "PDFs bearbeiten"); store/_work/gen_docs.py Hintçe örnek PDF'in metin katmanında NUL karakter var (yalnızca örnek dosya)

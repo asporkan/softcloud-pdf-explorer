@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Android 13+: a language chosen in the system "App languages" setting is kept (every start reset it to the language stored in the app)
+- Bottom bar labels stay on one line and shrink to fit on narrow screens or with large font sizes (German "Einstellungen", Portuguese "Configurações" no longer touch the edge or wrap under the circle)
 
 ---
 
