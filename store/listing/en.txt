@@ -1,0 +1,52 @@
+TITLE: PDF Explorer: Read & Edit PDF
+SHORT: Read, merge, split, edit and protect PDFs, all in one app.
+---
+PDF Explorer is a fast, clean PDF app for reading PDFs, editing them and keeping your files organized. It needs no account and your documents stay on your device.
+
+📖 COMFORTABLE READING
+• Vertical or horizontal scrolling, with optional snap to page
+• Four reading themes: Light, Sepia, Dark and Black (AMOLED)
+• Search inside a document and jump between matches
+• Table of contents: jump to any chapter with one tap
+• Add your own bookmarks and open them from a list
+• Page scrubber and "Go to page" for quick navigation
+• Auto-scroll with adjustable speed for hands-free reading
+• Continue where you left off; reading progress in Recents
+• Brightness, keep screen on, screen orientation and double-tap zoom
+• Open password-protected PDFs; optionally remember the password, stored encrypted on your device
+• Open or save files attached inside a PDF
+• Print, share and view document details
+
+📂 STAY ORGANIZED
+• Recent, Favorites and All Files tabs
+• Folder view, list or grid, sort by name, date or size
+• Quick file-name search with search history
+• Copy or move PDFs to another folder and create new folders
+• Rename, share, delete and file info
+• Multi-select to copy, move, share, delete or merge several files
+• Open PDFs straight from other apps with "Open with" or "Share"
+
+🛠️ 12 PDF TOOLS
+• Merge: combine PDFs and pick the pages you want from each file
+• Split: by ranges, every N pages, one file per page, or extract selected pages
+• Compress: reduce file size losslessly
+• Rotate Pages: all, odd, even or the pages you choose
+• Reorder Pages: drag and drop
+• Remove Pages: one by one or with quick selections
+• Add Watermark: text or image; position, tiling, opacity, rotation and color
+• Add Page Numbers: 6 positions, several formats, start number and margins
+• Lock PDF: AES-256 encryption with print/copy permissions
+• Unlock PDF
+• Images to PDF
+• PDF to Images: PNG or JPG
+Results are saved to the folder you choose, or can overwrite the original.
+
+⚙️ MADE FOR YOU
+• App theme: Light, Dark, Black or system
+• English and Turkish interface
+• Hide the Tools tab and use it as a simple PDF reader
+
+🔒 PRIVACY
+Your documents are processed on your device and are never uploaded to a server. No account needed.
+
+Reading and editing PDFs in one app, for students, teachers, office workers and anyone who works with PDFs.

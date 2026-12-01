@@ -34,3 +34,6 @@ signing/
 # Python
 __pycache__/
 .kotlin/
+
+# Mağaza görseli çalışma dosyaları (örnek PDF, ham ekran görüntüsü, video kaynakları)
+store/_work/

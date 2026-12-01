@@ -1,0 +1,52 @@
+BAŞLIK: PDF Explorer: PDF Okuyucu
+KISA: PDF okuyun, birleştirin, bölün, düzenleyin ve şifreleyin. Hepsi tek uygulamada.
+---
+PDF Explorer; PDF okumak, düzenlemek ve dosyalarınızı düzenli tutmak için hazırlanmış hızlı ve sade bir PDF uygulamasıdır. Hesap gerektirmez ve belgeleriniz cihazınızda kalır.
+
+📖 RAHAT OKUMA
+• Dikey veya yatay kaydırma, istenirse sayfaya yapışan kaydırma
+• Dört okuma teması: Açık, Sepya, Koyu ve Siyah (AMOLED)
+• Belge içinde arama, sonuçlar arasında ileri-geri geçiş
+• İçindekiler (yer imleri ağacı) ile bölümlere tek dokunuşla gitme
+• Kendi yer imlerinizi ekleyin, listeden açın
+• Sayfa kaydırıcı ve "sayfaya git" ile hızlı gezinme
+• Otomatik kaydırma: hızı ayarlanabilir, ellerinizi kullanmadan okuyun
+• Kaldığınız sayfadan devam edin; son açılanlarda okuma ilerlemesi
+• Parlaklık, ekranı açık tutma, ekran yönü ve çift dokunma yakınlaştırması
+• Şifreli PDF'leri açın; isterseniz şifre cihazda şifrelenerek hatırlanır
+• PDF içindeki ekleri açın veya İndirilenler'e kaydedin
+• Yazdırma, paylaşma ve belge bilgileri
+
+📂 DOSYALARINIZ DÜZENLİ
+• Son Açılanlar, Favoriler ve Tüm Dosyalar sekmeleri
+• Klasör görünümü, liste/ızgara ve ad, tarih, boyuta göre sıralama
+• Dosya adına göre hızlı arama, arama geçmişi
+• PDF'leri başka klasöre kopyalayın veya taşıyın, yeni klasör oluşturun
+• Yeniden adlandırma, paylaşma, silme ve dosya bilgisi
+• Çoklu seçimle toplu kopyalama, taşıma, paylaşma, silme ve birleştirme
+• Diğer uygulamalardan "Birlikte aç" veya "Paylaş" ile doğrudan açın
+
+🛠️ 12 PDF ARACI
+• Birleştir: birden çok PDF'yi tek dosyada toplayın, her dosyadan istediğiniz sayfaları seçin
+• Böl: aralıklara göre, her N sayfada bir, her sayfayı ayrı dosya veya seçili sayfaları çıkarma
+• Sıkıştır: dosya boyutunu kayıpsız küçültün
+• Sayfaları Döndür: tümü, tek, çift veya seçtiğiniz sayfalar
+• Sayfaları Yeniden Sırala: sürükleyip bırakın
+• Sayfa Sil: tek tek ya da hızlı seçimlerle
+• Filigran Ekle: metin veya görsel; konum, döşeme, opaklık, döndürme ve renk
+• Sayfa Numarası Ekle: 6 konum, farklı biçimler, başlangıç numarası ve kenar boşlukları
+• PDF Kilitle: AES-256 şifreleme ve yazdırma/kopyalama izinleri
+• PDF Kilidini Aç
+• Görsellerden PDF
+• PDF'den Görseller: PNG veya JPG
+Çıktılar seçtiğiniz klasöre kaydedilir; isterseniz orijinal dosyanın üzerine yazılır.
+
+⚙️ SİZE GÖRE
+• Uygulama teması: Açık, Koyu, Siyah veya sistem
+• Türkçe ve İngilizce arayüz
+• Araçlar sekmesini gizleyip sade bir PDF okuyucu olarak kullanın
+
+🔒 GİZLİLİK
+Belgeleriniz cihazınızda işlenir, hiçbir sunucuya yüklenmez. Hesap açmanız gerekmez.
+
+Öğrenciler, öğretmenler, ofis çalışanları ve PDF ile çalışan herkes için tek uygulamada okuma ve düzenleme.
