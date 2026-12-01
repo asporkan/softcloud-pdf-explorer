@@ -1796,9 +1796,24 @@ private fun ChangelogContent() {
                 .verticalScroll(rememberScrollState())
         ) {
             ChangelogVersionItem(
+                version = BuildConfig.VERSION_NAME,
+                date = stringResource(R.string.changelog_date_december_2026),
+                isLatest = true,
+                changes = listOf(
+                    stringResource(R.string.changelog_v009_1),
+                    stringResource(R.string.changelog_v009_2),
+                    stringResource(R.string.changelog_v009_3),
+                    stringResource(R.string.changelog_v009_4),
+                    stringResource(R.string.changelog_v009_5)
+                )
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            ChangelogVersionItem(
                 version = "0.6",
                 date = stringResource(R.string.changelog_date_july_2026),
-                isLatest = true,
+                isLatest = false,
                 changes = listOf(
                     stringResource(R.string.changelog_v06_1),
                     stringResource(R.string.changelog_v06_2),

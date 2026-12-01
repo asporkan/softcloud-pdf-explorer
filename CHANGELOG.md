@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.0.9] - 2026-12-01
+
+### Changed
+- Version names are now derived from the build number (9 → 0.0.9, 10 → 0.1.0); this release follows 0.6.2
+- In-app changelog lists this release
+
 ### Fixed
 - Large PDFs (hundreds of pages, several hundred MB) opened slowly because the reader loaded the whole file first; it now reads only the parts it shows, so they open in seconds and use far less memory (also past 2 GB)
 - A PDF opened from another app ("Open with", Share) was first copied whole into the app cache and read two more times; with all-files access it is now opened in place, otherwise copied once

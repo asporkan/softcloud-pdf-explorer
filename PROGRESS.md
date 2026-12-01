@@ -13,9 +13,7 @@
 - [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
-- [ ] @qa-tester · F4-5. Sonraki sürüm duman testinde Sayfa No "Sayfa X" / "X / Y" çıktısının TR cihazda Türkçe basıldığını doğrula (kod 2026-11-30'da düzeltildi)
-- [ ] @devops · F4-6. Sonraki yayında sürüm adını koddan hesapla (`build.gradle.kts`: versionName = kod/100.(kod/10)%10.kod%10); code 9 → 0.0.9, CHANGELOG başlığı ve Play sürüm adı "9 (0.0.9)" (karar 2026-12-01)
-- [ ] @devops · F4-7. 0.0.9 (code 9) yayını: büyük PDF parça parça okuma (0e06dec) + Görsellerden PDF (84a2908) + Unreleased'daki yer imi/sayfa no düzeltmeleri; duman testi (F4-5 dahil), imzalı AAB, Play'e yükleme kullanıcı onayıyla · (bekler: F4-6)
+- [ ] @devops · F4-7. 0.0.9 (code 9) yayını: imzalı AAB hazır (app/build/outputs/bundle/release/app-release.aab), duman testi geçti; Play'e yükleme kullanıcı onayı bekliyor, sonra %100 yayın ve 2–3 gün sonra vitals
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
 - [ ] @ana-denetleyici · F5-1. Mağaza sayfası yenileme: TR/EN metin, 8'er ekran görüntüsü ve öne çıkan görsel 2026-12-01'de Play'de incelemeye gönderildi (9 değişiklik; ikon zaten yeni logo). Kalan: inceleme sonucu takip; kullanıcı videoları (`store/_work/out/{tr,en}/promo_*.mp4`) YouTube'a yükleyince bağlantıyı TR/EN mağaza girişine ekle ve yeniden gönder

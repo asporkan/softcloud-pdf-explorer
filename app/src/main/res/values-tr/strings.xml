@@ -1220,6 +1220,12 @@
     </plurals>
     <string name="search_pdfs_hint">PDF ara…</string>
     <string name="changelog_date_july_2026">Temmuz 2026</string>
+    <string name="changelog_date_december_2026">Aralık 2026</string>
+    <string name="changelog_v009_1">Yüzlerce sayfalık büyük PDF\'ler saniyeler içinde açılıyor</string>
+    <string name="changelog_v009_2">Görsellerden PDF büyük taramalar, WebP/HEIC ve fotoğraf yönüyle çalışıyor</string>
+    <string name="changelog_v009_3">PDF\'leri başka klasöre kopyalayın veya taşıyın, \"Yeni klasör\" ile</string>
+    <string name="changelog_v009_4">Çok sayıda büyük dosyayı birleştirirken bellek yetmeme hatası giderildi</string>
+    <string name="changelog_v009_5">Araçlar içindekileri koruyor; sayfa numaraları uygulama dilinde</string>
     <string name="changelog_v06_1">Uygulama içi dil seçici (Sistem, İngilizce, Türkçe)</string>
     <string name="changelog_v06_2">Büyük PDF\'lerde Sayfaları Yeniden Sırala / Sayfaları Sil düzeltildi (sayfa sayısı ve küçük resimler)</string>
     <string name="changelog_v06_3">Üzerine yazma düzenlemeleri özgün belgeye kaydedilir</string>

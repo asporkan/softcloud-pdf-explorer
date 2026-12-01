@@ -8,6 +8,11 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// Release number. The version name is derived from it (decision 2026-12-01), never written by hand:
+// 9 -> 0.0.9, 10 -> 0.1.0, 123 -> 1.2.3.
+val appVersionCode = 9
+fun versionNameFor(code: Int): String = "${code / 100}.${(code / 10) % 10}.${code % 10}"
+
 // Load signing config from keystore.properties or environment variables
 val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
@@ -23,8 +28,8 @@ android {
         applicationId = "com.softcloud.pdfexplorer"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 8
-        versionName = "0.6.2"
+        versionCode = appVersionCode
+        versionName = versionNameFor(appVersionCode)
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
