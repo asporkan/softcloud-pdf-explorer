@@ -19,6 +19,8 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -28,6 +30,9 @@ class ImageToPdfViewModelTest {
 
     private lateinit var pdfToolsRepository: PdfToolsRepository
     private lateinit var context: Context
+
+    @get:Rule
+    val tempFolder = TemporaryFolder()
     private lateinit var viewModel: ImageToPdfViewModel
 
     @Before
@@ -36,6 +41,7 @@ class ImageToPdfViewModelTest {
 
         pdfToolsRepository = mockk(relaxed = true)
         context = mockk(relaxed = true)
+        every { context.cacheDir } returns tempFolder.root
         every { context.getString(R.string.tool_error_add_at_least_one_image) } returns "Please add at least one image"
     }
 

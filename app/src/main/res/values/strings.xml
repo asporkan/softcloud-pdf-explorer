@@ -1155,6 +1155,7 @@
     <string name="tool_error_select_watermark_image">Please select a watermark image</string>
     <string name="tool_error_add_at_least_one_image">Please add at least one image</string>
     <string name="tool_error_convert_images_failed">Failed to convert images</string>
+    <string name="tool_error_image_unreadable">This image could not be read: %1$s. Remove it and try again.</string>
     <string name="tool_error_export_images_failed">Failed to export images</string>
     <string name="tool_error_add_watermark_failed">Failed to add watermark</string>
     <string name="tool_error_add_page_numbers_failed">Failed to add page numbers</string>

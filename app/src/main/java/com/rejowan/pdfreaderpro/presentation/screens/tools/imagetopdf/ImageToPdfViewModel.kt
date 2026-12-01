@@ -7,9 +7,12 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rejowan.pdfreaderpro.R
+import com.rejowan.pdfreaderpro.data.pdf.AndroidImagePreparer
+import com.rejowan.pdfreaderpro.data.pdf.UnreadableImageException
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.ToolOutputWriter
 import com.rejowan.pdfreaderpro.util.SafOutputHelper
+import com.rejowan.pdfreaderpro.util.ToolOutOfMemoryException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +25,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 
 data class ImageItem(
     val id: String,
@@ -58,8 +62,20 @@ class ImageToPdfViewModel(
     private val _state = MutableStateFlow(ImageToPdfState())
     val state: StateFlow<ImageToPdfState> = _state.asStateFlow()
 
+    /** Copies of the picked images; iText needs files. Each copy sits in its own folder. */
+    private val imageCacheDir get() = File(context.cacheDir, "imagetopdf_temp")
+
+    /** Copies left by an earlier visit (they used to pile up to several GB). */
+    private val staleCleanup = viewModelScope.launch(Dispatchers.IO) { imageCacheDir.deleteRecursively() }
+
     init {
         generateDefaultFileName()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        val dir = imageCacheDir
+        Thread { dir.deleteRecursively() }.start()
     }
 
     private fun generateDefaultFileName() {
@@ -86,6 +102,7 @@ class ImageToPdfViewModel(
     }
 
     private suspend fun processImage(uri: Uri): ImageItem? = withContext(Dispatchers.IO) {
+        staleCleanup.join()
         try {
             val path = copyImageToCache(uri) ?: return@withContext null
             val file = File(path)
@@ -120,8 +137,12 @@ class ImageToPdfViewModel(
 
             val decodeOptions = BitmapFactory.Options().apply {
                 inSampleSize = scale
+                inPreferredConfig = Bitmap.Config.RGB_565 // half the memory; hundreds of thumbnails
             }
-            BitmapFactory.decodeFile(path, decodeOptions)
+            // Upright like the page will be (photos often store their rotation in EXIF).
+            BitmapFactory.decodeFile(path, decodeOptions)?.let {
+                AndroidImagePreparer.applyOrientation(it, AndroidImagePreparer.exifOrientation(path))
+            }
         } catch (e: Exception) {
             Timber.e(e, "Failed to generate thumbnail")
             null
@@ -129,8 +150,17 @@ class ImageToPdfViewModel(
     }
 
     fun removeImage(id: String) {
+        val removed = _state.value.images.firstOrNull { it.id == id }
         _state.update { current ->
             current.copy(images = current.images.filter { it.id != id })
+        }
+        removed?.let { deleteCachedCopy(it.path) }
+    }
+
+    private fun deleteCachedCopy(path: String) {
+        val folder = File(path).parentFile ?: return
+        if (folder.parentFile == imageCacheDir) {
+            viewModelScope.launch(Dispatchers.IO) { folder.deleteRecursively() }
         }
     }
 
@@ -222,8 +252,12 @@ class ImageToPdfViewModel(
                     _state.update {
                         it.copy(
                             isProcessing = false,
-                            error = error.message
-                                ?: context.getString(R.string.tool_error_convert_images_failed)
+                            error = when (error) {
+                                is ToolOutOfMemoryException -> error.message
+                                is UnreadableImageException ->
+                                    context.getString(R.string.tool_error_image_unreadable, error.fileName)
+                                else -> null
+                            } ?: context.getString(R.string.tool_error_convert_images_failed)
                         )
                     }
                 }
@@ -238,6 +272,7 @@ class ImageToPdfViewModel(
     fun reset() {
         _state.update { ImageToPdfState() }
         generateDefaultFileName()
+        viewModelScope.launch(Dispatchers.IO) { imageCacheDir.deleteRecursively() }
     }
 
     private suspend fun copyImageToCache(uri: Uri): String? = withContext(Dispatchers.IO) {
@@ -249,7 +284,8 @@ class ImageToPdfViewModel(
             val inputStream = context.contentResolver.openInputStream(uri) ?: return@withContext null
             inputStream.use { stream ->
                 val fileName = getFileNameFromUri(uri) ?: "image_${System.currentTimeMillis()}.jpg"
-                val cacheFile = File(context.cacheDir, "imagetopdf_temp/$fileName")
+                // Same-named images from different folders must not overwrite each other.
+                val cacheFile = File(imageCacheDir, "${UUID.randomUUID()}/$fileName")
                 cacheFile.parentFile?.mkdirs()
 
                 cacheFile.outputStream().use { output ->

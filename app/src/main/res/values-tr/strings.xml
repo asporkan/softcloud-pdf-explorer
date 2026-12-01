@@ -1156,6 +1156,7 @@
     <string name="tool_error_select_watermark_image">Lütfen bir filigran görseli seçin</string>
     <string name="tool_error_add_at_least_one_image">Lütfen en az bir görsel ekleyin</string>
     <string name="tool_error_convert_images_failed">Görseller dönüştürülemedi</string>
+    <string name="tool_error_image_unreadable">Bu görsel okunamadı: %1$s. Listeden çıkarıp tekrar deneyin.</string>
     <string name="tool_error_export_images_failed">Görseller dışa aktarılamadı</string>
     <string name="tool_error_add_watermark_failed">Filigran eklenemedi</string>
     <string name="tool_error_add_page_numbers_failed">Sayfa numaraları eklenemedi</string>

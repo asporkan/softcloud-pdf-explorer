@@ -8,6 +8,8 @@ import android.graphics.pdf.PdfRenderer
 import android.media.MediaScannerConnection
 import android.os.ParcelFileDescriptor
 import com.itextpdf.io.image.ImageDataFactory
+import com.rejowan.pdfreaderpro.data.pdf.AndroidImagePreparer
+import com.rejowan.pdfreaderpro.data.pdf.ImagePreparer
 import com.rejowan.pdfreaderpro.data.pdf.UnicodePdfFont
 import com.itextpdf.kernel.geom.PageSize
 import com.itextpdf.kernel.geom.Rectangle
@@ -49,7 +51,8 @@ import java.io.FileOutputStream
 import java.io.IOException
 
 class PdfToolsRepositoryImpl(
-    private val context: Context
+    private val context: Context,
+    private val imagePreparer: ImagePreparer = AndroidImagePreparer(),
 ) : PdfToolsRepository {
 
     /**
@@ -442,6 +445,8 @@ class PdfToolsRepositoryImpl(
             require(imagePaths.isNotEmpty()) { "At least one image required" }
 
             val pdfDoc = PdfDocument(PdfWriter(outputPath))
+            // Re-encoded copies (large PNG, WebP, HEIC...) live next to the output, one at a time.
+            val workDir = File(File(outputPath).absoluteFile.parentFile, "imagetopdf_work")
 
             // Drawn directly instead of through layout's Document: Document keeps every added
             // element (and its image) referenced until close, so large photo sets ran out of
@@ -453,25 +458,45 @@ class PdfToolsRepositoryImpl(
             val availableHeight = pageSize.height - 2 * margin
 
             imagePaths.forEachIndexed { index, imagePath ->
-                val imageXObject = PdfImageXObject(ImageDataFactory.create(imagePath))
-                val imageWidth = imageXObject.width
-                val imageHeight = imageXObject.height
-                val scaleFactor = minOf(availableWidth / imageWidth, availableHeight / imageHeight)
-                val width = imageWidth * scaleFactor
-                val height = imageHeight * scaleFactor
+                val prepared = imagePreparer.prepare(imagePath, workDir)
+                try {
+                    val imageXObject = PdfImageXObject(ImageDataFactory.create(prepared.path))
+                    val rotation = prepared.rotationDegrees
+                    // Size as shown: a quarter turn swaps width and height.
+                    val shownWidth = if (rotation % 180 == 0) imageXObject.width else imageXObject.height
+                    val shownHeight = if (rotation % 180 == 0) imageXObject.height else imageXObject.width
+                    val scaleFactor = minOf(availableWidth / shownWidth, availableHeight / shownHeight)
+                    val width = shownWidth * scaleFactor
+                    val height = shownHeight * scaleFactor
+                    val x = margin
+                    val y = pageSize.height - margin - height
 
-                val page = pdfDoc.addNewPage(pageSize)
-                PdfCanvas(page).addXObjectFittedIntoRectangle(
-                    imageXObject,
-                    Rectangle(margin, pageSize.height - margin - height, width, height)
-                )
-                // Write the page and its image now; nothing of this image stays in memory.
-                page.flush(true)
+                    val page = pdfDoc.addNewPage(pageSize)
+                    // Maps the image unit square onto the box, turned clockwise by `rotation`.
+                    val (a, b, c, d) = when (rotation) {
+                        90 -> listOf(0f, -height, width, 0f)
+                        180 -> listOf(-width, 0f, 0f, -height)
+                        270 -> listOf(0f, height, -width, 0f)
+                        else -> listOf(width, 0f, 0f, height)
+                    }
+                    val (tx, ty) = when (rotation) {
+                        90 -> x to y + height
+                        180 -> x + width to y + height
+                        270 -> x + width to y
+                        else -> x to y
+                    }
+                    PdfCanvas(page).addXObjectWithTransformationMatrix(imageXObject, a, b, c, d, tx, ty)
+                    // Write the page and its image now; nothing of this image stays in memory.
+                    page.flush(true)
+                } finally {
+                    if (prepared.temporary) File(prepared.path).delete()
+                }
 
                 onProgress((index + 1).toFloat() / imagePaths.size)
             }
 
             pdfDoc.close()
+            workDir.delete()
             Result.success(Unit)
         } catch (e: Exception) {
             Timber.e(e, "Failed to convert images to PDF")

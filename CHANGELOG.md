@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Large PDFs (hundreds of pages, several hundred MB) opened slowly because the reader loaded the whole file first; it now reads only the parts it shows, so they open in seconds and use far less memory (also past 2 GB)
 - A PDF opened from another app ("Open with", Share) was first copied whole into the app cache and read two more times; with all-files access it is now opened in place, otherwise copied once
+- Images to PDF ran out of memory on large PNG scans and could not read WebP/HEIC; such images are now downsized to fit memory and stored as JPEG, while JPEG photos still go in unchanged
+- Images to PDF ignored the photo orientation, so portrait photos came out sideways (in the PDF and in the thumbnails)
+- Images to PDF: two images with the same name from different folders overwrote each other, copies of picked images piled up in the app cache, and a failed image showed a raw English error
 - Rotate, Reorder, Compress, Watermark, Page numbers, Remove/Extract pages and Split dropped the PDF's bookmarks (table of contents); the bookmark tree is now kept with its pages, order, view and style, and bookmarks of removed pages are left out
 - Page numbers "Page X" and "X of Y" were stamped in English in every language; they now use the app language like the preview
 

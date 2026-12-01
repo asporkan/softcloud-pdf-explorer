@@ -1,6 +1,9 @@
 package com.rejowan.pdfreaderpro.data.repository
 
 import android.content.Context
+import com.rejowan.pdfreaderpro.data.pdf.ImagePreparer
+import com.rejowan.pdfreaderpro.data.pdf.PreparedImage
+import com.rejowan.pdfreaderpro.data.pdf.UnreadableImageException
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import io.mockk.mockk
 import com.rejowan.pdfreaderpro.R
@@ -28,6 +31,12 @@ import com.itextpdf.kernel.pdf.PdfOutline
 import com.itextpdf.kernel.pdf.PdfDictionary
 import com.itextpdf.kernel.pdf.PdfWriter
 import com.itextpdf.kernel.pdf.canvas.parser.PdfTextExtractor
+import com.itextpdf.kernel.pdf.canvas.parser.PdfCanvasProcessor
+import com.itextpdf.kernel.pdf.canvas.parser.EventType
+import com.itextpdf.kernel.pdf.canvas.parser.data.IEventData
+import com.itextpdf.kernel.pdf.canvas.parser.data.ImageRenderInfo
+import com.itextpdf.kernel.pdf.canvas.parser.listener.IEventListener
+import com.itextpdf.kernel.geom.Matrix
 import com.itextpdf.kernel.pdf.navigation.PdfExplicitDestination
 import com.itextpdf.layout.Document
 import com.itextpdf.layout.element.AreaBreak
@@ -58,8 +67,11 @@ class PdfToolsRepositoryTest {
         Dispatchers.resetMain()
     }
 
+    /** Images go in unchanged; the Android decoder is not available in JVM tests. */
+    private var imagePreparer = ImagePreparer { path, _ -> PreparedImage(path, 0, temporary = false) }
+
     private fun createRepository(): PdfToolsRepositoryImpl {
-        return PdfToolsRepositoryImpl(context = context)
+        return PdfToolsRepositoryImpl(context = context, imagePreparer = { p, w -> imagePreparer.prepare(p, w) })
     }
 
     // region PdfPageSelection Tests
@@ -991,6 +1003,77 @@ class PdfToolsRepositoryTest {
         assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
         assertEquals(10, pageWidths(out("img.pdf")).size)
         assertEquals(10, imageXObjectCount(out("img.pdf")))
+    }
+
+    private fun imageCtms(path: String): List<Matrix> =
+        PdfDocument(PdfReader(path)).use { pdf ->
+            (1..pdf.numberOfPages).flatMap { n ->
+                val found = mutableListOf<Matrix>()
+                PdfCanvasProcessor(object : IEventListener {
+                    override fun eventOccurred(data: IEventData, type: EventType) {
+                        if (data is ImageRenderInfo) found += data.imageCtm
+                    }
+                    override fun getSupportedEvents() = setOf(EventType.RENDER_IMAGE)
+                }).processPageContent(pdf.getPage(n))
+                found
+            }
+        }
+
+    private fun png(name: String, width: Int, height: Int): String =
+        File(tempFolder.root, name).also { file ->
+            ImageIO.write(BufferedImage(width, height, BufferedImage.TYPE_INT_RGB), "png", file)
+        }.absolutePath
+
+    @Test
+    fun `imagesToPdf turns pages by the prepared rotation and keeps them inside the margins`() = runTest {
+        val rotations = mapOf("r0.png" to 0, "r90.png" to 90, "r180.png" to 180, "r270.png" to 270)
+        imagePreparer = ImagePreparer { path, _ -> PreparedImage(path, rotations.getValue(File(path).name), false) }
+        repository = createRepository()
+        val images = rotations.keys.map { png(it, 200, 100) } // landscape pixels
+
+        val result = repository.imagesToPdf(images, out("rot.pdf"))
+
+        assertTrue(result.exceptionOrNull()?.toString(), result.isSuccess)
+        val (r0, r90, r180, r270) = imageCtms(out("rot.pdf"))
+        // Not turned: wider than tall, top-left aligned at the 36 pt margin.
+        assertTrue(r0.get(Matrix.I11) > r0.get(Matrix.I22))
+        assertEquals(36f, r0.get(Matrix.I31), 0.01f)
+        // A quarter turn shows the image upright (taller than wide) and maps x to -y.
+        assertEquals(0f, r90.get(Matrix.I11), 0.01f)
+        assertTrue(r90.get(Matrix.I12) < 0 && r90.get(Matrix.I21) > 0)
+        assertTrue(-r90.get(Matrix.I12) > r90.get(Matrix.I21))
+        assertTrue(r180.get(Matrix.I11) < 0 && r180.get(Matrix.I22) < 0)
+        assertTrue(r270.get(Matrix.I12) > 0 && r270.get(Matrix.I21) < 0)
+        for (m in listOf(r0, r90, r180, r270)) {
+            // Every corner of the drawn image stays inside the A4 margins.
+            val xs = listOf(0f to 0f, 1f to 0f, 0f to 1f, 1f to 1f).map { (u, v) ->
+                u * m.get(Matrix.I11) + v * m.get(Matrix.I21) + m.get(Matrix.I31)
+            }
+            val ys = listOf(0f to 0f, 1f to 0f, 0f to 1f, 1f to 1f).map { (u, v) ->
+                u * m.get(Matrix.I12) + v * m.get(Matrix.I22) + m.get(Matrix.I32)
+            }
+            assertTrue(xs.all { it in 35.9f..(PageSize.A4.width - 35.9f) })
+            assertTrue(ys.all { it in 35.9f..(PageSize.A4.height - 35.9f) })
+        }
+    }
+
+    @Test
+    fun `imagesToPdf deletes temporary copies and reports unreadable images`() = runTest {
+        val source = png("big.png", 50, 40)
+        val copy = File(tempFolder.root, "copy.png")
+        imagePreparer = ImagePreparer { path, _ ->
+            if (path.endsWith("broken.heic")) throw UnreadableImageException("broken.heic")
+            File(path).copyTo(copy, overwrite = true)
+            PreparedImage(copy.absolutePath, 0, temporary = true)
+        }
+        repository = createRepository()
+
+        val ok = repository.imagesToPdf(listOf(source), out("tmp.pdf"))
+        val broken = repository.imagesToPdf(listOf(source, "/x/broken.heic"), out("broken.pdf"))
+
+        assertTrue(ok.exceptionOrNull()?.toString(), ok.isSuccess)
+        assertFalse(copy.exists())
+        assertEquals("broken.heic", (broken.exceptionOrNull() as UnreadableImageException).fileName)
     }
     // endregion
 
