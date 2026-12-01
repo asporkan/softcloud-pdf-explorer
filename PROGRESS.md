@@ -18,7 +18,7 @@
 - [ ] @devops · F4-7. 0.0.9 (code 9) yayını: büyük PDF parça parça okuma (0e06dec) + Görsellerden PDF (84a2908) + Unreleased'daki yer imi/sayfa no düzeltmeleri; duman testi (F4-5 dahil), imzalı AAB, Play'e yükleme kullanıcı onayıyla · (bekler: F4-6)
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
-- [ ] @ana-denetleyici · F5-1. Mağaza sayfası yenileme: TR/EN başlık, kısa ve tam açıklama (taslak hazır, onay bekliyor), TR/EN 8'er ekran görüntüsü + öne çıkan görsel (1024×500), tanıtım videosu (ffmpeg kurulumu kullanıcıda, YouTube yüklemesi kullanıcıda)
+- [ ] @ana-denetleyici · F5-1. Mağaza sayfası yenileme: metinler, TR/EN 8'er ekran görüntüsü, öne çıkan görsel ve 512 ikon `store/` altında hazır (b9bef6e); tanıtım videoları `store/_work/out/{tr,en}/promo_*.mp4` (YouTube'a kullanıcı yükler, bağlantı Play'e eklenir). Kalan: Play Console'a yükleme (kullanıcı onayıyla), Play'deki uygulama ikonu eskiyse yenisiyle değiştir
 - [ ] @android-dev · F5-2. Sıkıştır'da Düşük/Orta/Yüksek seviye hiçbir şeyi değiştirmiyor: compressPdf `quality`'yi yok sayıyor, yalnızca kayıpsız akış sıkıştırması yapıyor (PdfToolsRepositoryImpl.compressPdf). Ya görüntü küçültme/yeniden sıkıştırma ile seviyeleri gerçek yap ya da seçimi arayüzden kaldır
 - [ ] @content · F5-3. Lisans uyumu: Açık Kaynak Lisansları listesinde iText 9.6.0 (AGPL), Coil ve Reorderable yok; listeye ekle ve AGPL/GPLv3 uyumunu AGENTS.md "License & Compliance"e göre kontrol et
 - [ ] @content · F5-4. Uygulama içi metin düzeltmeleri: arama ipucu "klasör adıyla ara" yanlış (arama yalnızca dosya adında); onboarding'deki "reklamsız" ifadesi ileride reklam planıyla çelişir
