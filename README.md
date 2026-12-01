@@ -1,10 +1,11 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/logo.png" alt="PDF Reader Pro Logo" width="120" height="120">
+  <img src="store/icon_512.png" alt="PDF Explorer logo" width="120" height="120">
 
-<h3>Modern PDF Viewer for Android</h3>
+<h2>PDF Explorer</h2>
+<h3>Read, edit and organize PDFs on Android</h3>
 
   <p>
-    A feature-rich, privacy-focused PDF app built with Jetpack Compose and Material 3. View, edit, and manage PDFs with 12 powerful tools.
+    A privacy-focused PDF app built with Jetpack Compose and Material 3. View, edit and manage PDFs with 12 tools.
   </p>
 
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg?style=flat)](https://www.android.com/)
@@ -27,37 +28,24 @@
 - **File Management** - Browse, search, sort, and organize PDFs
 - **Recent & Favorites** - Quick access to your files
 - **Material 3 Design** - Modern UI with dark mode and dynamic colors
-- **100% Offline** - Complete privacy, no ads, no tracking
+- **Private** - Documents are processed on the device, no account needed
 
 ---
 
 ## Download
 
-![GitHub Release](https://img.shields.io/github/v/release/ahmmedrejowan/PdfReaderPro)
-
-You can download the latest APK from here
-
-<a href="https://github.com/ahmmedrejowan/PdfReaderPro/releases/latest">
-<img src="https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/get.png" width="224px" align="center"/>
-</a>
-
-Check out the [releases](https://github.com/ahmmedrejowan/PdfReaderPro/releases) section for more details.
+<a href="https://play.google.com/store/apps/details?id=com.softcloud.pdfexplorer">Get PDF Explorer on Google Play</a>
 
 ---
 
 ## Screenshots
 
-| Shots | Shots | Shots |
-|-------|-------|-------|
-| ![Screenshot 1](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot1.webp) | ![Screenshot 2](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot2.webp) | ![Screenshot 3](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot3.webp) |
-| ![Screenshot 4](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot4.webp) | ![Screenshot 5](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot5.webp) | ![Screenshot 6](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot6.webp) |
-| ![Screenshot 7](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot7.webp) | ![Screenshot 8](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot8.webp) | ![Screenshot 9](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot9.webp) |
-| ![Screenshot 10](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot10.webp) | ![Screenshot 11](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot11.webp) | ![Screenshot 12](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot12.webp) |
-| ![Screenshot 13](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot13.webp) | ![Screenshot 14](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot14.webp) | ![Screenshot 15](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot15.webp) |
-| ![Screenshot 16](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot16.webp) | ![Screenshot 17](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot17.webp) | ![Screenshot 18](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot18.webp) |
-| ![Screenshot 19](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot19.webp) | ![Screenshot 20](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot20.webp) | ![Screenshot 21](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot21.webp) |
-| ![Screenshot 22](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot22.webp) | ![Screenshot 23](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot23.webp) | ![Screenshot 24](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot24.webp) |
-| ![Screenshot 25](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot25.webp) | ![Screenshot 26](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot26.webp) | ![Screenshot 27](https://raw.githubusercontent.com/ahmmedrejowan/PdfReaderPro/master/files/shot27.webp) |
+| | | | |
+|---|---|---|---|
+| ![Screenshot 1](store/screenshots/en/01.jpg) | ![Screenshot 2](store/screenshots/en/02.jpg) | ![Screenshot 3](store/screenshots/en/03.jpg) | ![Screenshot 4](store/screenshots/en/04.jpg) |
+| ![Screenshot 5](store/screenshots/en/05.jpg) | ![Screenshot 6](store/screenshots/en/06.jpg) | ![Screenshot 7](store/screenshots/en/07.jpg) | ![Screenshot 8](store/screenshots/en/08.jpg) |
+
+Turkish screenshots, feature graphics and the store listing texts are in [`store/`](store/).
 
 ---
 
@@ -133,7 +121,7 @@ To build and run the project, follow these steps:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/ahmmedrejowan/PdfReaderPro.git
+   git clone https://github.com/asporkan/softcloud-pdf-explorer.git
    ```
 2. Open the project in Android Studio.
 3. Sync the project with Gradle files.
@@ -191,18 +179,13 @@ GNU General Public License for more details.
 
 ## Community
 
-- [Discussions](https://github.com/ahmmedrejowan/PdfReaderPro/discussions) - Ask questions, share ideas
-- [Issues](https://github.com/ahmmedrejowan/PdfReaderPro/issues) - Report bugs, request features
-- [Releases](https://github.com/ahmmedrejowan/PdfReaderPro/releases) - Download latest versions
+- [Issues](https://github.com/asporkan/softcloud-pdf-explorer/issues) - Report bugs, request features
 
 ---
 
-## Author
+## Origin
 
-**K M Rejowan Ahmmed**
-
-- GitHub: [@ahmmedrejowan](https://github.com/ahmmedrejowan)
-- Email: [kmrejowan@gmail.com](mailto:kmrejowan@gmail.com)
+PDF Explorer is a fork of [PdfReaderPro](https://github.com/ahmmedrejowan/PdfReaderPro) by **K M Rejowan Ahmmed**, released under the GNU GPL v3. The original copyright notice above is kept as the license requires.
 
 ---
 
@@ -219,43 +202,4 @@ GNU General Public License for more details.
 
 ## Changelog
 
-### v2.2.0 (2026-04-23)
-
-- AMOLED black theme option (Appearance → Theme)
-- Customizable double-tap zoom level (1.1×–5×) with slider
-- Double-tap now zooms toward the tapped location
-- Setting to hide the Tools tab from the bottom navigation
-- Remember Password now auto-fills on reopen (#43)
-- Larger typography and looser spacing in reader sheets (#44)
-- Reader chrome and home nav now properly follow the selected app theme
-
-### v2.1.3 (2026-03-24)
-
-- F-Droid build compatibility (removed JVM toolchain)
-
-### v2.1.2 (2026-03-24)
-
-- Fixed build compatibility with standard OpenJDK
-
-### v2.1.1 (2026-03-24)
-
-- F-Droid metadata and fastlane structure for app store listing
-
-### v2.1.0 (2026-03-23)
-
-- Horizontal page scrubber for horizontal scroll mode
-- Global settings for snap-to-pages and screen orientation
-- Simplified view mode options
-
-### v2.0.0 (2026-03-07) - Complete Rewrite
-
-- Complete UI rewrite with Jetpack Compose and Material 3
-- 12 PDF tools (merge, split, compress, rotate, and more)
-- Enhanced reader with auto-scroll, bookmarks, and night mode
-- Clean Architecture with MVVM
-- Custom PDF.js-based rendering engine
-- 100% Kotlin, 100% offline
-
-See [CHANGELOG.md](CHANGELOG.md) for full version history.
-
----
+See [CHANGELOG.md](CHANGELOG.md) for the version history.
