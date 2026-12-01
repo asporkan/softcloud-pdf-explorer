@@ -13,10 +13,9 @@
 - [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
-- [ ] @devops · F4-7. 0.0.9 (code 9) yayını: imzalı AAB hazır (app/build/outputs/bundle/release/app-release.aab), duman testi geçti; Play'e yükleme kullanıcı onayı bekliyor, sonra %100 yayın ve 2–3 gün sonra vitals
+- [ ] @ana-denetleyici · F4-7. 0.0.9 (code 9) 2026-12-01 17:28'de %100 üretim olarak incelemeye gönderildi (gönderim #21). Kalan: onay/red takibi, yayından 2–3 gün sonra Android vitals; yayınlanınca müşteriye yanıt (TODO-Faruk)
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
-- [ ] @ana-denetleyici · F5-1. Mağaza sayfası yenileme: TR/EN metin, 8'er ekran görüntüsü ve öne çıkan görsel 2026-12-01'de Play'de incelemeye gönderildi (9 değişiklik; ikon zaten yeni logo). Kalan: inceleme sonucu takip; kullanıcı videoları (`store/_work/out/{tr,en}/promo_*.mp4`) YouTube'a yükleyince bağlantıyı TR/EN mağaza girişine ekle ve yeniden gönder
 - [ ] @android-dev · F5-2. Sıkıştır'da Düşük/Orta/Yüksek seviye hiçbir şeyi değiştirmiyor: compressPdf `quality`'yi yok sayıyor, yalnızca kayıpsız akış sıkıştırması yapıyor (PdfToolsRepositoryImpl.compressPdf). Ya görüntü küçültme/yeniden sıkıştırma ile seviyeleri gerçek yap ya da seçimi arayüzden kaldır
 - [ ] @content · F5-3. Lisans uyumu: Açık Kaynak Lisansları listesinde iText 9.6.0 (AGPL), Coil ve Reorderable yok; listeye ekle ve AGPL/GPLv3 uyumunu AGENTS.md "License & Compliance"e göre kontrol et
 - [ ] @content · F5-4. Uygulama içi metin düzeltmeleri: arama ipucu "klasör adıyla ara" yanlış (arama yalnızca dosya adında); onboarding'deki "reklamsız" ifadesi ileride reklam planıyla çelişir
