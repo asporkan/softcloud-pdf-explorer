@@ -18,6 +18,5 @@
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
 - [ ] @ana-denetleyici · F5-2b. Mağaza açıklamasındaki Sıkıştır satırı güncellendi (store/listing, "kayıpsız" → "üç seviye; görseller küçültülür"); F5-2 içeren sürüm yayınlanınca Play TR/EN tam açıklamaya işlenecek
 - [ ] @ana-denetleyici · F5-3b. Lisans metinleri: uygulama lisans adı + bağlantı gösteriyor, metin göstermiyor; BSD/MIT/EDL/Liberation koşulları ikili dağıtımda bildirim + metin istiyor, `packaging` META-INF/LICENSE.md'yi atıyor, PDF.js lisans dosyaları assets'te yok. Gömülü üçüncü taraf bildirim metni eklensin mi + Foxit font lisansı ve GPL/AGPL birleşimi insan incelemesi (AGENTS.md "verification required") — kullanıcı kararı
-- [ ] @content · F5-4. Uygulama içi metin düzeltmeleri: arama ipucu "klasör adıyla ara" yanlış (arama yalnızca dosya adında); onboarding'deki "reklamsız" ifadesi ileride reklam planıyla çelişir
 - [ ] @android-dev · F5-5. Ulaşılamayan kod: tam ekran (ToggleFullScreen), okuyucu ayar paneli (ShowSettingsPanel), "Son açılanları temizle", görsel sıralama (ImageToPdf moveImage), açıklama/vurgulama (AnnotationDao) — ya arayüze bağla ya da kaldır
 - [ ] @content · F5-6. Almanca arayüz (müşteri isteği 2026-12-01; kullanıcı: acil değil). Ayarlar > Dil listesine eklenir; values-de tüm anahtarlarla, Play listesi de Almanca olabilir

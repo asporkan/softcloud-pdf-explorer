@@ -76,8 +76,10 @@ class PdfFileRepositoryImpl(
             if (query.isBlank()) {
                 emptyList()
             } else {
+                // File name, or the name of the folder it is in (the search tips promise both).
                 files.filter {
-                    it.name.contains(query, ignoreCase = true)
+                    it.name.contains(query, ignoreCase = true) ||
+                        File(it.parentFolder).name.contains(query, ignoreCase = true)
                 }
             }
         }

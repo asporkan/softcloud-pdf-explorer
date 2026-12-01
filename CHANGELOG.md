@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Search now also matches the folder name, as its "Search by folder" tip says (it only looked at file names)
+- Welcome screen and About text no longer say "ad-free" / "offline-first"
 - Open source licenses: Bouncy Castle was labelled MIT (it is the Bouncy Castle Licence); the list now also names the libraries iText and Coil bring in (Jackson, Woodstox, Stax2, Santuario xmlsec, Commons Codec, Jakarta XML Binding, SLF4J, OkHttp/Okio, Stately, Accompanist) and the files bundled with PDF.js (OpenJPEG, qcms, ICC profile, Liberation and Foxit fonts)
 - Compress: the Low / Medium / High level changed nothing (only lossless stream compression ran); images are now scaled to 200 / 150 / 100 dpi and re-encoded as JPEG (quality 85 / 75 / 60). Text, vector drawings, transparent and palette images stay untouched, and an image is replaced only when it gets at least 10% smaller. A 97 MB 20-page scan becomes 10.1 / 4.5 / 1.9 MB
 

@@ -597,7 +597,7 @@
     <string name="license_gpl">GPL 3.0</string>
     <string name="latest_badge">LATEST</string>
     <string name="privacy_protected">Your Privacy is Protected</string>
-    <string name="about_app_description">PDF Explorer by SoftCloud is a free, open-source PDF app built for your privacy. Explore, edit, and organize every document with a powerful reader, 12 built-in tools, bookmarks, favorites, and customizable themes — ad-free and offline-first.</string>
+    <string name="about_app_description">PDF Explorer by SoftCloud is a free, open-source PDF app built for your privacy. Explore, edit, and organize every document with a powerful reader, 12 built-in tools, bookmarks, favorites, and customizable themes — no account needed, and your documents stay on your device.</string>
     <string name="gpl_full_name">GNU General Public License v3.0</string>
     <string name="key_terms">Key Terms</string>
     <string name="view_gpl_license">View Full GPL v3.0 License</string>
@@ -676,7 +676,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">Welcome to\nPDF Explorer</string>
-    <string name="onboarding_welcome_desc">Explore. Edit. Organize. All your PDF tools in one place — open source, ad-free, and built for your privacy.</string>
+    <string name="onboarding_welcome_desc">Explore. Edit. Organize. All your PDF tools in one place — open source and built for your privacy.</string>
     <string name="onboarding_all_pdfs">Explore Your\nPDF Library</string>
     <string name="onboarding_all_pdfs_desc">Automatically discovers PDFs across your device. Browse by folders, sort by name, date, or size, and find any document instantly with search.</string>
     <string name="onboarding_powerful">Edit With\nPowerful Tools</string>

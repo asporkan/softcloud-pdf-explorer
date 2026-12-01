@@ -598,7 +598,7 @@
     <string name="license_gpl">GPL 3.0</string>
     <string name="latest_badge">EN YENİ</string>
     <string name="privacy_protected">Gizliliğiniz Korunuyor</string>
-    <string name="about_app_description">SoftCloud tarafından sunulan PDF Explorer; gizliliğiniz için tasarlanmış ücretsiz, açık kaynak bir PDF uygulamasıdır. Güçlü okuyucu, 12 yerleşik araç, yer imleri, favoriler ve özelleştirilebilir temalarla belgelerinizi keşfedin, düzenleyin ve organize edin — reklamsız ve çevrimdışı öncelikli.</string>
+    <string name="about_app_description">SoftCloud tarafından sunulan PDF Explorer; gizliliğiniz için tasarlanmış ücretsiz, açık kaynak bir PDF uygulamasıdır. Güçlü okuyucu, 12 yerleşik araç, yer imleri, favoriler ve özelleştirilebilir temalarla belgelerinizi keşfedin, düzenleyin ve organize edin — hesap gerekmez, belgeleriniz cihazınızda kalır.</string>
     <string name="gpl_full_name">GNU General Public License v3.0</string>
     <string name="key_terms">Temel Koşullar</string>
     <string name="view_gpl_license">Tam GPL v3.0 Lisansını Görüntüle</string>
@@ -677,7 +677,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_welcome">PDF Explorer\'a\nHoş Geldiniz</string>
-    <string name="onboarding_welcome_desc">Keşfet. Düzenle. Organize et. Tüm PDF araçlarınız tek yerde — açık kaynak, reklamsız ve gizliliğiniz için tasarlandı.</string>
+    <string name="onboarding_welcome_desc">Keşfet. Düzenle. Organize et. Tüm PDF araçlarınız tek yerde — açık kaynak ve gizliliğiniz için tasarlandı.</string>
     <string name="onboarding_all_pdfs">PDF Kitaplığınızı\nKeşfedin</string>
     <string name="onboarding_all_pdfs_desc">Cihazınızdaki PDF\'leri otomatik keşfeder. Klasörlere göre gezin; ada, tarihe veya boyuta göre sıralayın ve aramayla herhangi bir belgeyi anında bulun.</string>
     <string name="onboarding_powerful">Güçlü Araçlarla\nDüzenleyin</string>
