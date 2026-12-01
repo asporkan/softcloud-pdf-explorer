@@ -13,7 +13,7 @@
 - [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
-- [ ] @ana-denetleyici · F4-8. 0.1.0 (code 10) + 5 yeni mağaza dili + TR/EN açıklama 2026-12-01 ~22:50'de tek gönderimde incelemeye gönderildi (8 değişiklik). Kalan: onay/red takibi, yayından 2–3 gün sonra Android vitals; yayınlanınca müşteriye "Almanca geldi" yanıtı (TODO-Faruk)
+- [ ] @ana-denetleyici · F4-8. 0.1.0 (code 10) yayında (2026-12-01 23:10). Kalan: 2026-12-04 civarı Android vitals kontrolü (çökme/ANR)
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
 - [ ] @ana-denetleyici · F5-3b. Lisans metinleri: uygulama lisans adı + bağlantı gösteriyor, metin göstermiyor; BSD/MIT/EDL/Liberation koşulları ikili dağıtımda bildirim + metin istiyor, `packaging` META-INF/LICENSE.md'yi atıyor, PDF.js lisans dosyaları assets'te yok. Gömülü üçüncü taraf bildirim metni eklensin mi + Foxit font lisansı ve GPL/AGPL birleşimi insan incelemesi (AGENTS.md "verification required") — kullanıcı kararı
