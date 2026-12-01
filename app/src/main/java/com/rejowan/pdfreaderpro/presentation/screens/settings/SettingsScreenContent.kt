@@ -124,6 +124,7 @@ import com.rejowan.pdfreaderpro.domain.model.ReadingTheme
 import com.rejowan.pdfreaderpro.domain.model.ScreenOrientation
 import com.rejowan.pdfreaderpro.domain.model.ScrollMode
 import com.rejowan.pdfreaderpro.domain.model.ThemeMode
+import com.rejowan.licensy.CustomLicense
 import com.rejowan.licensy.LicenseContent
 import com.rejowan.licensy.Licenses
 import com.rejowan.licensy.compose.LicensyList
@@ -2046,6 +2047,26 @@ private fun PrivacySection(title: String, content: String) {
     }
 }
 
+/** Licences the Licensy catalogue has no entry for; names as written by each project. */
+private val BOUNCY_CASTLE_LICENCE = CustomLicense(
+    "Bouncy Castle Licence",
+    "Bouncy Castle Licence",
+    "MIT-style licence of the Legion of the Bouncy Castle (named so in the bcprov/bcpkix POM).",
+    "https://www.bouncycastle.org/licence.html"
+)
+private val LIBERATION_FONTS_LICENCE = CustomLicense(
+    "Liberation Fonts License",
+    "Liberation Fonts License",
+    "Copyright (c) 2007 Red Hat, Inc. GPL-2.0 with a font embedding exception, as stated in the font files.",
+    "https://fedoraproject.org/wiki/Licensing/LiberationFontLicense"
+)
+private val PDFJS_FOXIT_FONTS_LICENCE = CustomLicense(
+    "Foxit fonts licence (PDF.js)",
+    "Foxit fonts licence (as distributed with PDF.js)",
+    "Standard PDF fonts shipped by the PDF.js project under the licence file that accompanies them.",
+    "https://github.com/mozilla/pdf.js"
+)
+
 @Composable
 private fun LicensesContent() {
     val licenses = remember {
@@ -2131,7 +2152,7 @@ private fun LicensesContent() {
             LicenseContent(
                 title = "Bouncy Castle",
                 author = "Legion of the Bouncy Castle",
-                license = Licenses.MIT,
+                license = BOUNCY_CASTLE_LICENCE,
                 url = "https://www.bouncycastle.org/"
             ),
             LicenseContent(
@@ -2145,6 +2166,104 @@ private fun LicensesContent() {
                 author = "K M Rejowan Ahmmed",
                 license = Licenses.APACHE_2_0,
                 url = "https://github.com/ahmmedrejowan/Licensy"
+            ),
+            // Libraries pulled in by iText and Coil (release runtime classpath, licences from their POM/JAR files).
+            LicenseContent(
+                title = "Jackson (core, databind, annotations)",
+                author = "FasterXML",
+                license = Licenses.APACHE_2_0,
+                url = "https://github.com/FasterXML/jackson"
+            ),
+            LicenseContent(
+                title = "FastDoubleParser (inside Jackson)",
+                author = "Werner Randelshofer",
+                license = Licenses.MIT,
+                url = "https://github.com/wrandelshofer/FastDoubleParser"
+            ),
+            LicenseContent(
+                title = "Woodstox",
+                author = "FasterXML",
+                license = Licenses.APACHE_2_0,
+                url = "https://github.com/FasterXML/woodstox"
+            ),
+            LicenseContent(
+                title = "Stax2 API",
+                author = "FasterXML",
+                license = Licenses.BSD_2_CLAUSE,
+                url = "https://github.com/FasterXML/stax2-api"
+            ),
+            LicenseContent(
+                title = "Apache Santuario (xmlsec)",
+                author = "The Apache Software Foundation",
+                license = Licenses.APACHE_2_0,
+                url = "https://santuario.apache.org/"
+            ),
+            LicenseContent(
+                title = "Apache Commons Codec",
+                author = "The Apache Software Foundation",
+                license = Licenses.APACHE_2_0,
+                url = "https://commons.apache.org/proper/commons-codec/"
+            ),
+            LicenseContent(
+                title = "Jakarta XML Binding API",
+                author = "Eclipse Foundation",
+                license = Licenses.BSD_3_CLAUSE,
+                url = "https://github.com/jakartaee/jaxb-api"
+            ),
+            LicenseContent(
+                title = "SLF4J API",
+                author = "QOS.ch",
+                license = Licenses.MIT,
+                url = "https://www.slf4j.org/"
+            ),
+            LicenseContent(
+                title = "OkHttp and Okio",
+                author = "Square",
+                license = Licenses.APACHE_2_0,
+                url = "https://square.github.io/okhttp/"
+            ),
+            LicenseContent(
+                title = "Stately",
+                author = "Touchlab",
+                license = Licenses.APACHE_2_0,
+                url = "https://github.com/touchlab/Stately"
+            ),
+            LicenseContent(
+                title = "Accompanist",
+                author = "Google",
+                license = Licenses.APACHE_2_0,
+                url = "https://github.com/google/accompanist"
+            ),
+            // Files bundled with the PDF.js viewer.
+            LicenseContent(
+                title = "OpenJPEG (PDF.js image decoder)",
+                author = "Université catholique de Louvain",
+                license = Licenses.BSD_2_CLAUSE,
+                url = "https://github.com/uclouvain/openjpeg"
+            ),
+            LicenseContent(
+                title = "qcms (PDF.js colour management)",
+                author = "qcms authors",
+                license = Licenses.MIT,
+                url = "https://github.com/FirefoxGraphics/qcms"
+            ),
+            LicenseContent(
+                title = "Compact ICC Profiles (CGATS001Compat)",
+                author = "saucecontrol",
+                license = Licenses.CC_0,
+                url = "https://github.com/saucecontrol/Compact-ICC-Profiles"
+            ),
+            LicenseContent(
+                title = "Liberation Sans fonts",
+                author = "Red Hat",
+                license = LIBERATION_FONTS_LICENCE,
+                url = "https://github.com/liberationfonts"
+            ),
+            LicenseContent(
+                title = "Foxit standard fonts (PDF.js)",
+                author = "Foxit Software",
+                license = PDFJS_FOXIT_FONTS_LICENCE,
+                url = "https://github.com/mozilla/pdf.js"
             )
         )
     }

@@ -97,14 +97,39 @@ JAR inspection (`commons-9.6.0.jar`) contains:
 
 This confirms the resolved artifacts are **AGPL-labelled builds** per iText's own packaging — not an agent inference from README text.
 
-### Verified — in-app license UI (may be inaccurate)
+### Verified — transitive release dependencies (2026-12-01, `releaseRuntimeClasspath` + POM/JAR files)
 
-[`SettingsScreenContent.kt`](app/src/main/java/com/rejowan/pdfreaderpro/presentation/screens/settings/SettingsScreenContent.kt) `LicensesContent()`:
+| Component | Version | License | Verification source |
+|-----------|---------|---------|---------------------|
+| Jackson core / databind / annotations | 2.21.x | Apache License 2.0 | POMs |
+| FastDoubleParser (shaded in jackson-core) | — | MIT (notice also cites BSL / MIT third-party parts) | `META-INF/FastDoubleParser-NOTICE` in APK |
+| Woodstox core | 6.5.1 | Apache License 2.0 | POM |
+| Stax2 API | 4.2.1 | BSD 2-Clause ("Simplified BSD") | `META-INF/LICENSE` in JAR |
+| Apache Santuario xmlsec | 3.0.6 | Apache-2.0 | POM |
+| Apache Commons Codec | 1.18.0 | Apache License 2.0 | `META-INF/LICENSE.txt` in JAR |
+| Jakarta XML Binding API | 3.0.1 | BSD-3-Clause (Eclipse Distribution License 1.0) | `META-INF/LICENSE.md`, `NOTICE.md` in JAR |
+| SLF4J API | 2.0.16 | MIT | `META-INF/LICENSE.txt` in JAR |
+| bcutil-jdk18on | 1.83 | Bouncy Castle Licence | POM |
+| OkHttp / Okio (via Coil) | 4.12.0 / 3.9.1 | Apache License 2.0 | POMs |
+| Stately, Accompanist, Error Prone annotations | — | Apache License 2.0 | POMs |
 
-- iText → `Licenses.AGPL_3_0` *(matches Maven POM)*
-- Bouncy Castle → `Licenses.MIT` *(**does not match** POM: "Bouncy Castle Licence")*
+### Verified — PDF.js bundled files (`app/src/main/assets/com/rejowan/mozilla/web/`)
 
-> **verification required before release:** Correct in-app license labels and complete third-party attribution list (including transitive dependencies such as Jackson, SLF4J, Apache Santuario xmlsec pulled in by iText).
+| File(s) | License | Verification source |
+|---------|---------|---------------------|
+| `standard_fonts/LiberationSans-*.ttf` | Liberation Fonts License (GPL-2.0 + font exception), © 2007 Red Hat | License string inside the font files |
+| `wasm/openjpeg*.wasm/js` | BSD 2-Clause | upstream `uclouvain/openjpeg` LICENSE |
+| `wasm/qcms_bg.wasm` | MIT | upstream `FirefoxGraphics/qcms` Cargo.toml (license file not readable) |
+| `iccs/CGATS001Compat-v2-micro.icc` | CC0 1.0 | PDF.js `external/iccs/LICENSE` + README (saucecontrol/Compact-ICC-Profiles) |
+| `standard_fonts/Foxit*.pfb` | **verification required before release** — PDF.js `LICENSE_FOXIT` could not be read (404) | — |
+
+The license files PDF.js ships next to these (`LICENSE_FOXIT`, `LICENSE_LIBERATION`, `iccs/LICENSE`, OpenJPEG/qcms licenses) are **not** in this repo's assets.
+
+### Verified — in-app license UI (2026-12-01)
+
+[`SettingsScreenContent.kt`](app/src/main/java/com/rejowan/pdfreaderpro/presentation/screens/settings/SettingsScreenContent.kt) `LicensesContent()` lists every direct dependency, the transitive ones above and the PDF.js bundled files, each with the license found above. Bouncy Castle now shows "Bouncy Castle Licence" (was wrongly `Licenses.MIT`). The screen shows license names and links, **not** license texts.
+
+> **verification required before release:** BSD/MIT/EDL/Liberation terms ask for the copyright notice and license text to accompany binary copies; the app shows names and links only, and `packaging` excludes `META-INF/LICENSE.md` / `LICENSE-notice.md`. Decide whether a bundled third-party notices text (and the PDF.js license files) is needed.
 
 ### Verified — packaging concern
 
