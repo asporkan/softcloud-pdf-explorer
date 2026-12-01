@@ -57,6 +57,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Gavel
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
@@ -78,7 +79,9 @@ import androidx.compose.material.icons.rounded.AspectRatio
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.ZoomIn
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Icon
@@ -167,6 +170,7 @@ fun SettingsScreenContent(
     var showReadingThemeSheet by remember { mutableStateOf(false) }
     var showBrightnessSheet by remember { mutableStateOf(false) }
     var showScreenOrientationSheet by remember { mutableStateOf(false) }
+    var showClearRecentDialog by remember { mutableStateOf(false) }
 
     // About section sheets
     var showChangelogSheet by remember { mutableStateOf(false) }
@@ -364,6 +368,17 @@ fun SettingsScreenContent(
             checked = preferences.readerKeepScreenOn,
             onCheckedChange = { viewModel.setReaderKeepScreenOn(it) },
             animationDelay = 215
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        SettingsOptionItem(
+            icon = Icons.Rounded.History,
+            title = stringResource(R.string.clear_recent_title),
+            subtitle = stringResource(R.string.clear_recent_subtitle),
+            accentColor = AccentPurple,
+            onClick = { showClearRecentDialog = true },
+            animationDelay = 222
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -620,6 +635,26 @@ fun SettingsScreenContent(
     }
 
     // About section sheets
+    if (showClearRecentDialog) {
+        val cleared = stringResource(R.string.clear_recent_done)
+        AlertDialog(
+            onDismissRequest = { showClearRecentDialog = false },
+            title = { Text(stringResource(R.string.clear_recent_confirm_title)) },
+            text = { Text(stringResource(R.string.clear_recent_confirm_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showClearRecentDialog = false
+                    viewModel.clearRecentFiles {
+                        android.widget.Toast.makeText(context, cleared, android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }) { Text(stringResource(R.string.clear_recent_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearRecentDialog = false }) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
+
     if (showChangelogSheet) {
         AboutSheet(onDismiss = { showChangelogSheet = false }) {
             ChangelogContent()

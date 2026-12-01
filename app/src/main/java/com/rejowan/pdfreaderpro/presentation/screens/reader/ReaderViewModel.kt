@@ -468,18 +468,10 @@ class ReaderViewModel(
                 if (_state.value.isAutoScrollActive) {
                     onAction(ReaderAction.ToggleAutoScrollPause)
                 } else {
-                    _state.update {
-                        // If in full screen, exit full screen mode and show toolbar
-                        if (it.isFullScreen) {
-                            it.copy(isFullScreen = false, isToolbarVisible = true)
-                        } else {
-                            it.copy(isToolbarVisible = !it.isToolbarVisible)
-                        }
-                    }
+                    _state.update { it.copy(isToolbarVisible = !it.isToolbarVisible) }
                 }
             }
             is ReaderAction.ToggleControlBarExpanded -> _state.update { it.copy(isControlBarExpanded = !it.isControlBarExpanded) }
-            is ReaderAction.ToggleFullScreen -> _state.update { it.copy(isFullScreen = !it.isFullScreen, isToolbarVisible = it.isFullScreen) }
             is ReaderAction.ToggleQuickActions -> _state.update { it.copy(showQuickActions = !it.showQuickActions) }
             is ReaderAction.ShowPageJumpDialog -> _state.update { it.copy(isPageJumpDialogVisible = true) }
             is ReaderAction.HidePageJumpDialog -> _state.update { it.copy(isPageJumpDialogVisible = false) }
@@ -487,8 +479,6 @@ class ReaderViewModel(
             is ReaderAction.HideTableOfContents -> _state.update { it.copy(isTableOfContentsVisible = false) }
             is ReaderAction.ShowPageThumbnails -> _state.update { it.copy(isPageThumbnailsVisible = true) }
             is ReaderAction.HidePageThumbnails -> _state.update { it.copy(isPageThumbnailsVisible = false) }
-            is ReaderAction.ShowSettingsPanel -> _state.update { it.copy(isSettingsPanelVisible = true) }
-            is ReaderAction.HideSettingsPanel -> _state.update { it.copy(isSettingsPanelVisible = false) }
 
             // Bottom bar sheets
             is ReaderAction.ShowViewModeSheet -> _state.update { it.copy(isViewModeSheetVisible = true) }

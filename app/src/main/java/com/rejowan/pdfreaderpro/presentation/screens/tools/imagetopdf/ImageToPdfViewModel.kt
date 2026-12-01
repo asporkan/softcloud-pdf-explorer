@@ -166,11 +166,18 @@ class ImageToPdfViewModel(
 
     fun moveImage(fromIndex: Int, toIndex: Int) {
         _state.update { current ->
+            if (fromIndex !in current.images.indices || toIndex !in current.images.indices) return@update current
             val mutableList = current.images.toMutableList()
             val item = mutableList.removeAt(fromIndex)
             mutableList.add(toIndex, item)
             current.copy(images = mutableList)
         }
+    }
+
+    /** Drag and drop in the grid: moves [fromId] to the place of [toId]. Unknown ids are ignored. */
+    fun moveImageById(fromId: String, toId: String) {
+        val images = _state.value.images
+        moveImage(images.indexOfFirst { it.id == fromId }, images.indexOfFirst { it.id == toId })
     }
 
     fun setOutputFileName(name: String) {

@@ -65,7 +65,6 @@ import com.rejowan.pdfreaderpro.presentation.screens.reader.components.PageJumpS
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.PageScrubber
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.PasswordDialog
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.PdfInfoDialog
-import com.rejowan.pdfreaderpro.presentation.screens.reader.components.ReaderSidebar
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.ReaderTopBar
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.ViewModeSheet
 import com.rejowan.pdfreaderpro.presentation.screens.reader.components.ZoomSheet
@@ -112,7 +111,7 @@ fun ReaderScreen(
 
     // Show scrubber temporarily when page changes in immersive mode
     LaunchedEffect(state.currentPage) {
-        if (!state.isToolbarVisible || state.isFullScreen) {
+        if (!state.isToolbarVisible) {
             isScrolling = true
             lastScrollTime = System.currentTimeMillis()
         }
@@ -144,7 +143,7 @@ fun ReaderScreen(
     val bottomPaddingPx = navBarHeightPx + with(density) { 6.dp.roundToPx() }
 
     // Handle immersive mode - hide system bars when toolbar is hidden or in full screen
-    val shouldBeImmersive = !state.isToolbarVisible || state.isFullScreen
+    val shouldBeImmersive = !state.isToolbarVisible
     DisposableEffect(shouldBeImmersive) {
         activity?.let {
             val window = it.window
@@ -388,7 +387,7 @@ fun ReaderScreen(
                 // Top bar (auto-hide)
                 ReaderTopBar(
                     title = state.documentTitle ?: stringResource(R.string.reader_fallback_title),
-                    isVisible = state.isToolbarVisible && !state.isSearchActive && !state.isFullScreen,
+                    isVisible = state.isToolbarVisible && !state.isSearchActive,
                     onBackClick = { navController.popBackStack() },
                     onSearchClick = { viewModel.onAction(ReaderAction.ToggleSearch) },
                     onMenuClick = { viewModel.onAction(ReaderAction.ShowTopBarMenu) },
@@ -428,11 +427,11 @@ fun ReaderScreen(
                 // Page scrubber (shows with toolbar OR when scrolling in immersive mode)
                 // Vertical scrubber on right edge for vertical scroll mode
                 // Horizontal scrubber above bottom bar for horizontal scroll mode
-                val showScrubber = (state.isToolbarVisible && !state.isSearchActive && !state.isFullScreen) || isScrolling
+                val showScrubber = (state.isToolbarVisible && !state.isSearchActive) || isScrolling
                 val isHorizontalScroll = state.scrollMode == ScrollMode.HORIZONTAL
 
                 // When toolbar visible: above control bar. When hidden: just above system nav
-                val toolbarVisible = state.isToolbarVisible && !state.isFullScreen
+                val toolbarVisible = state.isToolbarVisible
 
                 PageScrubber(
                     currentPage = state.currentPage,
@@ -457,7 +456,7 @@ fun ReaderScreen(
 
                 // Floating control bar at bottom
                 AnimatedVisibility(
-                    visible = state.isToolbarVisible && !state.isFullScreen,
+                    visible = state.isToolbarVisible,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBars)
@@ -483,20 +482,6 @@ fun ReaderScreen(
                 }
             }
         }
-
-        // Sidebar (settings panel)
-        ReaderSidebar(
-            isOpen = state.isSettingsPanelVisible,
-            currentPage = state.currentPage + 1,
-            totalPages = state.totalPages,
-            brightness = state.brightness,
-            keepScreenOn = state.keepScreenOn,
-            isRotationLocked = state.isRotationLocked,
-            onBrightnessChange = { viewModel.onAction(ReaderAction.SetBrightness(it)) },
-            onKeepScreenOnChange = { viewModel.onAction(ReaderAction.SetKeepScreenOn(it)) },
-            onRotationLockChange = { viewModel.onAction(ReaderAction.ToggleRotationLock) },
-            onDismiss = { viewModel.onAction(ReaderAction.HideSettingsPanel) }
-        )
 
         // Snackbar host
         SnackbarHost(

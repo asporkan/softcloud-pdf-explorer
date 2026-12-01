@@ -7,6 +7,7 @@ import com.rejowan.pdfreaderpro.domain.model.ReadingTheme
 import com.rejowan.pdfreaderpro.domain.model.ScrollMode
 import com.rejowan.pdfreaderpro.domain.model.ThemeMode
 import com.rejowan.pdfreaderpro.domain.repository.PreferencesRepository
+import com.rejowan.pdfreaderpro.domain.repository.RecentRepository
 import com.rejowan.pdfreaderpro.presentation.screens.settings.SettingsViewModel
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -30,6 +31,7 @@ class SettingsViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var preferencesRepository: PreferencesRepository
+    private val recentRepository: RecentRepository = mockk(relaxed = true)
     private lateinit var viewModel: SettingsViewModel
 
     @Before
@@ -48,8 +50,21 @@ class SettingsViewModelTest {
 
     private fun createViewModel(): SettingsViewModel {
         return SettingsViewModel(
-            preferencesRepository = preferencesRepository
+            preferencesRepository = preferencesRepository,
+            recentRepository = recentRepository
         )
+    }
+
+    @Test
+    fun `clearRecentFiles empties the recent list and then calls back`() = runTest {
+        viewModel = createViewModel()
+        var done = false
+
+        viewModel.clearRecentFiles { done = true }
+        advanceUntilIdle()
+
+        coVerify { recentRepository.clearAllRecent() }
+        assertTrue(done)
     }
 
     // region Initial State Tests

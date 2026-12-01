@@ -277,23 +277,6 @@ class ReaderViewModelTest {
         assertEquals(!initialVisibility, viewModel.state.value.isToolbarVisible)
     }
 
-    @Test
-    fun `toggle toolbar exits full screen mode`() = runTest {
-        viewModel = createViewModel()
-        advanceUntilIdle()
-
-        // Enter full screen
-        viewModel.onAction(ReaderAction.ToggleFullScreen)
-        advanceUntilIdle()
-        assertTrue(viewModel.state.value.isFullScreen)
-
-        // Toggle toolbar should exit full screen and show toolbar
-        viewModel.onAction(ReaderAction.ToggleToolbar)
-        advanceUntilIdle()
-
-        assertFalse(viewModel.state.value.isFullScreen)
-        assertTrue(viewModel.state.value.isToolbarVisible)
-    }
     // endregion
 
     // region Display Settings Tests

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Settings → Clear recent files (with confirmation; files, favorites and bookmarks stay)
+- Images to PDF: long-press and drag a picture to change the page order
+
+### Removed
+- Unused reader code: a full-screen mode and a side settings panel that nothing opened (their options are in Display settings)
+
 ### Fixed
 - Search now also matches the folder name, as its "Search by folder" tip says (it only looked at file names)
 - Welcome screen and About text no longer say "ad-free" / "offline-first"

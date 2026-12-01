@@ -560,16 +560,7 @@
     <string name="search_in_document">Search in document…</string>
 
     <!-- Reader Sidebar -->
-    <string name="reading">Reading</string>
-    <string name="settings_label">Settings</string>
-    <string name="progress">Progress</string>
     <string name="page_current">Page %d</string>
-    <string name="of_total">of %d</string>
-    <string name="prevent_screen_timeout">Prevent screen timeout</string>
-    <string name="lock_rotation">Lock Rotation</string>
-    <string name="rotation_locked">Rotation locked</string>
-    <string name="auto_rotate">Auto-rotate</string>
-    <string name="swipe_to_close">Swipe right to close</string>
 
     <!-- Tools Screen -->
     <string name="coming_soon">Soon</string>
@@ -1242,4 +1233,11 @@
     <string name="changelog_v04_6">Folder browser and file management</string>
     <string name="changelog_v04_7">Favorites and Recent Files</string>
     <string name="changelog_v04_8">Performance and stability improvements</string>
+    <string name="clear_recent_title">Clear recent files</string>
+    <string name="clear_recent_subtitle">Empty the Recent list and reading progress; files are not deleted</string>
+    <string name="clear_recent_confirm_title">Clear recent files?</string>
+    <string name="clear_recent_confirm_message">The Recent list and the saved reading progress will be removed. Your PDF files, favorites and bookmarks stay.</string>
+    <string name="clear_recent_confirm">Clear</string>
+    <string name="clear_recent_done">Recent files cleared</string>
+    <string name="images_reorder_hint">Long-press and drag a picture to change the page order</string>
 </resources>

@@ -10,6 +10,7 @@ import com.rejowan.pdfreaderpro.domain.model.ScreenOrientation
 import com.rejowan.pdfreaderpro.domain.model.ScrollMode
 import com.rejowan.pdfreaderpro.domain.model.ThemeMode
 import com.rejowan.pdfreaderpro.domain.repository.PreferencesRepository
+import com.rejowan.pdfreaderpro.domain.repository.RecentRepository
 import com.rejowan.pdfreaderpro.util.AppLocaleManager
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,8 +18,17 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class SettingsViewModel(
-    private val preferencesRepository: PreferencesRepository
+    private val preferencesRepository: PreferencesRepository,
+    private val recentRepository: RecentRepository
 ) : ViewModel() {
+
+    /** Empties the Recent list (and the reading progress kept with it); the PDF files stay. */
+    fun clearRecentFiles(onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            recentRepository.clearAllRecent()
+            onDone()
+        }
+    }
 
     val preferences: StateFlow<AppPreferences> = preferencesRepository.preferences
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppPreferences())

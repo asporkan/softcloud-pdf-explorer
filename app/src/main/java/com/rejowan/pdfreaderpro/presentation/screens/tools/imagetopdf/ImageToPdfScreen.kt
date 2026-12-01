@@ -35,6 +35,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -68,6 +69,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.rememberReorderableLazyGridState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -213,6 +217,7 @@ fun ImageToPdfScreen(
                             state = state,
                             onAddMore = { imagePickerLauncher.launch(arrayOf("image/*")) },
                             onRemoveImage = { viewModel.removeImage(it) },
+                            onMoveImage = { fromId, toId -> viewModel.moveImageById(fromId, toId) },
                             onOutputFileNameChange = { viewModel.setOutputFileName(it) },
                             onConvert = {
                                 if (viewModel.convertToPdf()) {
@@ -328,20 +333,30 @@ private fun ImageListContent(
     state: ImageToPdfState,
     onAddMore: () -> Unit,
     onRemoveImage: (String) -> Unit,
+    onMoveImage: (fromId: String, toId: String) -> Unit,
     onOutputFileNameChange: (String) -> Unit,
     onConvert: () -> Unit,
     onClearError: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
+        val gridState = rememberLazyGridState()
+        // Keys, not indices: the header row is the grid's first item.
+        val reorderableState = rememberReorderableLazyGridState(gridState) { from, to ->
+            val fromId = from.key as? String
+            val toId = to.key as? String
+            if (fromId != null && toId != null) onMoveImage(fromId, toId)
+        }
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
+            state = gridState,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Header
-            item(span = { GridItemSpan(3) }) {
+            item(key = HEADER_KEY, span = { GridItemSpan(3) }) {
+                Column {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -370,15 +385,28 @@ private fun ImageListContent(
                         Text(stringResource(R.string.add_more), style = MaterialTheme.typography.labelSmall)
                     }
                 }
+                if (state.images.size > 1) {
+                    Text(
+                        stringResource(R.string.images_reorder_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
+                }
+                }
             }
 
             // Image items
             itemsIndexed(state.images, key = { _, item -> item.id }) { index, image ->
-                ImageThumbnailItem(
-                    image = image,
-                    index = index + 1,
-                    onRemove = { onRemoveImage(image.id) }
-                )
+                ReorderableItem(reorderableState, key = image.id) { isDragging ->
+                    ImageThumbnailItem(
+                        image = image,
+                        index = index + 1,
+                        isDragging = isDragging,
+                        modifier = Modifier.longPressDraggableHandle(),
+                        onRemove = { onRemoveImage(image.id) }
+                    )
+                }
             }
         }
 
@@ -398,12 +426,19 @@ private fun ImageListContent(
 private fun ImageThumbnailItem(
     image: ImageItem,
     index: Int,
+    isDragging: Boolean,
+    modifier: Modifier = Modifier,
     onRemove: () -> Unit
 ) {
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(1f),
+            .aspectRatio(1f)
+            .graphicsLayer {
+                val s = if (isDragging) 1.05f else 1f
+                scaleX = s; scaleY = s
+            },
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isDragging) 8.dp else 0.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         ),
@@ -756,3 +791,4 @@ private fun ProcessingOverlay(progress: Float) {
     }
 }
 
+private const val HEADER_KEY = "images_header"

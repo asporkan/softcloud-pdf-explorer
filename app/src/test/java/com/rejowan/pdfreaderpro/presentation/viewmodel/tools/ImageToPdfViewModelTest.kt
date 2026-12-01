@@ -151,6 +151,33 @@ class ImageToPdfViewModelTest {
     // endregion
 
     // region moveImage Tests
+    private fun fileUri(name: String): android.net.Uri {
+        val file = java.io.File(tempFolder.root, name).apply { writeText(name) }
+        return mockk(relaxed = true) {
+            every { scheme } returns "file"
+            every { path } returns file.absolutePath
+        }
+    }
+
+    @Test
+    fun `moveImageById moves a picture to the place of another and ignores unknown ids`() = runTest {
+        viewModel = createViewModel()
+        viewModel.addImages(listOf(fileUri("a.jpg"), fileUri("b.jpg"), fileUri("c.jpg")))
+        // Copies run on Dispatchers.IO (a real thread): wait for them in real time.
+        var waited = 0
+        while (viewModel.state.value.images.size < 3 && waited < 100) {
+            Thread.sleep(20); advanceUntilIdle(); waited++
+        }
+        val ids = viewModel.state.value.images.map { it.id }
+        assertEquals(3, ids.size)
+
+        viewModel.moveImageById(ids[2], ids[0])
+        assertEquals(listOf(ids[2], ids[0], ids[1]), viewModel.state.value.images.map { it.id })
+
+        viewModel.moveImageById("unknown", ids[1])
+        assertEquals(listOf(ids[2], ids[0], ids[1]), viewModel.state.value.images.map { it.id })
+    }
+
     @Test
     fun `moveImage with valid indices on empty list`() = runTest {
         viewModel = createViewModel()

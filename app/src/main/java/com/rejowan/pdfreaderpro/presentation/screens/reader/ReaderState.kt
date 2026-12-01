@@ -32,7 +32,6 @@ data class ReaderState(
     // UI visibility
     val isToolbarVisible: Boolean = true,
     val isControlBarExpanded: Boolean = false,
-    val isFullScreen: Boolean = false,
     val showQuickActions: Boolean = true,
 
     // Reader settings
@@ -61,9 +60,6 @@ data class ReaderState(
 
     // Page jump dialog
     val isPageJumpDialogVisible: Boolean = false,
-
-    // Settings panel
-    val isSettingsPanelVisible: Boolean = false,
 
     // Bottom bar sheets
     val isViewModeSheetVisible: Boolean = false,
@@ -189,7 +185,6 @@ sealed class ReaderAction {
     // UI
     data object ToggleToolbar : ReaderAction()
     data object ToggleControlBarExpanded : ReaderAction()
-    data object ToggleFullScreen : ReaderAction()
     data object ToggleQuickActions : ReaderAction()
     data object ShowPageJumpDialog : ReaderAction()
     data object HidePageJumpDialog : ReaderAction()
@@ -197,8 +192,6 @@ sealed class ReaderAction {
     data object HideTableOfContents : ReaderAction()
     data object ShowPageThumbnails : ReaderAction()
     data object HidePageThumbnails : ReaderAction()
-    data object ShowSettingsPanel : ReaderAction()
-    data object HideSettingsPanel : ReaderAction()
 
     // Bottom bar sheets
     data object ShowViewModeSheet : ReaderAction()

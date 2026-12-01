@@ -561,16 +561,7 @@
     <string name="search_in_document">Belgede ara…</string>
 
     <!-- Reader Sidebar -->
-    <string name="reading">Okuma</string>
-    <string name="settings_label">Ayarlar</string>
-    <string name="progress">İlerleme</string>
     <string name="page_current">Sayfa %d</string>
-    <string name="of_total">/ %d</string>
-    <string name="prevent_screen_timeout">Ekran zaman aşımını engelle</string>
-    <string name="lock_rotation">Döndürmeyi Kilitle</string>
-    <string name="rotation_locked">Döndürme kilitli</string>
-    <string name="auto_rotate">Otomatik döndür</string>
-    <string name="swipe_to_close">Kapatmak için sağa kaydırın</string>
 
     <!-- Tools Screen -->
     <string name="coming_soon">Yakında</string>
@@ -1243,4 +1234,11 @@
     <string name="changelog_v04_6">Klasör tarayıcı ve dosya yönetimi</string>
     <string name="changelog_v04_7">Favoriler ve Son Dosyalar</string>
     <string name="changelog_v04_8">Performans ve kararlılık iyileştirmeleri</string>
+    <string name="clear_recent_title">Son açılanları temizle</string>
+    <string name="clear_recent_subtitle">Son açılanlar listesi ve okuma ilerlemesi silinir; dosyalar silinmez</string>
+    <string name="clear_recent_confirm_title">Son açılanlar temizlensin mi?</string>
+    <string name="clear_recent_confirm_message">Son açılanlar listesi ve kaydedilen okuma ilerlemesi kaldırılacak. PDF dosyalarınız, favorileriniz ve yer imleriniz kalır.</string>
+    <string name="clear_recent_confirm">Temizle</string>
+    <string name="clear_recent_done">Son açılanlar temizlendi</string>
+    <string name="images_reorder_hint">Sayfa sırasını değiştirmek için görsele basılı tutup sürükleyin</string>
 </resources>
