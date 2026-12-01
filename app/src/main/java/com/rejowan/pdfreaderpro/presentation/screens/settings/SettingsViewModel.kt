@@ -1,5 +1,6 @@
 package com.rejowan.pdfreaderpro.presentation.screens.settings
 
+import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rejowan.pdfreaderpro.domain.model.AppLanguage
@@ -19,8 +20,14 @@ import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val preferencesRepository: PreferencesRepository,
-    private val recentRepository: RecentRepository
+    private val recentRepository: RecentRepository,
+    application: Application
 ) : ViewModel() {
+
+    init {
+        // The language may have been changed in the system settings while the app was running
+        viewModelScope.launch { AppLocaleManager.followSystem(application, preferencesRepository) }
+    }
 
     /** Empties the Recent list (and the reading progress kept with it); the PDF files stay. */
     fun clearRecentFiles(onDone: () -> Unit = {}) {

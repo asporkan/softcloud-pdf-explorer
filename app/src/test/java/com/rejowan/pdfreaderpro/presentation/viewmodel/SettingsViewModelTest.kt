@@ -51,7 +51,8 @@ class SettingsViewModelTest {
     private fun createViewModel(): SettingsViewModel {
         return SettingsViewModel(
             preferencesRepository = preferencesRepository,
-            recentRepository = recentRepository
+            recentRepository = recentRepository,
+            application = mockk(relaxed = true)
         )
     }
 

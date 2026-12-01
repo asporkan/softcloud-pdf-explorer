@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Android 13+: a language chosen in the system "App languages" setting is kept (every start reset it to the language stored in the app)
+
 ---
 
 ## [0.1.0] - 2026-12-01
