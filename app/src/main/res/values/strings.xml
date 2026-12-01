@@ -1222,6 +1222,8 @@
     <string name="changelog_v010_2">Compress: Low, Medium and High now really shrink the images</string>
     <string name="changelog_v010_3">Images to PDF: long-press and drag to change the page order</string>
     <string name="changelog_v010_4">Clear recent files in Settings; search also matches folder names</string>
+    <string name="changelog_v011_1">Language picked in the phone settings (Android 13+) is now kept when the app restarts</string>
+    <string name="changelog_v011_2">Bottom bar labels fit on narrow screens and with large text</string>
     <string name="changelog_v06_1">In-app language selector (System, English, Turkish)</string>
     <string name="changelog_v06_2">Fixed Reorder / Remove Pages on large PDFs (page count and thumbnails)</string>
     <string name="changelog_v06_3">Overwrite edits write back to the original document</string>

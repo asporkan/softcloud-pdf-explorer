@@ -14,6 +14,7 @@
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
 - [ ] @ana-denetleyici · F4-8. 0.1.0 (code 10) yayında (2026-12-01 23:10). Kalan: 2026-12-04 civarı Android vitals kontrolü (çökme/ANR)
+- [ ] @ana-denetleyici · F4-9. 0.1.1 (code 11; F5-8 + F5-9) hazır: app/build/outputs/bundle/release/app-release.aab (imza 7082…6b04). Kalan: kullanıcı onayıyla Play üretim %100, 7 dilde sürüm notu, inceleme takibi
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
 - [ ] @ana-denetleyici · F5-3b. Lisans metinleri: uygulama lisans adı + bağlantı gösteriyor, metin göstermiyor; BSD/MIT/EDL/Liberation koşulları ikili dağıtımda bildirim + metin istiyor, `packaging` META-INF/LICENSE.md'yi atıyor, PDF.js lisans dosyaları assets'te yok. Gömülü üçüncü taraf bildirim metni eklensin mi + Foxit font lisansı ve GPL/AGPL birleşimi insan incelemesi (AGENTS.md "verification required") — kullanıcı kararı

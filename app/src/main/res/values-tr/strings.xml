@@ -1223,6 +1223,8 @@
     <string name="changelog_v010_2">Sıkıştır: Düşük, Orta ve Yüksek artık görselleri gerçekten küçültüyor</string>
     <string name="changelog_v010_3">Görsellerden PDF: sayfa sırasını basılı tutup sürükleyerek değiştirin</string>
     <string name="changelog_v010_4">Ayarlar\'da son açılanları temizleme; arama klasör adlarını da buluyor</string>
+    <string name="changelog_v011_1">Telefon ayarlarından (Android 13+) seçilen dil artık uygulama yeniden açılınca korunuyor</string>
+    <string name="changelog_v011_2">Alt menü etiketleri dar ekranda ve büyük yazı boyutunda sığıyor</string>
     <string name="changelog_v06_1">Uygulama içi dil seçici (Sistem, İngilizce, Türkçe)</string>
     <string name="changelog_v06_2">Büyük PDF\'lerde Sayfaları Yeniden Sırala / Sayfaları Sil düzeltildi (sayfa sayısı ve küçük resimler)</string>
     <string name="changelog_v06_3">Üzerine yazma düzenlemeleri özgün belgeye kaydedilir</string>

@@ -1004,6 +1004,8 @@
     <string name="changelog_v010_2">Compactar: Baixa, Média e Alta agora reduzem de verdade as imagens</string>
     <string name="changelog_v010_3">Imagens para PDF: toque e segure e arraste para mudar a ordem das páginas</string>
     <string name="changelog_v010_4">Limpar arquivos recentes nas Configurações; a busca também encontra pastas</string>
+    <string name="changelog_v011_1">O idioma escolhido nas configurações do celular (Android 13+) agora é mantido ao reabrir o app</string>
+    <string name="changelog_v011_2">Os rótulos da barra inferior cabem em telas estreitas e com texto grande</string>
     <string name="changelog_v06_1">Seletor de idioma no app (Sistema, Inglês, Turco)</string>
     <string name="changelog_v06_2">Corrigido Reordenar/Remover páginas em PDFs grandes (contagem de páginas e miniaturas)</string>
     <string name="changelog_v06_3">Edições com substituição gravam no documento original</string>

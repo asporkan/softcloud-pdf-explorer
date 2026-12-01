@@ -10,7 +10,7 @@ plugins {
 
 // Release number. The version name is derived from it (decision 2026-12-01), never written by hand:
 // 9 -> 0.0.9, 10 -> 0.1.0, 123 -> 1.2.3.
-val appVersionCode = 10
+val appVersionCode = 11
 fun versionNameFor(code: Int): String = "${code / 100}.${(code / 10) % 10}.${code % 10}"
 
 // Load signing config from keystore.properties or environment variables
