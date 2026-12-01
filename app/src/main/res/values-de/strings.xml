@@ -1184,6 +1184,10 @@
     <string name="changelog_v009_3">PDFs in einen anderen Ordner kopieren oder verschieben, mit „Neuer Ordner“</string>
     <string name="changelog_v009_4">Beim Zusammenführen vieler großer Dateien geht der Speicher nicht mehr aus</string>
     <string name="changelog_v009_5">Werkzeuge behalten das Inhaltsverzeichnis; Seitenzahlen in deiner Sprache</string>
+    <string name="changelog_v010_1">Neue Sprachen: Spanisch, Deutsch, Portugiesisch (Brasilien) und Hindi</string>
+    <string name="changelog_v010_2">Komprimieren: Niedrig, Mittel und Hoch verkleinern jetzt wirklich die Bilder</string>
+    <string name="changelog_v010_3">Bild in PDF: Seitenreihenfolge durch langes Drücken und Ziehen ändern</string>
+    <string name="changelog_v010_4">Zuletzt geöffnete Dateien in den Einstellungen löschen; Suche findet auch Ordnernamen</string>
     <string name="changelog_v06_1">App-Sprachauswahl (System, Englisch, Türkisch)</string>
     <string name="changelog_v06_2">Seiten neu anordnen / entfernen bei großen PDFs korrigiert (Seitenzahl und Miniaturansichten)</string>
     <string name="changelog_v06_3">Beim Überschreiben werden Änderungen in das Originaldokument geschrieben</string>

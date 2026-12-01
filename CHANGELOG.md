@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.1.0] - 2026-12-01
+
+### Changed
+- In-app changelog lists this release (0.0.9 keeps its own entry)
+
 ### Added
 - Spanish, German, Portuguese (Brazil) and Hindi interface; the language picker shows each language in its own name
 - Settings → Clear recent files (with confirmation; files, favorites and bookmarks stay)

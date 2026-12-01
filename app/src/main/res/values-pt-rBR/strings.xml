@@ -1000,6 +1000,10 @@
     <string name="changelog_v009_3">Copie ou mova PDFs para outra pasta, com \"Nova pasta\"</string>
     <string name="changelog_v009_4">Mesclar muitos arquivos grandes não esgota mais a memória</string>
     <string name="changelog_v009_5">As ferramentas mantêm o sumário; números de página no seu idioma</string>
+    <string name="changelog_v010_1">Novos idiomas: espanhol, alemão, português (Brasil) e hindi</string>
+    <string name="changelog_v010_2">Compactar: Baixa, Média e Alta agora reduzem de verdade as imagens</string>
+    <string name="changelog_v010_3">Imagens para PDF: toque e segure e arraste para mudar a ordem das páginas</string>
+    <string name="changelog_v010_4">Limpar arquivos recentes nas Configurações; a busca também encontra pastas</string>
     <string name="changelog_v06_1">Seletor de idioma no app (Sistema, Inglês, Turco)</string>
     <string name="changelog_v06_2">Corrigido Reordenar/Remover páginas em PDFs grandes (contagem de páginas e miniaturas)</string>
     <string name="changelog_v06_3">Edições com substituição gravam no documento original</string>

@@ -1000,6 +1000,10 @@
     <string name="changelog_v009_3">Copia o mueve PDF a otra carpeta, con \"Nueva carpeta\"</string>
     <string name="changelog_v009_4">Combinar muchos archivos grandes ya no agota la memoria</string>
     <string name="changelog_v009_5">Las herramientas conservan el índice; números de página en tu idioma</string>
+    <string name="changelog_v010_1">Nuevos idiomas: español, alemán, portugués (Brasil) e hindi</string>
+    <string name="changelog_v010_2">Comprimir: Baja, Media y Alta ahora reducen de verdad las imágenes</string>
+    <string name="changelog_v010_3">Imágenes a PDF: mantén pulsado y arrastra para cambiar el orden</string>
+    <string name="changelog_v010_4">Borrar archivos recientes en Ajustes; la búsqueda también encuentra carpetas</string>
     <string name="changelog_v06_1">Selector de idioma en la app (sistema, inglés, turco)</string>
     <string name="changelog_v06_2">Corregido Reordenar / Eliminar páginas en PDF grandes (número de páginas y miniaturas)</string>
     <string name="changelog_v06_3">Las ediciones con sobrescritura se guardan en el documento original</string>
