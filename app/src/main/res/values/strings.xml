@@ -121,9 +121,11 @@
     <string name="choose_app_language">Choose app language</string>
     <string name="language_english">English</string>
     <string name="language_turkish">Turkish</string>
+    <string name="language_spanish">Spanish</string>
+    <string name="language_german">German</string>
+    <string name="language_portuguese_br">Portuguese (Brazil)</string>
+    <string name="language_hindi">Hindi</string>
     <string name="language_follow_device">Follow device language</string>
-    <string name="language_english_desc">Always use English</string>
-    <string name="language_turkish_desc">Always use Turkish</string>
     <string name="vertical">Vertical</string>
     <string name="horizontal">Horizontal</string>
     <string name="quick_zoom">Quick Zoom</string>
@@ -1030,7 +1032,7 @@
     </plurals>
     <string name="selection_mode">Selection Mode</string>
     <plurals name="all_pages_will_be_included">
-        <item quantity="one">All %d page will be included</item>
+        <item quantity="one">The %d page will be included</item>
         <item quantity="other">All %d pages will be included</item>
     </plurals>
     <string name="pages_range_will_be_included">Pages %1$s to %2$s will be included</string>

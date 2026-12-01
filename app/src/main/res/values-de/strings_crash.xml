@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_notice_title">Die App wurde unerwartet beendet</string>
+    <string name="crash_notice_message">Ein Fehler hat die App in deiner letzten Sitzung beendet. Falls das wieder passiert, starte die App neu.</string>
+    <string name="crash_notice_show_details">Details</string>
+    <string name="crash_notice_hide_details">Details ausblenden</string>
+    <string name="crash_notice_details_note">Dieser Eintrag enthält keine Dateinamen oder Pfade.</string>
+    <string name="crash_notice_ok">OK</string>
+</resources>

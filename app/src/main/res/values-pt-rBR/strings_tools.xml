@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_output_root">Armazenamento interno</string>
+    <string name="tools_output_location">Local de salvamento: %1$s</string>
+    <string name="tools_output_ask_every_time">Perguntar sempre</string>
+    <string name="tools_output_not_chosen">Ainda não escolhido</string>
+    <string name="tools_output_change">Alterar</string>
+    <string name="tools_output_dialog_title">Escolha uma pasta de saída</string>
+    <string name="tools_output_dialog_message">Escolha ou crie uma subpasta dentro de Download. A própria pasta Download não pode ser selecionada. Seus arquivos serão salvos lá, e você pode alterar isso a qualquer momento.</string>
+    <string name="tools_output_dialog_confirm">Escolher pasta</string>
+    <string name="tools_result_encrypted_size">Criptografado • %1$s</string>
+    <string name="tools_category_organize">Arquivos e páginas</string>
+    <string name="tools_category_edit">Adicionar e remover</string>
+    <string name="tools_category_security">Segurança</string>
+    <string name="tools_category_convert">Converter</string>
+    <string name="pdf_to_image_prefix_label">Prefixo do nome do arquivo</string>
+    <string name="pdf_to_image_prefix_example">Os arquivos se chamarão %1$s_1.%2$s, %1$s_2.%2$s, …</string>
+</resources>

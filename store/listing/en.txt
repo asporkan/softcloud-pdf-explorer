@@ -43,7 +43,7 @@ Results are saved to the folder you choose, or can overwrite the original.
 
 ⚙️ MADE FOR YOU
 • App theme: Light, Dark, Black or system
-• English and Turkish interface
+• Interface in English, Turkish, Spanish, German, Portuguese (Brazil) and Hindi
 • Hide the Tools tab and use it as a simple PDF reader
 
 🔒 PRIVACY

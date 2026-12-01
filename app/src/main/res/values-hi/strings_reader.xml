@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_msg_end_of_document">दस्तावेज़ के अंत तक पहुँच गए</string>
+    <string name="reader_msg_removed_from_favourites">पसंदीदा से हटाया गया</string>
+    <string name="reader_msg_added_to_favourites">पसंदीदा में जोड़ा गया</string>
+    <string name="reader_msg_saved_to_downloads">डाउनलोड में सहेजा गया: %1$s</string>
+    <string name="reader_msg_document_saved">दस्तावेज़ सहेज लिया गया</string>
+    <string name="reader_msg_no_app_for_attachment">इस फ़ाइल को खोलने के लिए कोई ऐप नहीं मिला। डाउनलोड में सहेजा जा रहा है…</string>
+    <string name="reader_err_open_external">दूसरे ऐप में खोलने में विफल: %1$s</string>
+    <string name="reader_err_open_link">लिंक खोलने में विफल: %1$s</string>
+    <string name="reader_err_delete_file">फ़ाइल हटाने में विफल</string>
+    <string name="reader_err_save">सहेजने में विफल: %1$s</string>
+    <string name="reader_err_save_attachment">अटैचमेंट सहेजने में विफल: %1$s</string>
+    <string name="reader_err_open_attachment">अटैचमेंट खोलने में विफल: %1$s</string>
+    <string name="reader_err_print">प्रिंट में त्रुटि: %1$s</string>
+    <string name="reader_err_share">साझा करने में विफल: %1$s</string>
+    <string name="reader_cd_resume">फिर शुरू करें</string>
+    <string name="reader_speed_very_fast">बहुत तेज़</string>
+    <string name="reader_toc_browse_structure">दस्तावेज़ की संरचना देखें</string>
+    <string name="reader_attachment_tap_open_ext">%1$s फ़ाइल · खोलने के लिए टैप करें</string>
+    <string name="reader_attachment_tap_open">खोलने के लिए टैप करें</string>
+    <string name="reader_delete_fallback_name">यह PDF</string>
+    <plurals name="reader_toc_sections">
+        <item quantity="one">%1$d अनुभाग</item>
+        <item quantity="other">%1$d अनुभाग</item>
+    </plurals>
+    <plurals name="reader_attachment_files">
+        <item quantity="one">%1$d फ़ाइल</item>
+        <item quantity="other">%1$d फ़ाइलें</item>
+    </plurals>
+</resources>

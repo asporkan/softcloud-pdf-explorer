@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_copy_action">कॉपी करें</string>
+    <string name="file_copy_desc">किसी दूसरे फ़ोल्डर में कॉपी करें</string>
+    <string name="file_move_action">ले जाएँ</string>
+    <string name="file_move_desc">किसी दूसरे फ़ोल्डर में ले जाएँ</string>
+    <string name="transfer_copy_title">इसमें कॉपी करें</string>
+    <string name="transfer_move_title">इसमें ले जाएँ</string>
+    <plurals name="transfer_file_count">
+        <item quantity="one">%d फ़ाइल</item>
+        <item quantity="other">%d फ़ाइलें</item>
+    </plurals>
+    <string name="transfer_copy_here">यहाँ कॉपी करें</string>
+    <string name="transfer_move_here">यहाँ ले जाएँ</string>
+    <string name="transfer_already_here">फ़ाइलें पहले से इसी फ़ोल्डर में हैं</string>
+    <string name="transfer_not_writable">इस फ़ोल्डर में सहेजा नहीं जा सकता</string>
+    <string name="transfer_folder_up">ऊपर का फ़ोल्डर</string>
+    <string name="transfer_choose_storage">स्टोरेज चुनें</string>
+    <string name="transfer_internal_storage">इंटरनल स्टोरेज</string>
+    <string name="transfer_external_storage">SD कार्ड / USB</string>
+    <string name="transfer_no_folders">यहाँ कोई फ़ोल्डर नहीं है</string>
+    <string name="transfer_new_folder">नया फ़ोल्डर</string>
+    <string name="transfer_folder_name">फ़ोल्डर का नाम</string>
+    <string name="transfer_create">बनाएँ</string>
+    <string name="transfer_folder_name_empty">कोई नाम लिखें</string>
+    <string name="transfer_folder_name_invalid">नाम में / \\ : * ? \" &lt; &gt; | नहीं हो सकते</string>
+    <string name="transfer_folder_name_exists">इस नाम का फ़ोल्डर पहले से मौजूद है</string>
+    <string name="transfer_folder_create_failed">फ़ोल्डर नहीं बन सका</string>
+    <string name="transfer_conflict_title">फ़ाइल पहले से मौजूद है</string>
+    <string name="transfer_conflict_message">\"%1$s\" इस फ़ोल्डर में पहले से मौजूद है।</string>
+    <string name="transfer_keep_both">दोनों रखें</string>
+    <string name="transfer_replace">बदलें</string>
+    <string name="transfer_skip">छोड़ें</string>
+    <plurals name="transfer_apply_to_all">
+        <item quantity="one">बाकी %d फ़ाइल के लिए भी यही करें</item>
+        <item quantity="other">बाकी %d फ़ाइलों के लिए भी यही करें</item>
+    </plurals>
+    <string name="transfer_copying">कॉपी हो रही है… %1$d/%2$d</string>
+    <string name="transfer_moving">ले जाया जा रहा है… %1$d/%2$d</string>
+    <plurals name="transfer_copied">
+        <item quantity="one">%d फ़ाइल कॉपी हुई</item>
+        <item quantity="other">%d फ़ाइलें कॉपी हुईं</item>
+    </plurals>
+    <plurals name="transfer_moved">
+        <item quantity="one">%d फ़ाइल ले जाई गई</item>
+        <item quantity="other">%d फ़ाइलें ले जाई गईं</item>
+    </plurals>
+    <plurals name="transfer_skipped">
+        <item quantity="one">%d छोड़ी गई</item>
+        <item quantity="other">%d छोड़ी गईं</item>
+    </plurals>
+    <plurals name="transfer_failed">
+        <item quantity="one">%d फ़ाइल असफल रही</item>
+        <item quantity="other">%d फ़ाइलें असफल रहीं</item>
+    </plurals>
+</resources>

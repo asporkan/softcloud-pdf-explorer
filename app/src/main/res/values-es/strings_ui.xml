@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_output_section">Guardado</string>
+    <string name="settings_output_folder_title">Carpeta de guardado</string>
+    <string name="settings_output_folder_none">Sin seleccionar</string>
+    <string name="settings_output_folder_ask">%1$s · pregunta siempre</string>
+    <string name="settings_output_change_folder">Cambiar carpeta</string>
+    <string name="settings_output_change_folder_desc">Elige la carpeta para los archivos nuevos</string>
+    <string name="settings_output_ask_desc">Elige un destino en cada guardado</string>
+    <string name="settings_output_reset">Restablecer</string>
+    <string name="settings_output_reset_desc">Olvida la carpeta y desactiva Preguntar siempre; se te preguntará en el próximo guardado</string>
+    <string name="settings_output_folder_failed">No se puede usar esta carpeta. Elige otra.</string>
+    <plurals name="share_pdfs_chooser">
+        <item quantity="one">Compartir %d PDF</item>
+        <item quantity="many">Compartir %d PDF</item>
+        <item quantity="other">Compartir %d PDF</item>
+    </plurals>
+    <string name="share_failed">No se pudo compartir el archivo.</string>
+    <string name="cd_previous_search_result">Resultado de búsqueda anterior</string>
+    <string name="cd_next_search_result">Siguiente resultado de búsqueda</string>
+    <string name="view_mode_switch_to_grid">Cambiar a vista de cuadrícula</string>
+    <string name="view_mode_switch_to_list">Cambiar a vista de lista</string>
+    <string name="recent_file_missing_removed">Este archivo ya no existe y se quitó de Recientes</string>
+    <string name="thumbnail_pages_short">%d pág.</string>
+</resources>

@@ -43,7 +43,7 @@ PDF Explorer; PDF okumak, düzenlemek ve dosyalarınızı düzenli tutmak için 
 
 ⚙️ SİZE GÖRE
 • Uygulama teması: Açık, Koyu, Siyah veya sistem
-• Türkçe ve İngilizce arayüz
+• Türkçe, İngilizce, İspanyolca, Almanca, Portekizce (Brezilya) ve Hintçe arayüz
 • Araçlar sekmesini gizleyip sade bir PDF okuyucu olarak kullanın
 
 🔒 GİZLİLİK

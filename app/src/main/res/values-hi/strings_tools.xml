@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_output_root">इंटरनल स्टोरेज</string>
+    <string name="tools_output_location">सहेजने की जगह: %1$s</string>
+    <string name="tools_output_ask_every_time">हर बार पूछें</string>
+    <string name="tools_output_not_chosen">अभी चुना नहीं गया</string>
+    <string name="tools_output_change">बदलें</string>
+    <string name="tools_output_dialog_title">आउटपुट फ़ोल्डर चुनें</string>
+    <string name="tools_output_dialog_message">Download के अंदर कोई सबफ़ोल्डर चुनें या बनाएँ। Download फ़ोल्डर को सीधे नहीं चुना जा सकता। आपकी फ़ाइलें वहीं सहेजी जाएँगी, और आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="tools_output_dialog_confirm">फ़ोल्डर चुनें</string>
+    <string name="tools_result_encrypted_size">एन्क्रिप्टेड • %1$s</string>
+    <string name="tools_category_organize">फ़ाइलें और पेज</string>
+    <string name="tools_category_edit">जोड़ें और हटाएँ</string>
+    <string name="tools_category_security">सुरक्षा</string>
+    <string name="tools_category_convert">बदलें</string>
+    <string name="pdf_to_image_prefix_label">फ़ाइल नाम का प्रीफ़िक्स</string>
+    <string name="pdf_to_image_prefix_example">फ़ाइलों के नाम %1$s_1.%2$s, %1$s_2.%2$s, … होंगे</string>
+</resources>

@@ -35,6 +35,7 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
 - 2026-12-01: Sürüm adı sürüm kodundan türetilir: `kod/100 . (kod/10)%10 . kod%10` (9 → 0.0.9, 10 → 0.1.0, 100 → 1.0.0); `build.gradle.kts` adı koddan hesaplar, elle yazılmaz. İlk uygulama sonraki yayında (code 9 = 0.0.9); incelemedeki 8 (0.6.2) değişmez.
 - 2026-12-01: Play "Play ile koru" olduğu gibi kalır (İyi koruma: otomatik koruma + Play App Signing açık); riskli cihaz yükleme engeli açılmaz, Play Integrity API reklam/ücretli plan (INTERNET + sunucu) gelince değerlendirilir.
 - 2026-12-01: Sıkıştır'da Düşük/Orta/Yüksek gerçek olur (F5-2): PDF içindeki görseller seviyeye göre küçültülüp JPEG'e çevrilir; metin/vektöre dokunulmaz.
+- 2026-12-01: Yeni arayüz dilleri: İspanyolca, Almanca, Portekizce (Brezilya), Hintçe (Play kullanıcı dağılımı: Hindistan %25, İspanya %16, Meksika %9). Dil seçicide her dil kendi adıyla görünür. Play mağaza girişi bu dillerde metin + ekran görüntüsü + öne çıkan görselle hazırlanır. Çeviri kontrolü: `python3 tools/validate_translations.py`.
 
 ## Yerel araçlar
 - **Windows:** Android SDK `C:\Users\DEV-PC\AppData\Local\Android\Sdk` (Gradle); adb `C:/Android/Sdk/platform-tools/adb.exe`.

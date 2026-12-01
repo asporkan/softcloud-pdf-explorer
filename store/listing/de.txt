@@ -1,0 +1,52 @@
+TITLE: PDF Explorer: PDFs bearbeiten
+SHORT: PDFs lesen, zusammenführen, aufteilen, bearbeiten und schützen – in einer App.
+---
+PDF Explorer ist eine schnelle, übersichtliche PDF-App zum Lesen und Bearbeiten von PDFs und zum Ordnen deiner Dateien. Du brauchst kein Konto und deine Dokumente bleiben auf deinem Gerät.
+
+📖 ANGENEHM LESEN
+• Vertikales oder horizontales Scrollen, optional mit Einrasten an der Seite
+• Vier Lesedesigns: Hell, Sepia, Dunkel und Schwarz (AMOLED)
+• Im Dokument suchen und zwischen Treffern springen
+• Inhaltsverzeichnis: mit einem Tipp zu jedem Kapitel springen
+• Eigene Lesezeichen hinzufügen und aus einer Liste öffnen
+• Seitenleiste und „Gehe zu Seite“ für schnelle Navigation
+• Automatisches Scrollen mit einstellbarer Geschwindigkeit für freihändiges Lesen
+• Dort weiterlesen, wo du aufgehört hast; Lesefortschritt unter „Zuletzt“
+• Helligkeit, Bildschirm anlassen, Bildschirmausrichtung und Doppeltipp-Zoom
+• Passwortgeschützte PDFs öffnen; Passwort optional merken, verschlüsselt auf deinem Gerät gespeichert
+• In einem PDF angehängte Dateien öffnen oder speichern
+• Drucken, teilen und Dokumentdetails ansehen
+
+📂 ORDNUNG HALTEN
+• Tabs „Zuletzt“, „Favoriten“ und „Alle Dateien“
+• Ordneransicht, Liste oder Raster, Sortierung nach Name, Datum oder Größe
+• Schnelle Suche nach Dateinamen mit Suchverlauf
+• PDFs in einen anderen Ordner kopieren oder verschieben und neue Ordner erstellen
+• Umbenennen, teilen, löschen und Dateiinfo
+• Mehrfachauswahl zum Kopieren, Verschieben, Teilen, Löschen oder Zusammenführen mehrerer Dateien
+• PDFs direkt aus anderen Apps mit „Öffnen mit“ oder „Teilen“ öffnen
+
+🛠️ 12 PDF-WERKZEUGE
+• Zusammenführen: PDFs kombinieren und die gewünschten Seiten aus jeder Datei wählen
+• Aufteilen: nach Bereichen, alle N Seiten, eine Datei pro Seite oder ausgewählte Seiten extrahieren
+• Komprimieren: drei Stufen; Bilder werden verkleinert, Text bleibt scharf
+• Seiten drehen: alle, ungerade, gerade oder die gewählten Seiten
+• Seiten neu anordnen: per Drag & Drop
+• Seiten entfernen: einzeln oder mit Schnellauswahl
+• Wasserzeichen hinzufügen: Text oder Bild; Position, Kachelung, Deckkraft, Drehung und Farbe
+• Seitenzahlen hinzufügen: 6 Positionen, mehrere Formate, Startnummer und Ränder
+• PDF sperren: AES-256-Verschlüsselung mit Berechtigungen für Drucken/Kopieren
+• PDF entsperren
+• Bilder in PDF
+• PDF in Bilder: PNG oder JPG
+Ergebnisse werden im gewählten Ordner gespeichert oder können das Original überschreiben.
+
+⚙️ FÜR DICH GEMACHT
+• App-Design: Hell, Dunkel, Schwarz oder System
+• Oberfläche auf Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch (Brasilien) und Hindi
+• Werkzeuge-Tab ausblenden und die App als einfachen PDF-Reader nutzen
+
+🔒 DATENSCHUTZ
+Deine Dokumente werden auf deinem Gerät verarbeitet und nie auf einen Server hochgeladen. Kein Konto nötig.
+
+PDFs lesen und bearbeiten in einer App, für Schüler, Studierende, Lehrkräfte, Büroangestellte und alle, die mit PDFs arbeiten.

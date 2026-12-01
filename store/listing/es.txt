@@ -1,0 +1,52 @@
+TITLE: PDF Explorer: Lee y edita PDF
+SHORT: Lee, combina, divide, edita y protege PDF, todo en una sola app.
+---
+PDF Explorer es una app de PDF rápida y limpia para leer PDF, editarlos y mantener tus archivos organizados. No necesita cuenta y tus documentos se quedan en tu dispositivo.
+
+📖 LECTURA CÓMODA
+• Desplazamiento vertical u horizontal, con ajuste opcional a la página
+• Cuatro temas de lectura: Claro, Sepia, Oscuro y Negro (AMOLED)
+• Busca dentro de un documento y salta entre coincidencias
+• Índice: ve a cualquier capítulo con un toque
+• Añade tus propios marcadores y ábrelos desde una lista
+• Barra de páginas e «Ir a la página» para navegar rápido
+• Desplazamiento automático con velocidad ajustable para leer sin manos
+• Continúa donde lo dejaste; progreso de lectura en Recientes
+• Brillo, pantalla siempre encendida, orientación de pantalla y zoom con doble toque
+• Abre PDF protegidos con contraseña; si quieres, recuerda la contraseña, guardada cifrada en tu dispositivo
+• Abre o guarda los archivos adjuntos dentro de un PDF
+• Imprime, comparte y consulta los detalles del documento
+
+📂 TODO ORGANIZADO
+• Pestañas Recientes, Favoritos y Todos los archivos
+• Vista de carpetas, en lista o cuadrícula, orden por nombre, fecha o tamaño
+• Búsqueda rápida por nombre de archivo con historial de búsquedas
+• Copia o mueve PDF a otra carpeta y crea carpetas nuevas
+• Renombra, comparte, elimina y consulta la información del archivo
+• Selección múltiple para copiar, mover, compartir, eliminar o combinar varios archivos
+• Abre PDF directamente desde otras apps con «Abrir con» o «Compartir»
+
+🛠️ 12 HERRAMIENTAS PDF
+• Combinar: une PDF y elige las páginas que quieras de cada archivo
+• Dividir: por rangos, cada N páginas, un archivo por página o extrayendo las páginas seleccionadas
+• Comprimir: tres niveles; las imágenes se reducen y el texto se mantiene nítido
+• Rotar páginas: todas, impares, pares o las que elijas
+• Reordenar páginas: arrastrar y soltar
+• Eliminar páginas: una a una o con selecciones rápidas
+• Añadir marca de agua: texto o imagen; posición, mosaico, opacidad, rotación y color
+• Numerar páginas: 6 posiciones, varios formatos, número inicial y márgenes
+• Proteger PDF: cifrado AES-256 con permisos de impresión y copia
+• Desproteger PDF
+• Imágenes a PDF
+• PDF a imágenes: PNG o JPG
+Los resultados se guardan en la carpeta que elijas o pueden sobrescribir el original.
+
+⚙️ HECHA PARA TI
+• Tema de la app: Claro, Oscuro, Negro o el del sistema
+• Interfaz en español, inglés, turco, alemán, portugués (Brasil) e hindi
+• Oculta la pestaña Herramientas y úsala como un simple lector de PDF
+
+🔒 PRIVACIDAD
+Tus documentos se procesan en tu dispositivo y nunca se suben a un servidor. No necesitas cuenta.
+
+Leer y editar PDF en una sola app, para estudiantes, docentes, personas que trabajan en una oficina y cualquiera que trabaje con PDF.

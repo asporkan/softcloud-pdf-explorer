@@ -42,7 +42,7 @@ android {
     // Yalnızca desteklenen diller (res/xml/locales_config.xml ile aynı olmalı);
     // kütüphanelerden gelen diğer dil kaynakları paketten çıkarılır
     androidResources {
-        localeFilters += listOf("en", "tr")
+        localeFilters += listOf("en", "tr", "es", "de", "pt-rBR", "hi")
     }
 
     signingConfigs {

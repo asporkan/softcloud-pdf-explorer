@@ -215,10 +215,9 @@ fun SettingsScreenContent(
         SettingsOptionItem(
             icon = Icons.Rounded.Language,
             title = stringResource(R.string.app_language),
-            subtitle = when (preferences.appLanguage) {
+            subtitle = when (val language = preferences.appLanguage) {
                 AppLanguage.SYSTEM -> stringResource(R.string.system_default)
-                AppLanguage.ENGLISH -> stringResource(R.string.language_english)
-                AppLanguage.TURKISH -> stringResource(R.string.language_turkish)
+                else -> language.nativeName
             },
             accentColor = AccentBlue,
             onClick = { showLanguageSheet = true },
@@ -512,17 +511,9 @@ fun SettingsScreenContent(
                     stringResource(R.string.system_default),
                     stringResource(R.string.language_follow_device)
                 ),
-                PickerOption(
-                    Icons.Rounded.Language,
-                    stringResource(R.string.language_english),
-                    stringResource(R.string.language_english_desc)
-                ),
-                PickerOption(
-                    Icons.Rounded.Language,
-                    stringResource(R.string.language_turkish),
-                    stringResource(R.string.language_turkish_desc)
-                )
-            ),
+            ) + AppLanguage.entries.filter { it != AppLanguage.SYSTEM }.map { language ->
+                PickerOption(Icons.Rounded.Language, language.nativeName, stringResource(language.labelRes()))
+            },
             selectedIndex = AppLanguage.entries.indexOf(preferences.appLanguage),
             onSelect = { index ->
                 viewModel.setAppLanguage(AppLanguage.entries[index])
@@ -2080,6 +2071,17 @@ private fun PrivacySection(title: String, content: String) {
             )
         }
     }
+}
+
+/** The language's name in the current app language, under its native name in the picker. */
+private fun AppLanguage.labelRes(): Int = when (this) {
+    AppLanguage.SYSTEM -> R.string.system_default
+    AppLanguage.ENGLISH -> R.string.language_english
+    AppLanguage.TURKISH -> R.string.language_turkish
+    AppLanguage.SPANISH -> R.string.language_spanish
+    AppLanguage.GERMAN -> R.string.language_german
+    AppLanguage.PORTUGUESE_BR -> R.string.language_portuguese_br
+    AppLanguage.HINDI -> R.string.language_hindi
 }
 
 /** Licences the Licensy catalogue has no entry for; names as written by each project. */

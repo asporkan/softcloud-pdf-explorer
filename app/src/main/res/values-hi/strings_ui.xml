@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_output_section">सहेजना</string>
+    <string name="settings_output_folder_title">डिफ़ॉल्ट सेव फ़ोल्डर</string>
+    <string name="settings_output_folder_none">चुना नहीं गया</string>
+    <string name="settings_output_folder_ask">%1$s · हर बार पूछता है</string>
+    <string name="settings_output_change_folder">फ़ोल्डर बदलें</string>
+    <string name="settings_output_change_folder_desc">नई फ़ाइलों के लिए फ़ोल्डर चुनें</string>
+    <string name="settings_output_ask_desc">हर बार सहेजते समय जगह चुनें</string>
+    <string name="settings_output_reset">रीसेट करें</string>
+    <string name="settings_output_reset_desc">फ़ोल्डर भूल जाएँ और \"हर बार पूछें\" बंद करें; अगली बार सहेजते समय आपसे पूछा जाएगा</string>
+    <string name="settings_output_folder_failed">यह फ़ोल्डर इस्तेमाल नहीं किया जा सकता। कृपया कोई दूसरा चुनें।</string>
+    <plurals name="share_pdfs_chooser">
+        <item quantity="one">%d PDF साझा करें</item>
+        <item quantity="other">%d PDF साझा करें</item>
+    </plurals>
+    <string name="share_failed">फ़ाइल साझा नहीं की जा सकी।</string>
+    <string name="cd_previous_search_result">पिछला खोज परिणाम</string>
+    <string name="cd_next_search_result">अगला खोज परिणाम</string>
+    <string name="view_mode_switch_to_grid">ग्रिड व्यू में बदलें</string>
+    <string name="view_mode_switch_to_list">लिस्ट व्यू में बदलें</string>
+    <string name="recent_file_missing_removed">यह फ़ाइल अब मौजूद नहीं है और हाल की सूची से हटा दी गई</string>
+    <string name="thumbnail_pages_short">%d पेज</string>
+</resources>

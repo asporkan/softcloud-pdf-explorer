@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_notice_title">O app foi fechado inesperadamente</string>
+    <string name="crash_notice_message">Um erro fez o app fechar durante o seu último uso. Se continuar acontecendo, tente reiniciar o app.</string>
+    <string name="crash_notice_show_details">Detalhes</string>
+    <string name="crash_notice_hide_details">Ocultar detalhes</string>
+    <string name="crash_notice_details_note">Este registro não contém nomes nem caminhos de arquivos.</string>
+    <string name="crash_notice_ok">OK</string>
+</resources>

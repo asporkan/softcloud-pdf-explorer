@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_output_section">Salvamento</string>
+    <string name="settings_output_folder_title">Pasta de salvamento padrão</string>
+    <string name="settings_output_folder_none">Não selecionada</string>
+    <string name="settings_output_folder_ask">%1$s · pergunta sempre</string>
+    <string name="settings_output_change_folder">Alterar pasta</string>
+    <string name="settings_output_change_folder_desc">Escolha a pasta para novos arquivos</string>
+    <string name="settings_output_ask_desc">Escolher um destino a cada salvamento</string>
+    <string name="settings_output_reset">Redefinir</string>
+    <string name="settings_output_reset_desc">Esquece a pasta e desativa Perguntar sempre; você será perguntado no próximo salvamento</string>
+    <string name="settings_output_folder_failed">Não é possível usar esta pasta. Escolha outra.</string>
+    <plurals name="share_pdfs_chooser">
+        <item quantity="one">Compartilhar %d PDF</item>
+        <item quantity="many">Compartilhar %d PDFs</item>
+        <item quantity="other">Compartilhar %d PDFs</item>
+    </plurals>
+    <string name="share_failed">Não foi possível compartilhar o arquivo.</string>
+    <string name="cd_previous_search_result">Resultado anterior da pesquisa</string>
+    <string name="cd_next_search_result">Próximo resultado da pesquisa</string>
+    <string name="view_mode_switch_to_grid">Mudar para exibição em grade</string>
+    <string name="view_mode_switch_to_list">Mudar para exibição em lista</string>
+    <string name="recent_file_missing_removed">Este arquivo não existe mais e foi removido de Recentes</string>
+    <string name="thumbnail_pages_short">%d pág.</string>
+</resources>

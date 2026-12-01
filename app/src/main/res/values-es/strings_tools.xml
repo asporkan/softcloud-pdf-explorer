@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_output_root">Almacenamiento interno</string>
+    <string name="tools_output_location">Ubicación de guardado: %1$s</string>
+    <string name="tools_output_ask_every_time">Preguntar siempre</string>
+    <string name="tools_output_not_chosen">Aún no elegida</string>
+    <string name="tools_output_change">Cambiar</string>
+    <string name="tools_output_dialog_title">Elige una carpeta de salida</string>
+    <string name="tools_output_dialog_message">Elige o crea una subcarpeta dentro de Descargas. No se puede seleccionar la propia carpeta Descargas. Tus archivos se guardarán allí y podrás cambiarla en cualquier momento.</string>
+    <string name="tools_output_dialog_confirm">Elegir carpeta</string>
+    <string name="tools_result_encrypted_size">Cifrado • %1$s</string>
+    <string name="tools_category_organize">Archivos y páginas</string>
+    <string name="tools_category_edit">Añadir y quitar</string>
+    <string name="tools_category_security">Seguridad</string>
+    <string name="tools_category_convert">Convertir</string>
+    <string name="pdf_to_image_prefix_label">Prefijo del nombre de archivo</string>
+    <string name="pdf_to_image_prefix_example">Los archivos se llamarán %1$s_1.%2$s, %1$s_2.%2$s, …</string>
+</resources>

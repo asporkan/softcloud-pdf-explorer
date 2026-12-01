@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reader: messages and errors (resolved in the UI layer) -->
+    <string name="reader_msg_end_of_document">Ende des Dokuments erreicht</string>
+    <string name="reader_msg_removed_from_favourites">Aus Favoriten entfernt</string>
+    <string name="reader_msg_added_to_favourites">Zu Favoriten hinzugefügt</string>
+    <string name="reader_msg_saved_to_downloads">In Downloads gespeichert: %1$s</string>
+    <string name="reader_msg_document_saved">Dokument gespeichert</string>
+    <string name="reader_msg_no_app_for_attachment">Keine App zum Öffnen dieser Datei gefunden. Wird in Downloads gespeichert…</string>
+    <string name="reader_err_open_external">Öffnen mit externer App fehlgeschlagen: %1$s</string>
+    <string name="reader_err_open_link">Link konnte nicht geöffnet werden: %1$s</string>
+    <string name="reader_err_delete_file">Datei konnte nicht gelöscht werden</string>
+    <string name="reader_err_save">Speichern fehlgeschlagen: %1$s</string>
+    <string name="reader_err_save_attachment">Anhang konnte nicht gespeichert werden: %1$s</string>
+    <string name="reader_err_open_attachment">Anhang konnte nicht geöffnet werden: %1$s</string>
+    <string name="reader_err_print">Druckfehler: %1$s</string>
+    <string name="reader_err_share">Teilen fehlgeschlagen: %1$s</string>
+
+    <!-- Reader: labels -->
+    <string name="reader_cd_resume">Fortsetzen</string>
+    <string name="reader_speed_very_fast">Sehr schnell</string>
+    <string name="reader_toc_browse_structure">Dokumentstruktur durchsuchen</string>
+    <string name="reader_attachment_tap_open_ext">%1$s-Datei · Zum Öffnen tippen</string>
+    <string name="reader_attachment_tap_open">Zum Öffnen tippen</string>
+    <string name="reader_delete_fallback_name">dieses PDF</string>
+    <plurals name="reader_toc_sections">
+        <item quantity="one">%1$d Abschnitt</item>
+        <item quantity="other">%1$d Abschnitte</item>
+    </plurals>
+    <plurals name="reader_attachment_files">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
+</resources>

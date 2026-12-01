@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: default save folder for PDF tool outputs -->
+    <string name="settings_output_section">Speichern</string>
+    <string name="settings_output_folder_title">Standard-Speicherordner</string>
+    <string name="settings_output_folder_none">Nicht ausgewählt</string>
+    <string name="settings_output_folder_ask">%1$s · fragt jedes Mal</string>
+    <string name="settings_output_change_folder">Ordner ändern</string>
+    <string name="settings_output_change_folder_desc">Ordner für neue Dateien wählen</string>
+    <string name="settings_output_ask_desc">Bei jedem Speichern ein Ziel wählen</string>
+    <string name="settings_output_reset">Zurücksetzen</string>
+    <string name="settings_output_reset_desc">Ordner vergessen und „Jedes Mal fragen“ ausschalten; beim nächsten Speichern wirst du gefragt</string>
+    <string name="settings_output_folder_failed">Dieser Ordner kann nicht verwendet werden. Wähle bitte einen anderen.</string>
+
+    <!-- Sharing -->
+    <plurals name="share_pdfs_chooser">
+        <item quantity="one">%d PDF teilen</item>
+        <item quantity="other">%d PDFs teilen</item>
+    </plurals>
+    <string name="share_failed">Die Datei konnte nicht geteilt werden.</string>
+    <string name="cd_previous_search_result">Vorheriger Treffer</string>
+    <string name="cd_next_search_result">Nächster Treffer</string>
+
+    <!-- Single list/grid switch: the label names the action -->
+    <string name="view_mode_switch_to_grid">Zur Rasteransicht wechseln</string>
+    <string name="view_mode_switch_to_list">Zur Listenansicht wechseln</string>
+    <string name="recent_file_missing_removed">Diese Datei existiert nicht mehr und wurde aus „Zuletzt“ entfernt</string>
+    <string name="thumbnail_pages_short">%d S.</string>
+</resources>

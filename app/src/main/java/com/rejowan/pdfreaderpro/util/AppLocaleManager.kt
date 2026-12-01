@@ -17,10 +17,9 @@ object AppLocaleManager {
     fun currentFromDelegate(): AppLanguage {
         val tags = AppCompatDelegate.getApplicationLocales().toLanguageTags()
         if (tags.isBlank()) return AppLanguage.SYSTEM
-        return when {
-            tags.startsWith("tr", ignoreCase = true) -> AppLanguage.TURKISH
-            tags.startsWith("en", ignoreCase = true) -> AppLanguage.ENGLISH
-            else -> AppLanguage.SYSTEM
-        }
+        val first = tags.substringBefore(',')
+        val language = first.substringBefore('-').lowercase()
+        return AppLanguage.entries.firstOrNull { it != AppLanguage.SYSTEM && it.tag.substringBefore('-') == language }
+            ?: AppLanguage.SYSTEM
     }
 }

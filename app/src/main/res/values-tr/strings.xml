@@ -122,9 +122,11 @@
     <string name="choose_app_language">Uygulama dilini seçin</string>
     <string name="language_english">İngilizce</string>
     <string name="language_turkish">Türkçe</string>
+    <string name="language_spanish">İspanyolca</string>
+    <string name="language_german">Almanca</string>
+    <string name="language_portuguese_br">Portekizce (Brezilya)</string>
+    <string name="language_hindi">Hintçe</string>
     <string name="language_follow_device">Cihaz dilini kullan</string>
-    <string name="language_english_desc">Her zaman İngilizce kullan</string>
-    <string name="language_turkish_desc">Her zaman Türkçe kullan</string>
     <string name="vertical">Dikey</string>
     <string name="horizontal">Yatay</string>
     <string name="quick_zoom">Hızlı Yakınlaştırma</string>

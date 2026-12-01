@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_copy_action">Copiar</string>
+    <string name="file_copy_desc">Copiar a otra carpeta</string>
+    <string name="file_move_action">Mover</string>
+    <string name="file_move_desc">Mover a otra carpeta</string>
+    <string name="transfer_copy_title">Copiar a</string>
+    <string name="transfer_move_title">Mover a</string>
+    <plurals name="transfer_file_count">
+        <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <string name="transfer_copy_here">Copiar aquí</string>
+    <string name="transfer_move_here">Mover aquí</string>
+    <string name="transfer_already_here">Los archivos ya están en esta carpeta</string>
+    <string name="transfer_not_writable">No se puede guardar en esta carpeta</string>
+    <string name="transfer_folder_up">Carpeta superior</string>
+    <string name="transfer_choose_storage">Elegir almacenamiento</string>
+    <string name="transfer_internal_storage">Almacenamiento interno</string>
+    <string name="transfer_external_storage">Tarjeta SD / USB</string>
+    <string name="transfer_no_folders">No hay carpetas aquí</string>
+    <string name="transfer_new_folder">Nueva carpeta</string>
+    <string name="transfer_folder_name">Nombre de la carpeta</string>
+    <string name="transfer_create">Crear</string>
+    <string name="transfer_folder_name_empty">Introduce un nombre</string>
+    <string name="transfer_folder_name_invalid">El nombre no puede contener / \\ : * ? \" &lt; &gt; |</string>
+    <string name="transfer_folder_name_exists">Ya existe una carpeta con este nombre</string>
+    <string name="transfer_folder_create_failed">No se pudo crear la carpeta</string>
+    <string name="transfer_conflict_title">El archivo ya existe</string>
+    <string name="transfer_conflict_message">\"%1$s\" ya existe en esta carpeta.</string>
+    <string name="transfer_keep_both">Conservar ambos</string>
+    <string name="transfer_replace">Reemplazar</string>
+    <string name="transfer_skip">Omitir</string>
+    <plurals name="transfer_apply_to_all">
+        <item quantity="one">Hacer lo mismo con el otro archivo (%d)</item>
+        <item quantity="many">Hacer lo mismo con los otros %d archivos</item>
+        <item quantity="other">Hacer lo mismo con los otros %d archivos</item>
+    </plurals>
+    <string name="transfer_copying">Copiando… %1$d/%2$d</string>
+    <string name="transfer_moving">Moviendo… %1$d/%2$d</string>
+    <plurals name="transfer_copied">
+        <item quantity="one">%d archivo copiado</item>
+        <item quantity="many">%d archivos copiados</item>
+        <item quantity="other">%d archivos copiados</item>
+    </plurals>
+    <plurals name="transfer_moved">
+        <item quantity="one">%d archivo movido</item>
+        <item quantity="many">%d archivos movidos</item>
+        <item quantity="other">%d archivos movidos</item>
+    </plurals>
+    <plurals name="transfer_skipped">
+        <item quantity="one">%d omitido</item>
+        <item quantity="many">%d omitidos</item>
+        <item quantity="other">%d omitidos</item>
+    </plurals>
+    <plurals name="transfer_failed">
+        <item quantity="one">%d archivo con error</item>
+        <item quantity="many">%d archivos con error</item>
+        <item quantity="other">%d archivos con error</item>
+    </plurals>
+</resources>

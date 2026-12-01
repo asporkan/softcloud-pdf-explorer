@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_msg_end_of_document">Fim do documento</string>
+    <string name="reader_msg_removed_from_favourites">Removido dos favoritos</string>
+    <string name="reader_msg_added_to_favourites">Adicionado aos favoritos</string>
+    <string name="reader_msg_saved_to_downloads">Salvo em Downloads: %1$s</string>
+    <string name="reader_msg_document_saved">Documento salvo com sucesso</string>
+    <string name="reader_msg_no_app_for_attachment">Nenhum app encontrado para abrir este arquivo. Salvando em Downloads…</string>
+    <string name="reader_err_open_external">Falha ao abrir com o app externo: %1$s</string>
+    <string name="reader_err_open_link">Falha ao abrir o link: %1$s</string>
+    <string name="reader_err_delete_file">Falha ao excluir o arquivo</string>
+    <string name="reader_err_save">Falha ao salvar: %1$s</string>
+    <string name="reader_err_save_attachment">Falha ao salvar o anexo: %1$s</string>
+    <string name="reader_err_open_attachment">Falha ao abrir o anexo: %1$s</string>
+    <string name="reader_err_print">Erro de impressão: %1$s</string>
+    <string name="reader_err_share">Falha ao compartilhar: %1$s</string>
+    <string name="reader_cd_resume">Retomar</string>
+    <string name="reader_speed_very_fast">Muito rápida</string>
+    <string name="reader_toc_browse_structure">Navegar pela estrutura do documento</string>
+    <string name="reader_attachment_tap_open_ext">Arquivo %1$s · Toque para abrir</string>
+    <string name="reader_attachment_tap_open">Toque para abrir</string>
+    <string name="reader_delete_fallback_name">este PDF</string>
+    <plurals name="reader_toc_sections">
+        <item quantity="one">%1$d seção</item>
+        <item quantity="many">%1$d seções</item>
+        <item quantity="other">%1$d seções</item>
+    </plurals>
+    <plurals name="reader_attachment_files">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+</resources>

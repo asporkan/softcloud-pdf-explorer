@@ -31,10 +31,18 @@ enum class ThemeMode {
 }
 
 /** App UI language; SYSTEM follows the device locale list. */
-enum class AppLanguage(val tag: String) {
-    SYSTEM(""),
-    ENGLISH("en"),
-    TURKISH("tr")
+/**
+ * App languages. [nativeName] is shown untranslated so people can find their own language whatever
+ * the current one is. The order is the order of the language picker.
+ */
+enum class AppLanguage(val tag: String, val nativeName: String) {
+    SYSTEM("", ""),
+    ENGLISH("en", "English"),
+    TURKISH("tr", "Türkçe"),
+    SPANISH("es", "Español"),
+    GERMAN("de", "Deutsch"),
+    PORTUGUESE_BR("pt-BR", "Português (Brasil)"),
+    HINDI("hi", "हिन्दी")
 }
 
 enum class ScrollMode {

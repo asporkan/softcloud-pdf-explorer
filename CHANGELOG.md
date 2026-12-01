@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Spanish, German, Portuguese (Brazil) and Hindi interface; the language picker shows each language in its own name
 - Settings → Clear recent files (with confirmation; files, favorites and bookmarks stay)
 - Images to PDF: long-press and drag a picture to change the page order
 

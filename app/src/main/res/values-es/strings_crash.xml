@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_notice_title">La app se cerró inesperadamente</string>
+    <string name="crash_notice_message">Un error provocó el cierre de la app en tu última sesión. Si vuelve a ocurrir, prueba a reiniciar la app.</string>
+    <string name="crash_notice_show_details">Detalles</string>
+    <string name="crash_notice_hide_details">Ocultar detalles</string>
+    <string name="crash_notice_details_note">Este registro no contiene nombres ni rutas de archivos.</string>
+    <string name="crash_notice_ok">Aceptar</string>
+</resources>

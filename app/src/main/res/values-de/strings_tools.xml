@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Output location (PDF tools) -->
+    <string name="tools_output_root">Interner Speicher</string>
+    <string name="tools_output_location">Speicherort: %1$s</string>
+    <string name="tools_output_ask_every_time">Jedes Mal fragen</string>
+    <string name="tools_output_not_chosen">Noch nicht gewählt</string>
+    <string name="tools_output_change">Ändern</string>
+    <string name="tools_output_dialog_title">Ausgabeordner auswählen</string>
+    <string name="tools_output_dialog_message">Wähle oder erstelle einen Unterordner in Download. Der Ordner Download selbst kann nicht gewählt werden. Deine Dateien werden dort gespeichert; du kannst den Ordner jederzeit ändern.</string>
+    <string name="tools_output_dialog_confirm">Ordner auswählen</string>
+
+    <!-- Results -->
+    <string name="tools_result_encrypted_size">Verschlüsselt • %1$s</string>
+
+    <!-- Tools hub categories -->
+    <string name="tools_category_organize">Dateien &amp; Seiten</string>
+    <string name="tools_category_edit">Hinzufügen &amp; entfernen</string>
+    <string name="tools_category_security">Sicherheit</string>
+    <string name="tools_category_convert">Konvertieren</string>
+
+    <!-- PDF to Images: file name prefix -->
+    <string name="pdf_to_image_prefix_label">Dateinamenpräfix</string>
+    <string name="pdf_to_image_prefix_example">Die Dateien heißen %1$s_1.%2$s, %1$s_2.%2$s, …</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copy / move PDFs to another folder (F4-3) -->
+    <string name="file_copy_action">Kopieren</string>
+    <string name="file_copy_desc">In einen anderen Ordner kopieren</string>
+    <string name="file_move_action">Verschieben</string>
+    <string name="file_move_desc">In einen anderen Ordner verschieben</string>
+
+    <string name="transfer_copy_title">Kopieren nach</string>
+    <string name="transfer_move_title">Verschieben nach</string>
+    <plurals name="transfer_file_count">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+    <string name="transfer_copy_here">Hierher kopieren</string>
+    <string name="transfer_move_here">Hierher verschieben</string>
+    <string name="transfer_already_here">Die Dateien befinden sich bereits in diesem Ordner</string>
+    <string name="transfer_not_writable">In diesem Ordner kann nicht gespeichert werden</string>
+    <string name="transfer_folder_up">Übergeordneter Ordner</string>
+    <string name="transfer_choose_storage">Speicher auswählen</string>
+    <string name="transfer_internal_storage">Interner Speicher</string>
+    <string name="transfer_external_storage">SD-Karte / USB</string>
+    <string name="transfer_no_folders">Keine Ordner vorhanden</string>
+
+    <string name="transfer_new_folder">Neuer Ordner</string>
+    <string name="transfer_folder_name">Ordnername</string>
+    <string name="transfer_create">Erstellen</string>
+    <string name="transfer_folder_name_empty">Name eingeben</string>
+    <string name="transfer_folder_name_invalid">Der Name darf / \\ : * ? \" &lt; &gt; | nicht enthalten</string>
+    <string name="transfer_folder_name_exists">Ein Ordner mit diesem Namen existiert bereits</string>
+    <string name="transfer_folder_create_failed">Der Ordner konnte nicht erstellt werden</string>
+
+    <string name="transfer_conflict_title">Datei existiert bereits</string>
+    <string name="transfer_conflict_message">\"%1$s\" existiert in diesem Ordner bereits.</string>
+    <string name="transfer_keep_both">Beide behalten</string>
+    <string name="transfer_replace">Ersetzen</string>
+    <string name="transfer_skip">Überspringen</string>
+    <plurals name="transfer_apply_to_all">
+        <item quantity="one">Dasselbe für die andere %d Datei tun</item>
+        <item quantity="other">Dasselbe für die anderen %d Dateien tun</item>
+    </plurals>
+
+    <string name="transfer_copying">Kopieren… %1$d/%2$d</string>
+    <string name="transfer_moving">Verschieben… %1$d/%2$d</string>
+    <plurals name="transfer_copied">
+        <item quantity="one">%d Datei kopiert</item>
+        <item quantity="other">%d Dateien kopiert</item>
+    </plurals>
+    <plurals name="transfer_moved">
+        <item quantity="one">%d Datei verschoben</item>
+        <item quantity="other">%d Dateien verschoben</item>
+    </plurals>
+    <plurals name="transfer_skipped">
+        <item quantity="one">%d übersprungen</item>
+        <item quantity="other">%d übersprungen</item>
+    </plurals>
+    <plurals name="transfer_failed">
+        <item quantity="one">%d Datei fehlgeschlagen</item>
+        <item quantity="other">%d Dateien fehlgeschlagen</item>
+    </plurals>
+</resources>
