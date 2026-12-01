@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - In-app changelog lists this release (0.0.9 keeps its own entry)
+- Store listing in Spanish (Spain, Latin America), German, Portuguese (Brazil) and Hindi with localized screenshots and feature graphic; English and Turkish descriptions list the new Compress levels and interface languages
 
 ### Added
 - Spanish, German, Portuguese (Brazil) and Hindi interface; the language picker shows each language in its own name

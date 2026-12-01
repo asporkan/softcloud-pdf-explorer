@@ -13,10 +13,11 @@
 - [ ] @android-dev · F3-3c. İzleme: edge-to-edge Play önerisi kullanıcı kararıyla olduğu gibi bırakıldı (2026-12-01, KNOWN_ISSUES). activity 1.14.0-alpha03 da aynı çağrıları yapıyor; kararlı activity/Material sürümleri bu çağrıları bırakınca yükselt ve Play önerisini yeniden kontrol et
 
 ## Faz 4 — Sonraki sürüm (0.6.2)
-- [ ] @ana-denetleyici · F4-7. 0.0.9 (code 9) 2026-12-01 17:28'de %100 üretim olarak incelemeye gönderildi (gönderim #21). Kalan: onay/red takibi, yayından 2–3 gün sonra Android vitals; yayınlanınca müşteriye yanıt (TODO-Faruk)
+- [ ] @ana-denetleyici · F4-8. 0.1.0 (code 10) + 5 yeni mağaza dili + TR/EN açıklama 2026-12-01 ~22:50'de tek gönderimde incelemeye gönderildi (8 değişiklik). Kalan: onay/red takibi, yayından 2–3 gün sonra Android vitals; yayınlanınca müşteriye "Almanca geldi" yanıtı (TODO-Faruk)
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
-- [ ] @ana-denetleyici · F5-2b. Mağaza açıklamasındaki Sıkıştır satırı güncellendi (store/listing, "kayıpsız" → "üç seviye; görseller küçültülür"); F5-2 içeren sürüm yayınlanınca Play TR/EN tam açıklamaya işlenecek
 - [ ] @ana-denetleyici · F5-3b. Lisans metinleri: uygulama lisans adı + bağlantı gösteriyor, metin göstermiyor; BSD/MIT/EDL/Liberation koşulları ikili dağıtımda bildirim + metin istiyor, `packaging` META-INF/LICENSE.md'yi atıyor, PDF.js lisans dosyaları assets'te yok. Gömülü üçüncü taraf bildirim metni eklensin mi + Foxit font lisansı ve GPL/AGPL birleşimi insan incelemesi (AGENTS.md "verification required") — kullanıcı kararı
 - [ ] @android-dev · F5-7. Not/vurgulama özelliği (karar 2026-12-01: annotations tablosu kalır, şimdilik özellik yok); ileride PDF.js'in vurgulama/çizim düzenleyicisi temel alınarak tasarlanacak
-- [ ] @ana-denetleyici · F5-6b. 4 yeni dil için mağaza: store/listing/{es,de,pt-BR,hi}.txt hazır; o dillerde 8'er ekran görüntüsü + öne çıkan görsel (store/_work: örnek PDF'ler ve frames.py başlıkları hazır), sürüm yayınlanınca Play'e yükleme (kullanıcı onayıyla). Çevirilerin ana dili konuşan biri tarafından gözden geçirilmesi önerilir (özellikle DE başlık "PDFs bearbeiten")
+- [ ] @android-dev · F5-8. Dil hatası (0.0.9'dan beri): Android 13+'te telefonun "Uygulama dilleri" ayarından seçilen dil her soğuk açılışta MyApplication'ın kayıtlı tercihi (Sistem) yeniden uygulamasıyla siliniyor; uygulama içi seçici etkilenmiyor. Öneri: API 33+'ta açılışta apply yerine kayıtlı tercihi AppCompatDelegate.getApplicationLocales() ile eşitle
+- [ ] @android-dev · F5-9. Alt gezinme (QA B1): DE "Werkzeuge" ve PT "Ferramentas" seçili sekmede FAB altında kısmen kesiliyor, "Einstellungen"/"Configurações" kenara çok yakın; tek satır/ellipsis veya kısa etiket
+- [ ] @content · F5-10. Yeni 4 dilin (uygulama + mağaza) ana dili konuşan biri tarafından gözden geçirilmesi (özellikle DE başlık "PDFs bearbeiten"); store/_work/gen_docs.py Hintçe örnek PDF'in metin katmanında NUL karakter var (yalnızca örnek dosya)
