@@ -16,7 +16,7 @@
 - [ ] @ana-denetleyici · F4-7. 0.0.9 (code 9) 2026-12-01 17:28'de %100 üretim olarak incelemeye gönderildi (gönderim #21). Kalan: onay/red takibi, yayından 2–3 gün sonra Android vitals; yayınlanınca müşteriye yanıt (TODO-Faruk)
 
 ## Faz 5 — Mağaza ve kalite (2026-12-01 envanterinden)
-- [ ] @android-dev · F5-2. Sıkıştır'da Düşük/Orta/Yüksek seviye hiçbir şeyi değiştirmiyor: compressPdf `quality`'yi yok sayıyor, yalnızca kayıpsız akış sıkıştırması yapıyor (PdfToolsRepositoryImpl.compressPdf). Ya görüntü küçültme/yeniden sıkıştırma ile seviyeleri gerçek yap ya da seçimi arayüzden kaldır
+- [ ] @ana-denetleyici · F5-2b. Mağaza açıklamasındaki Sıkıştır satırı güncellendi (store/listing, "kayıpsız" → "üç seviye; görseller küçültülür"); F5-2 içeren sürüm yayınlanınca Play TR/EN tam açıklamaya işlenecek
 - [ ] @content · F5-3. Lisans uyumu: Açık Kaynak Lisansları listesinde iText 9.6.0 (AGPL), Coil ve Reorderable yok; listeye ekle ve AGPL/GPLv3 uyumunu AGENTS.md "License & Compliance"e göre kontrol et
 - [ ] @content · F5-4. Uygulama içi metin düzeltmeleri: arama ipucu "klasör adıyla ara" yanlış (arama yalnızca dosya adında); onboarding'deki "reklamsız" ifadesi ileride reklam planıyla çelişir
 - [ ] @android-dev · F5-5. Ulaşılamayan kod: tam ekran (ToggleFullScreen), okuyucu ayar paneli (ShowSettingsPanel), "Son açılanları temizle", görsel sıralama (ImageToPdf moveImage), açıklama/vurgulama (AnnotationDao) — ya arayüze bağla ya da kaldır

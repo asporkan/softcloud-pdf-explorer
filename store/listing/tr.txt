@@ -29,7 +29,7 @@ PDF Explorer; PDF okumak, düzenlemek ve dosyalarınızı düzenli tutmak için 
 🛠️ 12 PDF ARACI
 • Birleştir: birden çok PDF'yi tek dosyada toplayın, her dosyadan istediğiniz sayfaları seçin
 • Böl: aralıklara göre, her N sayfada bir, her sayfayı ayrı dosya veya seçili sayfaları çıkarma
-• Sıkıştır: dosya boyutunu kayıpsız küçültün
+• Sıkıştır: üç seviye; görseller küçültülür, metin net kalır
 • Sayfaları Döndür: tümü, tek, çift veya seçtiğiniz sayfalar
 • Sayfaları Yeniden Sırala: sürükleyip bırakın
 • Sayfa Sil: tek tek ya da hızlı seçimlerle

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Compress: the Low / Medium / High level changed nothing (only lossless stream compression ran); images are now scaled to 200 / 150 / 100 dpi and re-encoded as JPEG (quality 85 / 75 / 60). Text, vector drawings, transparent and palette images stay untouched, and an image is replaced only when it gets at least 10% smaller. A 97 MB 20-page scan becomes 10.1 / 4.5 / 1.9 MB
+
 ---
 
 ## [0.0.9] - 2026-12-01

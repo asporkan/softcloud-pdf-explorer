@@ -9,6 +9,10 @@ import android.media.MediaScannerConnection
 import android.os.ParcelFileDescriptor
 import com.itextpdf.io.image.ImageDataFactory
 import com.rejowan.pdfreaderpro.data.pdf.AndroidImagePreparer
+import com.rejowan.pdfreaderpro.data.pdf.AndroidJpegEncoder
+import com.rejowan.pdfreaderpro.data.pdf.ImageCompressionSettings
+import com.rejowan.pdfreaderpro.data.pdf.JpegEncoder
+import com.rejowan.pdfreaderpro.data.pdf.PdfImageCompressor
 import com.rejowan.pdfreaderpro.data.pdf.ImagePreparer
 import com.rejowan.pdfreaderpro.data.pdf.UnicodePdfFont
 import com.itextpdf.kernel.geom.PageSize
@@ -53,6 +57,7 @@ import java.io.IOException
 class PdfToolsRepositoryImpl(
     private val context: Context,
     private val imagePreparer: ImagePreparer = AndroidImagePreparer(),
+    private val jpegEncoder: JpegEncoder = AndroidJpegEncoder(),
 ) : PdfToolsRepository {
 
     /**
@@ -418,10 +423,16 @@ class PdfToolsRepositoryImpl(
             val sourceDoc = PdfDocument(PdfReader(inputPath))
             val destDoc = PdfDocument(PdfWriter(outputPath, writerProperties))
             val totalPages = sourceDoc.numberOfPages
+            // The level decides how far images are scaled down and re-encoded; streams are
+            // always recompressed losslessly on top of that.
+            val imageSettings = ImageCompressionSettings.forQuality(quality)
+            val imageCompressor = PdfImageCompressor(jpegEncoder)
 
-            copyPagesFlushing(sourceDoc, destDoc, (1..totalPages).toList(), onProgress = { done ->
-                onProgress(done.toFloat() / totalPages)
-            })
+            copyPagesFlushing(
+                sourceDoc, destDoc, (1..totalPages).toList(),
+                onProgress = { done -> onProgress(done.toFloat() / totalPages) },
+                onPage = { page, _ -> imageCompressor.processPage(page, imageSettings) }
+            )
 
             sourceDoc.close()
             destDoc.close()

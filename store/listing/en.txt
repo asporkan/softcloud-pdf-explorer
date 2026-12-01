@@ -29,7 +29,7 @@ PDF Explorer is a fast, clean PDF app for reading PDFs, editing them and keeping
 🛠️ 12 PDF TOOLS
 • Merge: combine PDFs and pick the pages you want from each file
 • Split: by ranges, every N pages, one file per page, or extract selected pages
-• Compress: reduce file size losslessly
+• Compress: three levels; images are downsized, text stays sharp
 • Rotate Pages: all, odd, even or the pages you choose
 • Reorder Pages: drag and drop
 • Remove Pages: one by one or with quick selections
