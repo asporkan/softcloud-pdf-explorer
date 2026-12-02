@@ -60,6 +60,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -219,6 +225,7 @@ fun ImageToPdfScreen(
                             onRemoveImage = { viewModel.removeImage(it) },
                             onMoveImage = { fromId, toId -> viewModel.moveImageById(fromId, toId) },
                             onOutputFileNameChange = { viewModel.setOutputFileName(it) },
+                            onCompressionChange = { viewModel.setCompression(it) },
                             onConvert = {
                                 if (viewModel.convertToPdf()) {
                                     outputSaver.saveFile(
@@ -335,6 +342,7 @@ private fun ImageListContent(
     onRemoveImage: (String) -> Unit,
     onMoveImage: (fromId: String, toId: String) -> Unit,
     onOutputFileNameChange: (String) -> Unit,
+    onCompressionChange: (ImageCompression) -> Unit,
     onConvert: () -> Unit,
     onClearError: () -> Unit
 ) {
@@ -414,6 +422,8 @@ private fun ImageListContent(
         ConvertBottomSection(
             outputFileName = state.outputFileName,
             onFileNameChange = onOutputFileNameChange,
+            compression = state.compression,
+            onCompressionChange = onCompressionChange,
             imageCount = state.images.size,
             error = state.error,
             onConvert = onConvert,
@@ -514,10 +524,61 @@ private fun ImageThumbnailItem(
     }
 }
 
+/** None / Low / Medium / High, with the chosen level's description underneath. */
+@Composable
+private fun CompressionSelector(
+    selected: ImageCompression,
+    onSelect: (ImageCompression) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            stringResource(R.string.section_compression_level),
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = MaterialTheme.typography.labelSmall.letterSpacing * 1.5f
+            ),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        val options = ImageCompression.entries
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            options.forEachIndexed { index, option ->
+                SegmentedButton(
+                    selected = option == selected,
+                    onClick = { onSelect(option) },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                    // No check mark: four labels share the width of a phone.
+                    icon = {}
+                ) {
+                    val labelSize = LocalTextStyle.current.fontSize
+                    Text(
+                        stringResource(option.labelRes),
+                        maxLines = 1,
+                        softWrap = false,
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 10.sp,
+                            maxFontSize = labelSize,
+                            stepSize = 0.5.sp
+                        )
+                    )
+                }
+            }
+        }
+        Text(
+            stringResource(selected.descriptionRes),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 6.dp, start = 4.dp)
+        )
+    }
+}
+
 @Composable
 private fun ConvertBottomSection(
     outputFileName: String,
     onFileNameChange: (String) -> Unit,
+    compression: ImageCompression,
+    onCompressionChange: (ImageCompression) -> Unit,
     imageCount: Int,
     error: String?,
     onConvert: () -> Unit,
@@ -566,6 +627,10 @@ private fun ConvertBottomSection(
                 }
             }
         }
+
+        CompressionSelector(selected = compression, onSelect = onCompressionChange)
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Output filename
         OutlinedTextField(

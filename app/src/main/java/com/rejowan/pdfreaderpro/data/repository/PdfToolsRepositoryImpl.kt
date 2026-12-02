@@ -13,6 +13,7 @@ import com.rejowan.pdfreaderpro.data.pdf.AndroidJpegEncoder
 import com.rejowan.pdfreaderpro.data.pdf.ImageCompressionSettings
 import com.rejowan.pdfreaderpro.data.pdf.JpegEncoder
 import com.rejowan.pdfreaderpro.data.pdf.PdfImageCompressor
+import com.rejowan.pdfreaderpro.data.pdf.ImageLimit
 import com.rejowan.pdfreaderpro.data.pdf.ImagePreparer
 import com.rejowan.pdfreaderpro.data.pdf.UnicodePdfFont
 import com.itextpdf.kernel.geom.PageSize
@@ -42,6 +43,7 @@ import com.itextpdf.layout.element.Paragraph
 import com.itextpdf.layout.properties.TextAlignment
 import com.itextpdf.layout.properties.VerticalAlignment
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import com.rejowan.pdfreaderpro.R
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
@@ -450,6 +452,7 @@ class PdfToolsRepositoryImpl(
     override suspend fun imagesToPdf(
         imagePaths: List<String>,
         outputPath: String,
+        quality: Float?,
         onProgress: (Float) -> Unit
     ): Result<Unit> = withContext(Dispatchers.IO) {
         try {
@@ -467,9 +470,18 @@ class PdfToolsRepositoryImpl(
             val margin = 36f
             val availableWidth = pageSize.width - 2 * margin
             val availableHeight = pageSize.height - 2 * margin
+            // Same levels as Compress: the image keeps at most maxDpi over the box it is shown in.
+            val limit = quality?.let {
+                val settings = ImageCompressionSettings.forQuality(it)
+                ImageLimit(
+                    maxWidth = (availableWidth * settings.maxDpi / POINTS_PER_INCH).roundToInt(),
+                    maxHeight = (availableHeight * settings.maxDpi / POINTS_PER_INCH).roundToInt(),
+                    jpegQuality = settings.jpegQuality,
+                )
+            }
 
             imagePaths.forEachIndexed { index, imagePath ->
-                val prepared = imagePreparer.prepare(imagePath, workDir)
+                val prepared = imagePreparer.prepare(imagePath, workDir, limit)
                 try {
                     val imageXObject = PdfImageXObject(ImageDataFactory.create(prepared.path))
                     val rotation = prepared.rotationDegrees
@@ -1341,5 +1353,7 @@ class PdfToolsRepositoryImpl(
 
         /** Longest side of an exported page image; 2x of A4 (1684 px) is well below it. */
         const val MAX_EXPORT_IMAGE_SIDE_PX = 4096f
+
+        const val POINTS_PER_INCH = 72f
     }
 }

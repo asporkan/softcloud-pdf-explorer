@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rejowan.pdfreaderpro.R
@@ -11,6 +12,7 @@ import com.rejowan.pdfreaderpro.data.pdf.AndroidImagePreparer
 import com.rejowan.pdfreaderpro.data.pdf.UnreadableImageException
 import com.rejowan.pdfreaderpro.domain.repository.PdfToolsRepository
 import com.rejowan.pdfreaderpro.presentation.screens.tools.common.ToolOutputWriter
+import com.rejowan.pdfreaderpro.presentation.screens.tools.compress.CompressionLevel
 import com.rejowan.pdfreaderpro.util.SafOutputHelper
 import com.rejowan.pdfreaderpro.util.ToolOutOfMemoryException
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +29,19 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
+/** How the pictures are compressed in the new PDF; the levels are those of the Compress tool. */
+enum class ImageCompression(
+    @StringRes val labelRes: Int,
+    @StringRes val descriptionRes: Int,
+    /** Passed to [PdfToolsRepository.imagesToPdf]; null keeps the pictures at full size. */
+    val quality: Float?
+) {
+    NONE(R.string.compression_none, R.string.images_compression_none_desc, null),
+    LOW(R.string.compression_low, R.string.tools_compress_low_desc, CompressionLevel.LOW.quality),
+    MEDIUM(R.string.compression_medium, R.string.tools_compress_medium_desc, CompressionLevel.MEDIUM.quality),
+    HIGH(R.string.compression_high, R.string.tools_compress_high_desc, CompressionLevel.HIGH.quality)
+}
+
 data class ImageItem(
     val id: String,
     val uri: Uri,
@@ -39,6 +54,7 @@ data class ImageItem(
 data class ImageToPdfState(
     val images: List<ImageItem> = emptyList(),
     val outputFileName: String = "",
+    val compression: ImageCompression = ImageCompression.NONE,
     val isLoading: Boolean = false,
     val isProcessing: Boolean = false,
     val progress: Float = 0f,
@@ -180,6 +196,10 @@ class ImageToPdfViewModel(
         moveImage(images.indexOfFirst { it.id == fromId }, images.indexOfFirst { it.id == toId })
     }
 
+    fun setCompression(compression: ImageCompression) {
+        _state.update { it.copy(compression = compression) }
+    }
+
     fun setOutputFileName(name: String) {
         _state.update { it.copy(outputFileName = name) }
     }
@@ -220,6 +240,7 @@ class ImageToPdfViewModel(
             val result = pdfToolsRepository.imagesToPdf(
                 imagePaths = imagePaths,
                 outputPath = tempFile.absolutePath,
+                quality = currentState.compression.quality,
                 onProgress = { progress ->
                     _state.update { it.copy(progress = progress) }
                 }
@@ -277,7 +298,8 @@ class ImageToPdfViewModel(
     }
 
     fun reset() {
-        _state.update { ImageToPdfState() }
+        // The compression choice stays for the next PDF.
+        _state.update { ImageToPdfState(compression = it.compression) }
         generateDefaultFileName()
         viewModelScope.launch(Dispatchers.IO) { imageCacheDir.deleteRecursively() }
     }

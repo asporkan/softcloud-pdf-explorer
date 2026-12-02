@@ -15,4 +15,6 @@
     <string name="tools_category_convert">Convertir</string>
     <string name="pdf_to_image_prefix_label">Prefijo del nombre de archivo</string>
     <string name="pdf_to_image_prefix_example">Los archivos se llamarán %1$s_1.%2$s, %1$s_2.%2$s, …</string>
+    <string name="compression_none">Ninguna</string>
+    <string name="images_compression_none_desc">Las imágenes se añaden tal cual; archivo más grande</string>
 </resources>

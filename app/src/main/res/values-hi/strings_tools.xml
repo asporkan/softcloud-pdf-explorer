@@ -15,4 +15,6 @@
     <string name="tools_category_convert">बदलें</string>
     <string name="pdf_to_image_prefix_label">फ़ाइल नाम का प्रीफ़िक्स</string>
     <string name="pdf_to_image_prefix_example">फ़ाइलों के नाम %1$s_1.%2$s, %1$s_2.%2$s, … होंगे</string>
+    <string name="compression_none">कोई नहीं</string>
+    <string name="images_compression_none_desc">इमेज जैसी हैं वैसी जोड़ी जाती हैं, सबसे बड़ी फ़ाइल</string>
 </resources>

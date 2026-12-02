@@ -128,11 +128,13 @@ interface PdfToolsRepository {
      * Convert images to PDF.
      * @param imagePaths List of image file paths
      * @param outputPath Path for output PDF
+     * @param quality Image compression as in [compressPdf]; null adds the images at full size
      * @return Result with Unit on success
      */
     suspend fun imagesToPdf(
         imagePaths: List<String>,
         outputPath: String,
+        quality: Float? = null,
         onProgress: (Float) -> Unit = {}
     ): Result<Unit>
 

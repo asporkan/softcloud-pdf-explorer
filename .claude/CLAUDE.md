@@ -36,6 +36,7 @@ Kotlin · Jetpack Compose · Material 3 · Koin · Room · DataStore · PDF.js (
 - 2026-12-01: Play "Play ile koru" olduğu gibi kalır (İyi koruma: otomatik koruma + Play App Signing açık); riskli cihaz yükleme engeli açılmaz, Play Integrity API reklam/ücretli plan (INTERNET + sunucu) gelince değerlendirilir.
 - 2026-12-01: Sıkıştır'da Düşük/Orta/Yüksek gerçek olur (F5-2): PDF içindeki görseller seviyeye göre küçültülüp JPEG'e çevrilir; metin/vektöre dokunulmaz.
 - 2026-12-01: Yeni arayüz dilleri: İspanyolca, Almanca, Portekizce (Brezilya), Hintçe (Play kullanıcı dağılımı: Hindistan %25, İspanya %16, Meksika %9). Dil seçicide her dil kendi adıyla görünür. Play mağaza girişi bu dillerde metin + ekran görüntüsü + öne çıkan görselle hazırlanır. Çeviri kontrolü: `python3 tools/validate_translations.py`.
+- 2026-12-02: Görsellerden PDF'te sıkıştırma düzeyi seçilir (Yok/Düşük/Orta/Yüksek; Sıkıştır'ın 200/150/100 dpi seviyeleri), varsayılan Yok (görseller olduğu gibi).
 
 ## Yerel araçlar
 - **Windows:** Android SDK `C:\Users\DEV-PC\AppData\Local\Android\Sdk` (Gradle); adb `C:/Android/Sdk/platform-tools/adb.exe`.

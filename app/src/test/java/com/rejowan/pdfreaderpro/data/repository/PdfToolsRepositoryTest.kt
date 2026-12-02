@@ -1,6 +1,7 @@
 package com.rejowan.pdfreaderpro.data.repository
 
 import android.content.Context
+import com.rejowan.pdfreaderpro.data.pdf.ImageLimit
 import com.rejowan.pdfreaderpro.data.pdf.ImagePreparer
 import com.rejowan.pdfreaderpro.data.pdf.PreparedImage
 import com.rejowan.pdfreaderpro.data.pdf.UnreadableImageException
@@ -68,10 +69,10 @@ class PdfToolsRepositoryTest {
     }
 
     /** Images go in unchanged; the Android decoder is not available in JVM tests. */
-    private var imagePreparer = ImagePreparer { path, _ -> PreparedImage(path, 0, temporary = false) }
+    private var imagePreparer = ImagePreparer { path, _, _ -> PreparedImage(path, 0, temporary = false) }
 
     private fun createRepository(): PdfToolsRepositoryImpl {
-        return PdfToolsRepositoryImpl(context = context, imagePreparer = { p, w -> imagePreparer.prepare(p, w) })
+        return PdfToolsRepositoryImpl(context = context, imagePreparer = { p, w, l -> imagePreparer.prepare(p, w, l) })
     }
 
     // region PdfPageSelection Tests
@@ -1027,7 +1028,7 @@ class PdfToolsRepositoryTest {
     @Test
     fun `imagesToPdf turns pages by the prepared rotation and keeps them inside the margins`() = runTest {
         val rotations = mapOf("r0.png" to 0, "r90.png" to 90, "r180.png" to 180, "r270.png" to 270)
-        imagePreparer = ImagePreparer { path, _ -> PreparedImage(path, rotations.getValue(File(path).name), false) }
+        imagePreparer = ImagePreparer { path, _, _ -> PreparedImage(path, rotations.getValue(File(path).name), false) }
         repository = createRepository()
         val images = rotations.keys.map { png(it, 200, 100) } // landscape pixels
 
@@ -1061,7 +1062,7 @@ class PdfToolsRepositoryTest {
     fun `imagesToPdf deletes temporary copies and reports unreadable images`() = runTest {
         val source = png("big.png", 50, 40)
         val copy = File(tempFolder.root, "copy.png")
-        imagePreparer = ImagePreparer { path, _ ->
+        imagePreparer = ImagePreparer { path, _, _ ->
             if (path.endsWith("broken.heic")) throw UnreadableImageException("broken.heic")
             File(path).copyTo(copy, overwrite = true)
             PreparedImage(copy.absolutePath, 0, temporary = true)
@@ -1074,6 +1075,28 @@ class PdfToolsRepositoryTest {
         assertTrue(ok.exceptionOrNull()?.toString(), ok.isSuccess)
         assertFalse(copy.exists())
         assertEquals("broken.heic", (broken.exceptionOrNull() as UnreadableImageException).fileName)
+    }
+
+    @Test
+    fun `imagesToPdf limits images to the compression level over the A4 box`() = runTest {
+        val limits = mutableListOf<ImageLimit?>()
+        imagePreparer = ImagePreparer { path, _, limit ->
+            limits += limit
+            PreparedImage(path, 0, temporary = false)
+        }
+        repository = createRepository()
+        val image = png("photo.png", 30, 40)
+
+        assertTrue(repository.imagesToPdf(listOf(image), out("full.pdf")).isSuccess)
+        assertTrue(repository.imagesToPdf(listOf(image), out("low.pdf"), quality = 0.8f).isSuccess)
+        assertTrue(repository.imagesToPdf(listOf(image), out("medium.pdf"), quality = 0.5f).isSuccess)
+        assertTrue(repository.imagesToPdf(listOf(image), out("high.pdf"), quality = 0.2f).isSuccess)
+
+        // No level: full size. Levels: 200/150/100 dpi over the 523 x 770 pt box inside the A4 margins.
+        assertEquals(null, limits[0])
+        assertEquals(ImageLimit(maxWidth = 1453, maxHeight = 2139, jpegQuality = 85), limits[1])
+        assertEquals(ImageLimit(maxWidth = 1090, maxHeight = 1604, jpegQuality = 75), limits[2])
+        assertEquals(ImageLimit(maxWidth = 726, maxHeight = 1069, jpegQuality = 60), limits[3])
     }
     // endregion
 

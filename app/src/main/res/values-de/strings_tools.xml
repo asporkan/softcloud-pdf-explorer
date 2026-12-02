@@ -22,4 +22,6 @@
     <!-- PDF to Images: file name prefix -->
     <string name="pdf_to_image_prefix_label">Dateinamenpräfix</string>
     <string name="pdf_to_image_prefix_example">Die Dateien heißen %1$s_1.%2$s, %1$s_2.%2$s, …</string>
+    <string name="compression_none">Keine</string>
+    <string name="images_compression_none_desc">Bilder werden unverändert eingefügt, größte Datei</string>
 </resources>
