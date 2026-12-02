@@ -1827,6 +1827,17 @@ private fun ChangelogContent() {
                 date = stringResource(R.string.changelog_date_december_2026),
                 isLatest = true,
                 changes = listOf(
+                    stringResource(R.string.changelog_v012_1)
+                )
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            ChangelogVersionItem(
+                version = "0.1.1",
+                date = stringResource(R.string.changelog_date_december_2026),
+                isLatest = false,
+                changes = listOf(
                     stringResource(R.string.changelog_v011_1),
                     stringResource(R.string.changelog_v011_2)
                 )

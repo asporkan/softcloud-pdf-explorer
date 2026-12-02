@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.1.2] - 2026-12-02
+
+### Changed
+- In-app changelog lists this release (0.1.1 keeps its own entry)
+
 ### Added
 - Images to PDF: compression level (None, Low, Medium, High). The levels match Compress: pictures are scaled to at most 200, 150 or 100 dpi on the page and saved as JPEG; None keeps them as they are (default). Small graphics that already fit stay lossless, and a JPEG is kept as is when the smaller copy would save less than 10%
 

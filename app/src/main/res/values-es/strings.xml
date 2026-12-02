@@ -1006,6 +1006,7 @@
     <string name="changelog_v010_4">Borrar archivos recientes en Ajustes; la búsqueda también encuentra carpetas</string>
     <string name="changelog_v011_1">El idioma elegido en los ajustes del teléfono (Android 13+) ahora se mantiene al reiniciar la app</string>
     <string name="changelog_v011_2">Las etiquetas de la barra inferior caben en pantallas estrechas y con texto grande</string>
+    <string name="changelog_v012_1">Imágenes a PDF: elige un nivel de compresión (Ninguna, Baja, Media, Alta) para un archivo más pequeño</string>
     <string name="changelog_v06_1">Selector de idioma en la app (sistema, inglés, turco)</string>
     <string name="changelog_v06_2">Corregido Reordenar / Eliminar páginas en PDF grandes (número de páginas y miniaturas)</string>
     <string name="changelog_v06_3">Las ediciones con sobrescritura se guardan en el documento original</string>

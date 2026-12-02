@@ -1190,6 +1190,7 @@
     <string name="changelog_v010_4">Zuletzt geöffnete Dateien in den Einstellungen löschen; Suche findet auch Ordnernamen</string>
     <string name="changelog_v011_1">In den Telefoneinstellungen gewählte Sprache (Android 13+) bleibt jetzt nach dem Neustart erhalten</string>
     <string name="changelog_v011_2">Beschriftungen der unteren Leiste passen auf schmale Bildschirme und bei großer Schrift</string>
+    <string name="changelog_v012_1">Bild in PDF: Komprimierungsstufe wählen (Keine, Niedrig, Mittel, Hoch) für eine kleinere Datei</string>
     <string name="changelog_v06_1">App-Sprachauswahl (System, Englisch, Türkisch)</string>
     <string name="changelog_v06_2">Seiten neu anordnen / entfernen bei großen PDFs korrigiert (Seitenzahl und Miniaturansichten)</string>
     <string name="changelog_v06_3">Beim Überschreiben werden Änderungen in das Originaldokument geschrieben</string>
